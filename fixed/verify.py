@@ -1,6 +1,7 @@
 """Reproduce the checks for the three studies. Use --all for the extended replay.
 
-The reference calculations use integers, fractions, polynomial identities
+Use --study size, topology or time to run one group. A topic archive
+defaults to its own group. The reference calculations use integers, fractions, polynomial identities
 and exact real-algebraic signs. Rounded-rate checks have explicit tolerances
 and do not enter decisions. Run under Python 3.12 with requirements.txt.
 """
@@ -48,6 +49,7 @@ import robust
 import sixth_box
 import two
 import windows
+from studies import TOPICS, selected
 from cycle import Pencil, ratios, strict, target
 from example import graphs
 from generator import count
@@ -752,47 +754,52 @@ def adversarial_checks(extended):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="longer tests and figure rebuild")
+    parser.add_argument("--study", choices=TOPICS, help="limit checks and figures to one topic")
     args = parser.parse_args()
+    study = selected(args.study)
     start = monotonic()
-    algebra()
-    polarized_forms()
-    bracketing()
-    ladder_checks()
-    replay_plans(args.all)
-    binary(args.all)
-    finite_system()
-    spectra()
-    separated()
-    windows_check(args.all)
-    shifted(args.all)
-    rank_check(args.all)
-    triangles(args.all)
-    spine.audit(args.all)
-    case_data.audit()
-    rate_examples.audit()
-    rate_check.audit(args.all)
-    delay.audit()
-    concentrate.audit(args.all)
-    sampling.audit(args.all)
-    passage.audit(args.all)
-    size_test.audit()
-    rare.audit(args.all)
-    calibration.audit()
-    regularity.identities()
-    regularity.certify()
-    adversarial_checks(args.all)
-    paired(args.all)
-    detection.short_tests()
-    balanced.replay()
-    robust.arbitrary()
-    robust.free_drive()
-    sixth_box.certify()
-    print("Perturbation boxes through orders 6, 9, 10, 12 verified")
+    if study in (None, "size"):
+        algebra()
+        bracketing()
+        ladder_checks()
+        replay_plans(args.all)
+        binary(args.all)
+        finite_system()
+        spectra()
+        separated()
+        windows_check(args.all)
+        shifted(args.all)
+        rank_check(args.all)
+        rate_check.audit(args.all)
+        delay.audit()
+        concentrate.audit(args.all)
+    if study in (None, "topology"):
+        polarized_forms()
+        triangles(args.all)
+        spine.audit(args.all)
+        case_data.audit()
+        rate_examples.audit()
+        paired(args.all)
+        detection.short_tests()
+        balanced.replay()
+        robust.arbitrary()
+        robust.free_drive()
+        sixth_box.certify()
+        print("Perturbation boxes through orders 6, 9, 10, 12 verified")
+    if study in (None, "time"):
+        sampling.audit(args.all)
+        passage.audit(args.all)
+        size_test.audit()
+        rare.audit(args.all)
+        calibration.audit()
+        regularity.identities()
+        regularity.certify()
+        adversarial_checks(args.all)
     if args.all:
         from draw import draw
 
-        draw()
-        print("Eleven vector figures rebuilt")
+        total = draw(study)
+        print(total, "vector figures rebuilt")
     print("All requested checks passed in", round(monotonic() - start, 1), "seconds")
 
 

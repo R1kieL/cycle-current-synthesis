@@ -10,6 +10,8 @@
 
 [Adversarial checks of the third manuscript](REVIEW.md) include two independent calculations that run with the Python standard library. The three experiments use different assumptions and comparison graphs.
 
+For a quick start, pick [network size](../reading/size.md), [topology](../reading/topology.md) or [observation time](../reading/time.md). The [eight-page guide](../reading/output/pdf/guide.pdf) follows one detector through the examples. The papers below keep their original v0.3 versions.
+
 ## A detector that cannot distinguish the two minimum graphs
 
 [How many states does a single cycle cost?](output/pdf/invisible.pdf) · [source](paper/invisible.tex) · [exact example data](data/marked-pair.json)
@@ -103,6 +105,8 @@ python -m pip install -r requirements.txt
 python -B verify.py
 python -B verify.py --all
 ~~~
+
+From this directory you can also run `python -B verify.py --study time --all` for just the observation paper. The other choices are `size` for the fixed-affinity paper and `topology` for the identical-record paper. A standalone topic download selects its own group automatically. The full repository runs all three groups by default.
 
 The regular run includes the primary finite exclusions, direct determinant checks and symbolic identities. The extended run adds the second stationary-point exclusion, more full generators, endpoint examples, disjoint intervals, rank-law constructions, rate and timing tests, and all eleven vector figures. Regenerating [the portable data](data/marked-pair.json) is optional with `python -B case_data.py --write`. Its size table summarizes the proofs. No solver consults that table.
 

@@ -437,23 +437,27 @@ def rare_plot():
     c.save()
 
 
-def draw():
+def draw(study=None):
+    from studies import selected
+
+    tasks = {
+        "size": (ladder, skellam, speed, rate_cap),
+        "topology": (graphs, price, path_example, critical),
+        "time": (observation, passage_plot, rare_plot),
+    }
+    topic = selected(study)
     old = g.DIR
     g.DIR = Path(__file__).resolve().parent / "paper" / "figures"
+    total = 0
     try:
-        graphs()
-        price()
-        path_example()
-        critical()
-        ladder()
-        skellam()
-        speed()
-        rate_cap()
-        observation()
-        passage_plot()
-        rare_plot()
+        for name, group in tasks.items():
+            if topic is None or topic == name:
+                for render in group:
+                    render()
+                    total += 1
     finally:
         g.DIR = old
+    return total
 
 
 if __name__ == "__main__":

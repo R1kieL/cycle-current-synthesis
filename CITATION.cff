@@ -7,10 +7,10 @@ message: >-
 authors:
   - name: R1kieL
     website: "https://github.com/R1kieL"
-version: "0.3"
+version: "0.3.1"
 date-released: "2026-12-18"
 repository-code: "https://github.com/R1kieL/cycle-current-synthesis"
-url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.3"
+url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.3.1"
 license: MIT
 keywords:
   - "winding currents"

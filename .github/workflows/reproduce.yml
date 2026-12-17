@@ -73,6 +73,13 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
+      - name: Verify the guide and the three topic downloads
+        if: matrix.name == 'fixed'
+        run: |
+          python -B reading/guide.py
+          git diff --exit-code -- reading/output/pdf/guide.pdf
+          python -B reading/bundles.py --check-demos --out "$RUNNER_TEMP/downloads"
+
       - name: Recompute results and figures from source
         working-directory: ${{ matrix.folder }}
         run: |
@@ -123,8 +130,12 @@ jobs:
           cp output/pdf/*.pdf reproduction/output/pdf/
           cp paper/figures/*.pdf reproduction/paper/figures/
           cp "$RUNNER_TEMP/verification.txt" output/pdf/*.log reproduction/
+          if [[ "${{ matrix.name }}" == "fixed" ]]; then
+            cp ../reading/output/pdf/guide.pdf reproduction/guide.pdf
+          fi
           cd reproduction
           sha256sum output/pdf/*.pdf paper/figures/* > SHA256SUMS
+          if [[ -f guide.pdf ]]; then sha256sum guide.pdf >> SHA256SUMS; fi
           python -m pip freeze > python-packages.txt
           {
             git rev-parse HEAD
