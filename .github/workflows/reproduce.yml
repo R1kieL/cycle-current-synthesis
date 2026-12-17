@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   reproduce:
+    name: Rebuild ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:

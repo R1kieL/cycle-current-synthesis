@@ -18,7 +18,19 @@ What can the signed crossings of one edge tell us about a hidden Markov network?
 
 **Observation time depends on what “six states” means.** Now use $Q=1/9$ exactly, $F=3$, $S=49/4$ and the same escape ceiling. Let $T$ bound the mean return time from each off-ring state. Against the separated alternative $K=100$, the required duration at fixed small error grows as $T^2$ for a null of at most six actual states. It grows as $T^4$ if the null only requires a six-state explanation of the four cumulants. Allowing uncertainty in $S$ can also cause this change. The transition half-width is near $28.97/T$. [Exact comparison pairs](fixed/data/observation-pairs.csv) · [Proof checks, corrections and scope](fixed/REVIEW.md)
 
-These three examples use different drives. Only the first pair has identical laws on every time window. The [study guide](fixed/README.md) gives assumptions, limits, examples, source files and reproduction commands.
+The three examples above use different drives. Only the first pair has identical laws on every time window.
+
+### One observation window, three guarantees
+
+[Section 7.1 on page 20](fixed/output/pdf/sampling.pdf) fixes the same $T=10^{17}$ and duration $H=10^{43}$. The very large times separate the rigorous bounds. The third row allows both candidates to vary in the indicated interval.
+
+| Null hypothesis | Precision on $S$ | Probability of a correct decision |
+| --- | --- | --- |
+| At most six actual states | Exact | **At least 96.875%** on either hypothesis using signed crossings |
+| Six states can explain the four cumulants | Exact | **Below 50.195%** on a specific pair with equal priors |
+| At most six actual states | Half-width $29/T$ | **Below 50.0000005%** on a specific pair with equal priors |
+
+The last two bounds even allow all visited states and jumps to be seen, without an advance list of unvisited states. The [study guide](fixed/README.md) gives assumptions, limits, examples, source files and reproduction commands.
 
 ### Reproduce the new results
 
@@ -73,7 +85,7 @@ Here $C_j$ are long-time current cumulants per unit time. The data list starts w
 - **Pages 13–15.** Sharp lower bounds on affinity and minimum ring length. If the affinity or length is free, the two moment matrices must be strictly positive definite in the appropriate limit.
 - **Pages 16–21.** Exact counts of attachment sites and total states for a family of four-cumulant observations. The proof uses a bound on the upward change in a difference of spectral counting functions.
 - **Pages 21–26.** Keeping every original ring rate, two extra states at one site suffice for any prescribed pair $(S,K)$ when $F$ is sufficiently large. The extension to any finite order gives a sharp large-noise count of extra states. Two graphs can also have the same complete marked record.
-- **Pages 27–30.** A finite-record limitation. Two exact populations can agree through order $L-1$ and differ at order $L$, yet have arbitrarily close stationary records over any fixed horizon. In this construction the observation scale grows as the $L$th power of the lifetime scale of the rare excursions.
+- **Pages 27–30.** A finite-record limitation. Two exact populations can agree through order $L-1$ and differ at order $L$, yet have arbitrarily close stationary records over any fixed horizon. If the rare excursions have lifetime scale $T$, the observation scale in this construction grows as $T^L$.
 - **Pages 31–33.** A separate bare-ring example, reproduction details and references.
 
 At fixed $n,A$, let $f=\coth(A/(2n))/n$, $b=1/n^2$, $D=F-f$ and $s=S-b$. Either the ring is bare and homogeneous with $F=f$ and $S=K=b$, or the exact conditions are
