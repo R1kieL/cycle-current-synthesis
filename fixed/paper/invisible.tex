@@ -1,0 +1,2261 @@
+\input{style.tex}
+\newcommand{\shorttitle}{One marked current \enspace / \enspace The cost of a single cycle}
+\hypersetup{pdftitle={How many states does a single cycle cost?}}
+\newcommand{\tri}{N_{\triangle}}
+\newcommand{\all}{N_{\rm all}}
+\newcommand{\cyc}{N_{\rm cyc}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\disc}{\mathcal D}
+\newcommand{\rat}{\mathcal R}
+\begin{document}
+\heading{How many states does a single cycle cost?}{Identical transition records and different minimum network sizes}
+
+\begin{abstract}
+A detector records the time and direction of every crossing of one
+transition channel in a stationary Markov network. For each positive
+integer $d$ we construct a record whose smallest realization has $6d$
+states. Restricting the graph to one cycle with arbitrary trees raises
+the minimum to $7d$. One additional independent cycle suffices for
+the saving. Both graphs obey detailed balance after the observed
+channel is removed. The same minima follow from finitely many
+long-time cumulants. For the first pair, six orders force seven
+states at the given affinity, and ten are necessary and sufficient
+when it is free. With arbitrary topology six states are first
+forced at order ten if all direct crossings between the two
+terminals are recorded, and at order twelve if an unobserved
+parallel channel is allowed. In the single-cycle class, every minimal
+realization of the full record has $d$ factors that cancel from
+its counting equation. We also solve the minimum-size problem for
+all records admitting a three-site ring. At unrestricted minimum
+$M$, the largest possible increase is exactly $\lfloor(M-3)/2\rfloor$.
+\end{abstract}
+
+\plotblock{graphs}{1}{\textbf{A pair of minimal networks.}
+All edges are bidirectional. Only the upper channel is observed.
+The distributions of the signed event times agree on every finite
+stationary window. The six-state graph has a second unobserved path
+between the two terminals. The seven-state graph has one such path.
+Table~\ref{rates} gives all rates.}
+
+\section{One detector, two size questions}
+A common inference task is to determine the number of states required
+to explain a current. The topology used in the inference is part of
+the question. Consider the two graphs in Figure~1. The ratio of
+the rate products in the two directions around any simple cycle
+containing the detector is $49$ in the indicated positive orientation.
+Every cycle avoiding it has unit ratio. The steady currents are both
+one. Even a complete stationary crossing record leaves the two
+topologies indistinguishable.
+
+\newpage
+We work with finite irreducible, time-homogeneous continuous-time
+Markov chains. A designated channel goes between two distinct terminals
+$0$ and $1$. Its crossings $0\to1$ and $1\to0$ carry signs $+$ and $-$.
+Both rates are positive and finite. In the single-cycle class all
+present edges have positive finite rates in both directions and
+removing pendant trees leaves a ring of $n\ge2$ states. A two-site
+ring has two distinguishable channels. The marked edge is on the
+ring. In the unrestricted class any finite topology is allowed.
+The lower bounds there also apply if other jumps can be irreversible.
+
+Let $\all$ and $\cyc$ be the minimum total sizes for a specified
+stationary marked record in these two classes. When only cumulants
+are specified use the same definitions with this weaker observation.
+In the latter problem write $J_t$ for signed net count and set
+\[
+ C_j=\lim_{t\to\infty}t^{-1}\kappa_j(J_t),\quad C_1=1,\quad
+ F=C_2/C_1,\quad S=C_3/C_1,\quad K=C_4/C_2 .
+\]
+The choice of time unit uses the positive mean. Higher ratios are
+$C_j/C_1$ for odd $j$ and $C_j/C_2$ for even $j$.
+
+\begin{theorem}[A compulsory cancellation]\label{main}
+For every integer $d\ge1$ there is a record with
+\begin{equation}\label{costs}
+                 \all=6d,\qquad \cyc=7d .
+\end{equation}
+Both minima have rational rate realizations with one thermodynamic
+drive of affinity $\log 49$. The first has cycle rank two and the
+second has a ring of length three. The single-cycle minimum already
+holds through cumulant order $13d-4$ when the affinity is prescribed.
+With the affinity free, order $26d-6$ suffices for both minima.
+For the unrestricted minimum alone, order $24d-6$ suffices.
+These orders are sufficient bounds.
+\end{theorem}
+
+\paragraph{Relation to previous work.}
+Transition-based waiting times and the inference of path lengths
+from short waiting times are established tools
+\cite{wait,visible,paths}. Gu~\cite{gu} recovers boundary
+dynamics from observed transitions under a closure condition.
+Our two-terminal resolvent is a special case. We ask how small
+a graph can realize those dynamics. Inverse counting statistics
+\cite{ics} uses the characteristic polynomial to infer system
+dimension. Constraints on realizations can increase the state count
+beyond the degree of a rational function, even for positive linear
+systems \cite{positive,survey}. Related problems concern equivalent
+aggregated chains \cite{kienker} and equilibrium realizations of
+deterministic state labels \cite{petkov}. Here we fix one signed
+transition channel. Both competitors in~\eqref{costs} are positive
+rate networks. The increase is caused by restricting the graph.
+
+An earlier example \cite[Section 9]{trees} exhibited two four-state
+graphs with the same record. The present question concerns the
+\emph{minimum} on each side. We give the comparison directly from the
+waiting transforms first. Sections~\ref{sec:pair}--\ref{sec:finite}
+then prove Theorem~\ref{main}, including the claims with much less
+information.
+
+\newpage\thispagestyle{opening}
+\section{Reading a network from its waiting times}\label{sec:kernel}
+
+Write $Q$ for the row generator. The two marked rate matrices
+$J_+,J_-$ each have just one nonzero entry, of value $r_0,r_1$
+respectively. Let $S_0=Q-J_+-J_-$. Its diagonal still includes
+both escape rates. Until the next observation, the chain evolves
+with this killed generator.
+
+Use the previous arrival terminal $i$ as a row index and the next
+departure terminal $j$ as a column index. The matrix of waiting
+time transforms, including the probabilities of the two next signs,
+is
+\begin{equation}\label{waiting}
+ K_{ij}(z)=\int_0^\infty e^{-zt}(e^{t S_0})_{ij}r_j\,\dd t,\qquad
+ X=K\diag(r_0,r_1)^{-1}=[(zI-S_0)^{-1}]_{00,11}.
+\end{equation}
+The subscript on the right denotes the full two-by-two terminal
+block. Here $K(z)$ is a matrix, distinct from the scalar fourth
+ratio. Immediately after a crossing the state is known. Thus
+successive waits and signs have this Markov renewal kernel. The
+stationary record determines it by conditioning at events.
+
+Conversely this kernel determines the stationary record. For
+example, let $P$ swap the two terminals. The event chain on arrival
+terminals has stationary row $w=wK(0)P$, $w\one=1$. The event
+rate is $1/[-wK'(0)\one]$ by averaging its holding times. Ergodicity gives the unique stationary frequency of
+each sign. Dividing the departure frequencies by $r_i$ gives
+the stationary terminal probabilities $\pi_i$. Indeed
+$r_i=\lim_{z\to\infty} z K_{ii}(z)$ is itself observed.
+The law up to the first event in an arbitrary stationary window
+now follows from
+\[
+ \pi(zI-S_0)^{-1}
+  =z^{-1}\{\pi-\pi(J_++J_-)(zI-S_0)^{-1}\}.
+\]
+Only its terminal entries are needed. The other waits use
+\eqref{waiting}, and each final survival probability is obtained
+by integrating the corresponding first-event density.
+
+\subsection{The return matrix}
+Set
+\begin{equation}\label{return}
+ M=X^{-1},\qquad E=\lim_{z\to\infty}(M-zI),\qquad
+ Z=zI+E-M .
+\end{equation}
+Using terminal and hidden blocks in that order gives
+\[
+  S_0=\begin{pmatrix}-E&B\\ C&D\end{pmatrix},
+        \qquad Z=B(zI-D)^{-1}C .
+\]
+Thus $Z$ accounts for excursions through the hidden vertices.
+An additional direct silent channel appears in the off-diagonal
+entries of $-E$. In the rest of this section we require $E$ diagonal.
+
+\subsection{Distance and dimension}
+If the shortest unmarked path from 0 to 1 has $k$ edges, the first
+nonzero term of $Z_{01}$ is of order $z^{-(k-1)}$. Indeed in
+$B D^j C$ the first nonzero term uses no diagonal step. It is a
+positive sum of shortest-path rate products. In particular a
+single-cycle model requires $n=k+1$, independently of the number
+of tree vertices. The record in Figure~1 has $k=2$.
+
+Whenever the hidden return matrix has simple poles $-t_j$ with
+residues $R_j$, every realization obeys
+\begin{equation}\label{dimension}
+            N\ge M_0:=2+\sum_j \rank R_j .
+\end{equation}
+The residue is $B\Pi_j C$, with $\Pi_j$ the spectral projection
+of $D$ onto the corresponding generalized eigenspace. Its rank
+is at most the algebraic multiplicity. This argument allows
+nonreversible hidden dynamics. When the graph after removal of
+the marked channel is reversible, the hidden block is similar
+to a strictly negative definite real symmetric matrix. The
+poles are then simple, negative and real. A positive diagonal
+balance $L=\diag(l_0,l_1)$ on the terminals makes
+$\ZZ=L Z L^{-1}$ symmetric with positive semidefinite residues.
+The word simple refers to the matrix-valued resolvent, whose
+residues can have rank greater than one.
+
+\section{The exact price for one intermediate site}\label{sec:price}
+Suppose that $K$ is the conditional waiting transform of a finite
+chain as above, $E$ is diagonal and the first term of $Z_{01}$ is
+a positive multiple of $1/z$. In these hypotheses any single-cycle
+realization has a triangle as its ring. We use $\tri$ for $\cyc$.
+
+\begin{theorem}[Two terminal test]\label{tri}
+A single-cycle realization exists precisely under the following
+conditions. There is a positive diagonal $L$ for which
+\begin{equation}\label{spectra}
+ \ZZ(z)=\sum_j\frac1{z+t_j}
+ \begin{pmatrix}u_j&c_j\\c_j&v_j\end{pmatrix},
+ \qquad t_j>0\ \text{distinct},
+\end{equation}
+with nonzero positive semidefinite residues and $c_j\ge0$.
+The interval
+\begin{equation}\label{ratio}
+ I=\bigcap_{c_j>0} [c_j/v_j,u_j/c_j]
+\end{equation}
+must be nonempty. There is at least one such shared pole.
+When these tests hold, $\all=M_0$ and
+\begin{equation}\label{price}
+ \tri=2+\min_{\tau\in I}\sum_j
+ \bigl(\one_{c_j>0}+\one_{u_j>\tau c_j}
+                     +\one_{\tau v_j>c_j}\bigr).
+\end{equation}
+It suffices to compare the two endpoints of $I$.
+\end{theorem}
+
+\begin{proof}
+Delete the marked channel. In a triangle with trees this leaves
+a tree, hence a reversible network. After balancing, the hidden
+vertices are in three groups. Two groups can return only to their
+own terminal. All connections of the remaining group to either
+terminal pass through the third ring site. Its two coupling
+vectors in the hidden space are parallel. Hence its contribution
+is a nonnegative scalar sum of simple fractions times a fixed
+rank-one matrix. The two endpoint coupling strengths have a
+common positive ratio $\tau$. At a shared pole the contribution
+is necessarily
+\[
+ \frac{c_j}{\tau}
+ \begin{pmatrix}\tau\\1\end{pmatrix}
+ \begin{pmatrix}\tau&1\end{pmatrix} .
+\]
+The two private residues must be $u_j-\tau c_j$ and
+$v_j-c_j/\tau$. Their nonnegativity gives~\eqref{ratio}.
+Each nonzero residue in each of the three groups needs a state.
+This proves the lower bound, and a private residue can disappear
+only at an endpoint of $I$.
+
+For sufficiency we give the construction in detail. Group
+contributions to~\eqref{spectra} in a common nonnegative
+direction $a=(a_0,a_1)^{\mathsf T}\ne0$, writing one group as
+\[
+       aa^{\mathsf T}\sum_{j=1}^k \frac{w_j}{z+t_j},
+       \qquad w_j>0 .
+\]
+Put $W=\sum w_j$, $C_*=\sum w_j/t_j$ and $T=\sum_i l_i a_i$.
+Use one contact vertex for the group. For each $a_i>0$ choose
+the following rates,
+\begin{equation}\label{contact}
+ i\ \text{to contact}\quad C_* T a_i/l_i,\qquad
+ \text{contact to }i\quad Wl_i a_i/(C_* T).
+\end{equation}
+At the contact the total return rate is $W/C_*$. Give the contact
+a path of $k-1$ further states so its diagonal resolvent with the
+terminals killed is
+\[
+ m(z)=W^{-1}\sum_j w_j/(z+t_j).
+\]
+For completeness, take the positive spectral weights $w_j/W$ at
+$t_j$. In the orthonormal polynomial basis with alternating
+leading signs, multiplication by the variable is a positive
+definite tridiagonal matrix $H$ with negative adjacent entries.
+Its first diagonal resolvent is $m$. The vector $b=H^{-1}e_1$
+is strictly positive, by elimination along the path. Conjugating
+$-H$ by $\diag b$ to give row sums $-(1/b_1)e_1$
+produces the desired path, since $b_1=m(0)=C_*/W$.
+The same path follows by a Stieltjes continued fraction~\cite{br}.
+
+Substitution in~\eqref{return} gives the proposed group after
+balancing by $L$. The sum of outward contact rates at the
+terminals is $Z(0)\one=(E-\diag(r_0,r_1))\one$ by elimination
+of the hidden row sums. Thus the escapes agree. All unmarked
+edges satisfy detailed balance with terminal weights $l_i^2$.
+There is exactly one shared contact in the construction
+of~\eqref{price}. The two private directions each use at most
+one path, so the graph has the required single cycle.
+
+For the unrestricted minimum use one nonnegative column per
+rank at each pole. This is possible by the two-by-two Cholesky
+factorization with nonnegative off-diagonal coefficient. Grouping
+collinear columns as above uses exactly the rank sum. The
+construction reproduces $K$ and attains~\eqref{dimension}.
+\end{proof}
+
+\newpage\thispagestyle{opening}
+\begin{corollary}[Sharp overhead]\label{overhead}
+For every $M\ge3$, among all triangle-compatible records with
+$\all=M$,
+\[
+                  \max(\tri-\all)=\left\lfloor\frac{M-3}{2}\right\rfloor .
+\]
+For positive excess one can save these states in the extremal
+examples by adding one independent cycle while maintaining detailed balance off the
+observed edge.
+\end{corollary}
+\begin{proof}
+One extra state is charged exactly when a shared pole has both
+private residues strictly positive. Its matrix then has rank
+two. If some residue has rank one, at most $(M-3)/2$ such charges
+are possible. Otherwise at least one charge disappears at an
+endpoint of $I$ and at most $(M-4)/2$ remain.
+
+Write $J=\one\one^{\mathsf T}$. Use one residue $J$ and
+$\lfloor(M-3)/2\rfloor$ copies of $I_2+J$ at distinct positive
+pole magnitudes. For even $M$ add one private rank-one residue
+on the first terminal at another pole. Set $L=I_2$ and take
+marked rates 2 and 1. The first residue fixes $\tau=1$. All
+copies of $I_2+J$ then require three states each. In a rank
+decomposition of those copies, the common column directions
+can be taken to be $(2,1)^{\mathsf T}$ and $(0,1)^{\mathsf T}$.
+The first is shared and the second private. When the excess
+is positive these columns and the shared direction of $J$ give
+two alternative paths. The marked edge creates the second
+independent cycle in that case.
+\end{proof}
+
+\plotblock{price}{2}{\textbf{A common direction can consume an extra state.}
+In (a), the first two intervals are $[1/2,2]$ and $[3/4,3]$.
+A rank-one shared pole fixes the ratio at one. Both other shared
+poles then require two private contributions. Panel (b) gives
+the sharp excess in Corollary~\ref{overhead}.}
+
+\paragraph{Computing the endpoints.}
+For a rational $Z$ use a common square-free denominator $D$
+with negative roots. At a pole the residue is the numerator
+matrix divided by $D'$. Checking its signs requires only
+univariate root isolation. The two off-diagonal entries must
+be positive constant multiples of each other. With unbalanced
+numerators $A,B,C,E_1$ in row order, the endpoints are obtained
+from $C/E_1$ and $A/B$ at shared poles, up to the same positive
+factor. Their multiplicities are the numbers of private
+contributions removed. The program \texttt{readout.py} eliminates
+the pole with a resultant and compares the two extreme ratios,
+including ties.
+
+\newpage\thispagestyle{opening}
+\section{A longer unmarked path}\label{sec:long}
+The common-direction condition in Theorem~\ref{tri} uses a single
+contact. For a longer path the following result still gives a
+finite search, with no cutoff on the number of leaves assumed.
+
+\begin{proposition}[A finite cap]\label{cap}
+Suppose the record is compatible with a single cycle of $n\ge3$
+sites. Write $b=M_0-n$. Then $b\ge0$ and
+\begin{equation}\label{capbound}
+ M_0\le\cyc\le n+\min\bigl\{\lceil n/2\rceil b,\
+                     \lfloor(nb+n-2)/2\rfloor\bigr\}.
+\end{equation}
+For algebraic waiting transforms the minimum in the single-cycle
+class is decidable, including incompatibility.
+\end{proposition}
+\begin{proof}
+Balance the silent graph and replace every attached tree by a star
+with distinct local pole magnitudes. This uses spectral decomposition
+of the killed tree block. A coupling column has a sum of squares
+on each eigenspace, and the resulting positive residues give leaves
+as in~\eqref{contact}. The terminal matrix is unchanged. Let $r_i$
+be the number of leaves at path vertex $i$, numbered in order along
+the unmarked path for this proof. Put $r=\sum_i r_i$.
+
+In this symmetric model the difference $n+r-M_0$ is the dimension
+of the hidden eigenvectors with zero terminal couplings, summed over
+eigenvalues. Indeed at a pole the rank in~\eqref{dimension} is the
+rank of the map from the hidden eigenspace to the terminals. Its
+kernel extends by zero at the terminals to eigenvectors of the
+full silent matrix. This includes eigenspaces contributing no
+pole at all.
+
+Fix a common eigenvalue and let $I$ be the set of path sites
+with a leaf resonant there. At each of these sites the path
+amplitude must vanish, by the leaf equation. Eliminate all
+nonresonant leaves. On each nonempty interval between successive
+members of $I$, the path recurrence then has at most one free
+amplitude. On an exterior interval the terminal value and the
+boundary equation give zero throughout. The resonant leaf amplitudes
+are uniquely recovered from the equations at their parents.
+If $I$ is empty, recursion from one end gives only zero.
+
+For any adjacent pair $i,i+1$ the kernel dimension at this eigenvalue
+is therefore at most
+$|I|-|I\cap\{i,i+1\}|$. When both sites belong to $I$ the interval
+between them is empty, which accounts for the second subtraction.
+Summing gives $r_i+r_{i+1}\le b$. Cover the path by $\lceil n/2\rceil$
+adjacent pairs for the first bound on $r$. The two endpoint leaf
+sets together use at most $M_0-2$ dimensions. Their vectors couple
+directly to the terminals, in separate directions at any shared
+eigenvalue. They form a direct summand of the hidden matrix.
+Adding this endpoint inequality to the $n-1$ adjacent inequalities
+gives the other bound.
+
+To decide compatibility, first check the necessary spectral
+conditions in Section~\ref{sec:kernel}, including constant diagonal
+balance. Enumerate star sizes to~\eqref{capbound}. Match the
+resolvent in~\eqref{waiting} by polynomial coefficient identities
+and impose positive rates. The real closed field decision theorem
+\cite{basu} applies. A two-site ring instead has a direct unobserved
+channel, detected by the off-diagonal of $E$. Its return matrix is
+diagonal and private stars suffice whenever both diagonal entries
+are sums of positive simple fractions.
+\end{proof}
+
+\newpage\thispagestyle{opening}\subsection{When a terminal can be removed}
+Suppose every pole with positive left residue has rank one and
+positive right residue. A private left residue is impossible since
+subtracting any positive multiple of $\diag(1,0)$ would violate
+positive semidefiniteness. In a single-cycle realization the left
+terminal then has only one silent neighbor.
+
+For $n\ge4$ let $a$ be the rate from that terminal to its neighbor,
+$b$ the reverse rate, and $r_0$ the left marked rate. Delete the
+left terminal and regard $b$ as the new left marked rate, retaining
+the right marked rate. If $U$ is the new terminal inverse matrix,
+Schur complementation gives
+\begin{align}
+ M_{00}&=z+r_0+a-ab/U_{00},&
+ M_{01}&=a U_{01}/U_{00},\nonumber\\
+ M_{10}&=b U_{10}/U_{00},&
+ M_{11}&=U_{11}-U_{10}U_{01}/U_{00}.\label{strip}
+\end{align}
+The constant and $1/z$ terms of $M_{00}-z$ fix $a,b$. Thus the
+entire reduced problem is observed. Conversely an admissible
+shorter realization can be extended by restoring the old terminal.
+A positive drive can always be oriented by relabeling the signs.
+For this recursion only, the shorter problem may also have zero
+drive. The record argument allows that case.
+
+\begin{corollary}[Savings at every ring length]\label{extend}
+For $n\ge3$ and $M\ge n$ there are records with
+\[
+ \all=M,\qquad \cyc=M+\lfloor(M-n)/2\rfloor
+\]
+whose single-cycle realizations have ring length $n$.
+\end{corollary}
+\begin{proof}
+Start with the sharp pair in Corollary~\ref{overhead} at unrestricted
+size $M-n+3$. Prepend $n-3$ plain terminals, one at a time,
+using~\eqref{strip} on both graphs. Choose $a=r_0$ at each extension,
+which preserves the drive. We explain how to ensure every step can
+be uniquely reversed.
+
+Choose the current left marked rate $b$ so that zeros of $U_{00}$
+avoid zeros of $U_{01}$ and poles of $U_{11}$. Initially the marked
+rate enters additively. After an extension the left entry is
+$z+a(2-b/U_{00})$. The next forbidden positions are independent
+of the new $a$, since the off-diagonal entry only scales with $a$
+and the right entry does not depend on it. None of the forbidden
+points is zero, since the off-diagonal at zero is nonzero.
+Thus at most finitely many positive choices are excluded at each step.
+
+The increasing rational function $U_{00}$ has one more zero than
+pole, all simple and negative. This follows from its positive
+slope, negative residues and positive value at zero. Each zero
+makes a shared rank-one pole in the larger return matrix.
+At each old pole involving the left terminal, the Schur complement
+in~\eqref{strip} removes one rank, leaving at most a private right
+residue. Poles involving only the right terminal persist. The
+larger $M_0$ is thus exactly one greater, and the new left
+terminal satisfies the removal condition. Induction proves the claim.
+\end{proof}
+\newpage\thispagestyle{opening}
+\subsection{When no additional state is needed}\label{sec:plain}
+There are two useful ways to go beyond the cap.
+Throughout the rest of this section assume a genuine transform
+$K$ with $E$ diagonal and a positive diagonal balance giving
+\eqref{spectra}, allowing signed $c_i$. Assume the first
+nonzero term of the cross return $\ZZ_{01}$ is positive and
+of order $z^{-(n-2)}$. Let $k$ be the number of shared poles,
+those with $c_i\ne0$. If
+$P(z)=\prod_{c_i\ne0}(z+t_i)$ then
+$\ZZ_{01}P$ is a polynomial of degree $k-n+2\ge0$.
+
+\begin{proposition}[Constant cross numerator]\label{plain}
+If $k=n-2$, a single-cycle realization of size $M_0$ exists.
+In addition, any single-cycle compatible record with
+$M_0-n\le1$ admits size $M_0$.
+\end{proposition}
+\begin{proof}
+Write $\ZZ_{01}=\gamma/P$ with $\gamma>0$. At each shared
+pole take the column $(\sqrt{u_i},c_i/\sqrt{u_i})^{\mathsf T}$.
+The unassigned residue is private on the right, of size
+$v_i-c_i^2/u_i$. Nonshared poles are diagonal.
+Use leaves for all nonzero private terms.
+
+For the shared columns take a positive definite tridiagonal $T$
+with negative adjacent entries, eigenvalues $t_i$ and
+normalized left spectral weights $u_i/\sum u_i$. The sums
+here are over shared poles. Use a left coupling of magnitude
+$\sqrt{\sum u_i}$. Choose the right coupling so that the
+product of the two couplings and all intermediate coupling
+magnitudes is $\gamma$. By the path cofactor formula this
+gives exactly the cross return and therefore the prescribed
+right weights as well. The same construction works when the
+path has only one vertex.
+
+To convert these couplings into rates, write $B$ for the
+nonnegative terminal-to-hidden coupling matrix and include
+the private blocks in $T$. Let $l=(l_0,l_1)^{\mathsf T}$ give
+the terminal balance. The hidden entries of the conjugating
+vector are $T^{-1}B^{\mathsf T}l>0$. The terminal exits follow
+from the row sums as in Theorem~\ref{tri}. The number of
+hidden states is precisely the rank sum.
+
+For the second statement the only case left has $k=n-1$
+and all poles shared with rank one. Both terminals are then
+plain. Removing one by~\eqref{strip} decreases $M_0$ by one.
+Indeed the invisible eigenspaces have exactly the same dimensions
+before and after the removal. A vector vanishing at the old
+terminals must vanish at the new terminal by the bare endpoint
+equation, and conversely a vector vanishing at the new terminals
+extends by zero. The retained principal matrix is unchanged.
+Induct on $n$, using Corollary~\ref{overhead} at $n=3$.
+\end{proof}
+
+\subsection{One zero in the cross return}\label{sec:krylov}
+Suppose now that \emph{all} poles are shared, $k=n-1$, and
+\[
+    \ZZ_{01}(z)=\gamma(z+\theta)/P(z),\qquad\gamma>0 .
+\]
+Here $\theta>0$ since the cross return is strictly positive
+at zero. It differs from every $t_i$ by reduction.
+Form the box and its determinants
+\begin{equation}\label{crossbox}
+ \frac{c_i^2}{v_i}\le x_i\le u_i,\qquad
+ B_j(x)=\det\left[
+      \sum_{i=1}^k \frac{x_i t_i^{p+q}}{t_i-\theta}
+      \right]_{p,q=0}^j,\quad 0\le j\le k-2 .
+\end{equation}
+
+\begin{theorem}[A finite test on the box]\label{boxth}
+A single cycle is possible if and only if some $B_j$ vanishes
+on the box. A zero at a vertex gives the minimum $M_0$.
+Otherwise the minimum is $M_0+1$ if any $B_j$ takes both
+signs on the vertices. In all other cases no single-cycle
+realization exists. A successful $j$ locates a leaf at the
+$j$th internal path site, indexed from zero at the left.
+\end{theorem}
+\begin{proof}
+First separate the endpoint trees. In an actual realization
+replace trees by stars with distinct pole magnitudes at each
+site. A shared pole of the remaining interior problem has a
+rank-one residue. Indeed if an interior leaf is resonant, it
+forces its parent amplitude to vanish. Eliminating all other
+nonresonant leaves splits the path into separate intervals.
+Each resonant leaf amplitude is determined by its parent
+equation. The two terminal couplings then come from orthogonal
+intervals or one of them vanishes, so the pole cannot be shared.
+With no resonant leaf the tridiagonal recurrence leaves at most
+one amplitude. Thus at each observed pole the interior
+contribution has column
+\[
+                  (a_i,b_i)^{\mathsf T}
+               =(\sqrt{x_i},c_i/\sqrt{x_i})^{\mathsf T}.
+\]
+Positivity of the two private residuals gives exactly the box.
+No further observable pole can be canceled by adding positive
+semidefinite residues.
+
+The interior has a realization on $k$ states if it has any
+realization of the required type. To see this, its path has
+$m=n-2=k-1$ sites. When $m\ge2$, use these path endpoints
+as the two terminals, converting the two exit rates to the
+deleted terminals into marked rates to each other. This leaves
+the entire killed interior operator unchanged. The observable
+dimension for this problem is $k$, since its two-terminal
+resolvent, up to the nonzero coupling factors, has exactly
+the $k$ rank-one residues above. This uses the same null-space
+count as in Proposition~\ref{cap}. Proposition~\ref{plain}
+therefore applies at $m\ge3$. For $m=2$ use the direct-channel
+case of Proposition~\ref{cap}. Restoring the original couplings
+preserves the terminal resolvent. At $m=1$ a single contact
+and one leaf suffice. Thus we may use an internal path with
+one extra leaf.
+
+Set $T=\diag(t_i)$ and regard $a,b$ as column vectors.
+They describe the minimal interior by spectral decomposition.
+Apply Gram--Schmidt to the lists $a,Ta,\ldots$ and $b,Tb,\ldots$,
+choosing alternating leading signs. Write $u_r',v_s'$ for the
+resulting unit vectors. Both starting vectors are cyclic. By
+expansion at infinity,
+\[
+ a^{\mathsf T} T^i b=0\quad(0\le i<k-2),\qquad
+ a^{\mathsf T} T^{k-2} b=(-1)^{k-2}\gamma .
+\]
+For a leaf at position $j$, the two recursions along the path
+must first meet at $u_j'=v_{k-2-j}'$. Each recursion reaches
+that site before it can see the leaf. Conversely if these two
+vectors agree, all earlier vectors together with the meeting
+vector are orthonormal. Their three-term recurrences give a
+path with negative adjacent entries. The last remaining
+direction can couple only to the meeting site, where the
+coupling is nonzero by cyclicity. Choose its sign to make that
+entry negative. This is the required path and leaf. The sign
+of the indicated inner product makes the two meeting vectors
+agree whenever they are parallel.
+
+It remains to test this meeting condition. The orthogonal
+complement of the span of $b,Tb,\ldots,T^{k-2-j}b$ is
+\[
+ \operatorname{span}\{a,\ldots,T^{j-1}a,(T-\theta I)^{-1}a\},
+\]
+where the list before the inverse is empty at $j=0$.
+For the last vector use
+$c_i/(t_i-\theta)=-\gamma/P'(-t_i)$ and partial fractions.
+Independence follows since a polynomial of degree below $j$
+cannot agree with $1/(t-\theta)$ at $k$ different points.
+Therefore meeting is equivalent to the existence of a nonzero
+polynomial $q$ of degree at most $j$ such that $q(T)a$ is
+orthogonal to this complement. The displayed span also equals
+the span of $T^i(T-\theta I)^{-1}a$ for $0\le i\le j$.
+The homogeneous equations on $q$ have determinant $B_j$.
+The construction in Proposition~\ref{plain} converts the
+resulting symmetric matrix and couplings into positive rates.
+
+Finally each $B_j$ is affine in every $x_i$ separately, since
+the associated matrix contribution has rank one. Its range
+lies between its extreme vertex values by successive interpolation.
+A zero with no zero vertex therefore gives a sign change
+along some edge. A rank-one residue has a fixed coordinate.
+At a rank-two residue, an endpoint costs one private state and
+an interior choice costs two. The vertex and edge alternatives
+give exactly the claimed costs.
+\end{proof}
+
+\begin{corollary}\label{few}
+For compatible records with $\all-n=0,1,2$, the largest
+possible difference $\cyc-\all$ is respectively $0,0,1$.
+\end{corollary}
+\begin{proof}
+Since $n\le M_0\le\all$, only $M_0-n=2$ remains. If
+$k=n-2$ use Proposition~\ref{plain}. If $k=n-1$ and all poles
+are shared use Theorem~\ref{boxth}. Otherwise either $k=n$
+with all poles shared and rank one, or $k=n-1$ with one
+extra private rank-one residue. At least one terminal is
+then forced plain. Remove it and induct on $n$ with $M_0-n$
+unchanged, starting with the triangle bound. Sharp examples
+follow from Corollary~\ref{extend}.
+\end{proof}
+
+The program \texttt{spine.py} checks the vertex determinants
+for rational transforms with rational rank-two poles. The
+rank-one poles need not be rational. For a chosen left term
+$X(z)=\sum_i x_i/(z+t_i)$ the first modified moment is
+$X(-\theta)$. Each later moment is $\theta$ times the preceding
+one plus an ordinary moment of $X$, so no splitting of the
+rank-one poles is needed. It also reconstructs rational rates
+using the moment Gram matrix, keeping orthogonal path vectors
+unnormalized. The complete waiting matrix is checked again
+from those rates.
+
+\paragraph{An eight-state example.}
+Use four poles at $-1,-2,-3,-4$, with terminal balance the
+identity. In the notation of~\eqref{spectra} let
+\[
+   u=(24,15,15,15),\quad c=(1,3,-9,5),\quad
+   v=(1/22,3/5,27/5,5/3).
+\]
+Use marked rates 2 and 1 and $E=\diag(43,1423/330)$, as
+fixed by row sums. The cross return has numerator
+$12(z+3/2)$ and degree-four denominator. Thus $n=5$.
+Only the first pole has rank two. We have $M_0=7$ and
+only $x=x_1\in[22,24]$ varies in the box. The three determinants
+are
+\[
+     -2(x-23),\qquad -8(31x-135),\qquad -480(41x-15).
+\]
+Only the first can vanish. We need $x=23$, leaving positive
+private weights $1$ and $1/506$ at the two endpoints.
+
+\plotblock{meeting}{3}{\textbf{Testing the location of a branch.}
+The two endpoint leaves (blue) share a pole with the interior.
+The interior uses three path vertices and one leaf. The minimum
+of eight in the single-cycle class follows from the internal
+zero of the first determinant.}
+
+\newpage\thispagestyle{opening}
+\section{Two rational networks with the same record}\label{sec:pair}
+
+We now give an example whose size difference can be inferred even
+from finitely many long-time cumulants. It is useful to have all
+rates before the proof. The following table and Figure~1 specify
+the entire models. A row with pair $ij$ lists the rates $i\to j$
+and $j\to i$. Channel $01$ is observed, positive from 0 to 1.
+The working time unit is the same on both sides.
+
+\begin{table}[h!]
+\centering
+\caption{Exact rates of the six- and seven-state networks.}\label{rates}
+\smallskip\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcrr@{}}\toprule
+Model & Pair & Forward & Reverse\\\midrule
+Both & 01 & $48353783/11261376$ & $24830321/21930048$\\\midrule
+Six & 02 & $32542095959/63615513024$ & $471776099/85476384$\\
+ & 12 & $48373385885/112084475328$ & $71877245/199444896$\\
+ & 13 & $40512629/89286624$ & $1306859/222264$\\
+ & 04 & $11391889903/10602585504$ & $1306859/298368$\\
+ & 14 & $11391889903/2949591456$ & $1306859/1072512$\\
+ & 45 & $351545071/1250012736$ & $1306859/222264$\\\midrule
+Seven & 03 & $1306859/3556224$ & $1306859/222264$\\
+ & 12 & $1306859/298368$ & $3043674611/2483133408$\\
+ & 14 & $1306859/3556224$ & $1306859/222264$\\
+ & 02 & $1306859/1072512$ & $3043674611/690796512$\\
+ & 25 & $11391889903/45937968048$ & $1306859/223584$\\
+ & 56 & $71877245/2070611424$ & $1306859/222264$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the rates come from}
+Introduce a spectral coordinate $x=4+\lambda z$ and rational functions
+\begin{equation}\label{base}
+ \lambda=\frac{889056}{1306859},\qquad
+ u(x)=\frac23(x-1/x),\qquad
+ v(x)=\frac{2x(703x^2-538)}{2329x^2-220}.
+\end{equation}
+For the seven-state model, after tree elimination and diagonal
+scaling, the matrix on its three ring sites is
+\begin{equation}\label{matrix}
+ \begin{pmatrix}u&-7y&-1\\ -1/(7y)&u&-1\\ -1&-1&v\end{pmatrix}.
+\end{equation}
+Here $y=e^\theta$ marks the current. For the silent matrix the
+two terms containing $y$ are both removed. Since $u(4)=5/2$
+and $v(4)=340/147$, the null vector at $z=0,y=1$ can be taken
+to be $(266,74,147)^{\mathsf T}$. At the terminals its ratio is
+$133:37$.
+
+To pass from~\eqref{matrix} to rates, write $D_i(z)$ for a
+diagonal and $m_i>0$ for its slope at infinity in $z$. Write $b_{ij}$
+for the magnitude of the corresponding off-diagonal at $y=1$ and
+$w$ for the stated null vector. The ring rates are
+$b_{ij}w_j/(m_i w_i)$. The side path is obtained from
+\begin{equation}\label{path}
+            \frac{D_i(z)-D_i(0)}{m_i z}-1 .
+\end{equation}
+A rational diagonal with negative simple poles and negative residues
+gives a sum of positive simple fractions in~\eqref{path}. A term
+$a/(z+b)$ is a leaf with outward rate $a$ and return rate $b$.
+Parallel leaves can be converted to a single path as in the argument
+following~\eqref{contact}, or by the continued fraction
+$H_i=a_i(1+H_{i+1})/[b_i+z(1+H_{i+1})]$, ending with zero.
+Elimination adds $z H_i$ to the normalized diagonal. The row sum
+condition follows at zero from $w$. These operations give the
+seven-state rates in Table~\ref{rates}.
+
+\subsection{A second unobserved path}
+After eliminating the third ring site from the silent matrix, its
+terminal block is
+\begin{equation}\label{six}
+ u(x) I_2-\frac{J}{v(x)}
+       =a x I_2-\frac{a I_2+\rho J}{x}
+                      -\frac{b x}{x^2-\omega^2}J,\qquad J=\one\one^{\mathsf T},
+\end{equation}
+where
+\[
+ a=2/3,\quad \rho=55/269,\quad b=549171/378214,\quad
+ \omega^2=538/703.
+\]
+The equality follows by clearing denominators. The middle term on
+the right can use two hidden vertices with diagonal $x$.
+Couple them to the terminals with the negatives of the two columns
+of a nonnegative lower Cholesky factor of $a I_2+\rho J$.
+For the last term take two more vertices with diagonal $x$ and
+coupling $-\omega$. Couple only the first to the terminals, by
+$-\sqrt b$ at both. This gives the left graph of Figure~1.
+
+Restore the two marked entries in~\eqref{matrix}. The terminal
+slopes, the terminal null vector ratio and \emph{the whole silent
+Schur complement} agree. In particular, the same row scaling and
+similarity at the terminals give the same $r_i$ and the same $X$
+in~\eqref{waiting}. Solving for the other null vector components
+uses strictly positive inverses on the connected hidden blocks.
+Row scaling and similarity as above give the six-state rates.
+All square roots disappear from the rates. Directly, in either
+network
+\[
+ \pi_0=\pi_1=413364/1306859,\qquad \pi_0r_0-\pi_1r_1=1 .
+\]
+The symmetric silent construction gives detailed balance off the
+marked edge. Its two real factors $7$ and $1/7$ give affinity
+$\log 49$ on either forward cycle through that edge.
+
+In~\eqref{six}, the residues of the subtracted return terms have
+ranks two, one and one at $0,\omega,-\omega$, respectively.
+The two rank-one directions force equal shared couplings.
+The rank-two pole needs both private contributions in the
+single-cycle class, giving six and seven by Theorem~\ref{tri}.
+
+\subsection{Scaling the difference}
+For $d\ge1$, multiply the original rates in \emph{each} graph by
+$d$. At each original vertex attach $d-1$ new leaves with rate
+$100i$ in both directions on leaf edge $i$, $1\le i<d$. After
+elimination this replaces $z$ in the original resolvent by
+\begin{equation}\label{lift}
+ g_d(z)=\frac1d\left(z+\sum_{i=1}^{d-1}\frac{100i\,z}{z+100i}\right),
+       \qquad W_d(z)=4+\lambda g_d(z).
+\end{equation}
+The additional factor $1/d$ on the resolvent cancels the factor
+$d$ in the marked rates. Both waiting transforms are now the
+same $K(g_d(z))$. The affinity is unchanged and $g_d'(0)=1$.
+No further independent cycle has been added.
+
+Each old return pole has $d$ simple preimages of the same
+residue rank, since $g_d$ increases from $-\infty$ to $+\infty$
+between successive poles and on the two outer intervals.
+The $d-1$ poles of $g_d$ itself give additional private terms
+of rank two from the new leaves at the terminals. Thus
+\[
+       M_0=2+4d+2(d-1)=6d .
+\]
+The forced common direction from the old rank-one terms persists,
+and each of the $d$ preimages of the old rank-two pole still
+requires both private terms. Theorem~\ref{tri} gives $7d$.
+This proves~\eqref{costs} for the complete stationary record.
+
+\section{How many states do the cumulants force?}\label{sec:finite}
+
+We now retain only the cumulants per unit time of net count. The equality
+of records gives the upper bounds. A separate argument is needed
+for each lower bound.
+
+\subsection{A rational equation and its degree}
+For any single-cycle graph, let $U_+,U_-$ be the products of its
+ring rates in the two orientations. Put $\alpha=\tfrac12\log(U_+/U_-)$.
+Here the current is positive. Write $P(z)=\det(zI-Q)$,
+$R(z)=\det(zI-Q_{\rm off})$, where the latter is the principal
+block away from the ring, with unchanged escape rates. Expanding
+the marked determinant gives
+\begin{align}
+ \det(zI-Q_\theta)
+  &=2\sqrt{U_+U_-}\, R(z)
+       \big[\disc(z)-\cosh(\alpha+\theta)\big],\label{eqn}\\
+ \disc(z)&=\frac{P(z)/R(z)+U_++U_-}{2\sqrt{U_+U_-}}.\nonumber
+\end{align}
+Only full turns contribute field-dependent factors. This includes
+parallel channels on a two-site ring. In particular the degree
+difference in the reduced $\disc$ is the ring length $n$. At
+$\theta=-\alpha+\phase\phi$, $-Q_\theta$ is diagonally similar to
+a positive definite Hermitian matrix. Each edge contributes
+$|\sqrt{r_{ij}}\,v_i-e^{\phase\phi_{ij}}\sqrt{r_{ji}}\,v_j|^2$
+to its form. A common nonzero null vector would contradict
+$U_+\ne U_-$. The phases sum to $\phi$.
+
+Let $B(z)$ be the inverse of the scaled cumulant generating
+function at zero. The eigenvalue through zero is simple, with
+derivative one. Thus a list through order $L$ determines $B$
+through $z^L$, and
+\begin{equation}\label{cosh}
+                   \disc(z)=\cosh(\alpha+B(z))
+\end{equation}
+as germs for a full single-cycle model. This is the characteristic
+polynomial method of~\cite{ics}, specialized as in~\cite{trees}.
+
+For our record, taking the determinant in~\eqref{matrix} gives,
+with $\alpha=\log 7$ and $x=W_d(z)$,
+\begin{equation}\label{f}
+ \disc(z)=f(x)=\frac{u(x)^2v(x)-2u(x)-v(x)}2
+ =\frac{2812x^6-28077x^4+27252x^2-3472}{9x(2329x^2-220)} .
+\end{equation}
+Direct substitution gives $f(4)=25/7=\cosh\alpha$ and
+$\lambda f'(4)=24/7=\sinh\alpha$. The three finite poles
+$0,\pm\sqrt{220/2329}$ are simple and have $d$ distinct negative
+preimages each. There are $d-1$ further triple poles at the poles
+of $W_d$. Since the function grows cubically at infinity, its
+reduced numerator and denominator degrees are $6d,6d-3$.
+
+\plotblock{double}{4}{\textbf{The four double roots used in the lower bound.}
+The outer branches of $f$ in the displayed vertical range touch
+the two levels at $-2,-1/2,1/2,2$. Each of the three vertical
+dashes marks a pole. Every indicated contact has $d$ preimages
+under the substitution~\eqref{lift}.}
+
+\subsection{Why the triangle needs more states}
+Suppose another single-cycle model has the same rational function.
+The degree difference forces a triangle. Balance its ring couplings
+and eliminate its trees. The three positive coupling magnitudes
+$b_{01},b_{12},b_{20}$ can all be normalized to one by positive
+diagonal congruence, since the equations $l_i l_j b_{ij}=1$
+have a positive solution. With $D_i(z)$ the resulting diagonal
+entries, comparison of determinants gives
+\begin{equation}\label{identity}
+     2\disc=D_0D_1D_2-D_0-D_1-D_2 .
+\end{equation}
+Each $D_i$ is affine with strictly positive slope, plus terms
+$-c/(z+t)$ with $c,t>0$. This follows by spectral decomposition
+of the eliminated tree. Use one leaf per distinct local pole as
+in~\eqref{path}, and let $s_i$ be that number. The original tree
+requires at least $s_i$ vertices. The triple poles of $\disc$
+are common to all three $D_i$.
+
+\begin{lemma}[Four sets of interpolation points]\label{pins}
+At every preimage under $W_d$ of $x=-2,-1/2,1/2,2$, all
+three $D_i$ are finite and equal to $u(x)$.
+\end{lemma}
+\begin{proof}
+At those four values, $f(x)=\sigma$ with
+$\sigma=1,-1,1,-1$, respectively, and the roots of $f-\sigma$
+are double. In fact
+\[
+ f(x)-1=\frac{(x+2)^2(2x-1)^2(703x^2-2109x-868)}
+                   {9x(2329x^2-220)},\qquad f(-x)=-f(x).
+\]
+The preimages are simple as preimages of $W_d$, so the
+multiplicities remain two for $\disc-\sigma$.
+
+Choose the Hermitian phase with $\cos\phi=\sigma$. If $k\ge1$
+of the three sites have a pole at such a point, the determinant
+of the full pencil with one leaf per pole has a zero of order
+$k+2$. Its nullity must be $k+2$ since the coefficient of $z$
+is positive definite. The $k$ corresponding leaf equations force
+zero amplitude at their parents. All nonresonant leaves can be
+eliminated. The other $3-k$ ring amplitudes determine the remaining
+leaf amplitudes by the parent equations. Already $3-k<k+2$.
+Thus no site has a pole there.
+
+The remaining three-by-three Hermitian matrix has rank one.
+Its principal minors give $D_iD_j=1$ for each pair. The determinant
+identity then gives $D_i=-\sigma=u(x)$ at the point.
+\end{proof}
+
+The rational function $U=u(W_d)$ has $2d-1$ distinct finite poles
+and numerator degree $2d$. If $s_i\le3d-2$, cross multiplication
+in $D_i-U$ gives a numerator of degree at most
+$s_i+2d\le5d-2$. It vanishes at all $4d$ points of
+Lemma~\ref{pins} and at the $d-1$ common poles of $W_d$.
+There are $5d-1$ distinct zeros, so $D_i=U$. In particular
+every site needs at least $2d-1$ poles.
+
+All three sites cannot have response $U$ since $v\ne u$ in
+\eqref{f}. Hence one site has at least $3d-1$ poles. This proves
+\[
+             N\ \ge\ 3+2(2d-1)+(3d-1)=7d .
+\]
+Equality fixes the normalized responses, up to permutation, to
+$u(W_d),u(W_d),v(W_d)$ by~\eqref{identity}. The internal trees
+need not be unique. The full determinant has degree $7d$ and
+the reduced numerator has degree $6d$. The $d$ common factors
+are compulsory even in a minimum single-cycle realization.
+
+\subsection{How the interpolation test uses the data}
+This argument can be implemented without the reference rates.
+For a candidate degree difference three, recover
+$\Phi=H/R=\disc/\sinh\alpha$ by rational interpolation of the
+known series. Put $p=1/\sinh^2\alpha$. Find the double-root factor
+$K_*$ of $H^2-pR^2$ and the triple-pole factor $T_*$ of $R$,
+of degrees $k$ and $t$. For the case here both factors are
+square-free. A scaled diagonal $A/B_*$ with $s$ poles must satisfy
+\[
+        R A+H B_*=0\pmod{K_*},\qquad T_*\mid B_*,
+          \quad \deg A=s+1,\quad\deg B_*=s .
+\]
+These are linear equations. Given one such interpolant, the
+zero count above forces every diagonal with fewer than $k+t-s-1$
+poles to coincide with it. Taking it twice, solve~\eqref{identity}
+for the third diagonal. The code \texttt{pinning.py} checks slopes,
+poles, residues and the positive definite phase-zero matrix at zero.
+The candidate gives a realization by the null-vector construction
+of Section~\ref{sec:pair}. In this family the computation returns
+$k=4d,t=d-1,s=2d-1$.
+
+\subsection{A sufficient number of cumulants}\label{sec:orders}
+
+\paragraph{Prescribed affinity.}
+The first two target cumulants give
+\[
+ F_d=\frac{24683096101009}{40989130701144}
+         +\frac2d\sum_{i=1}^{d-1}\frac1{100i}<\frac23 .
+\]
+Indeed $B_d=B_1\circ g_d$ by~\eqref{cosh}. The first fraction is
+obtained by taking two derivatives in~\eqref{f}. At this drive
+the minimum noise on a two-site ring is $\coth(\alpha/2)/2=2/3$
+\cite{pbs,trees}. Thus any competing single-cycle graph has
+$n'\ge3$. If it has $N'\le7d-1$ sites, its discriminant has
+degrees bounded by $N',N'-3$. Cross multiplication with
+\eqref{f} therefore gives degree at most $13d-4$. Agreement through
+this order forces exact rational equality. The interpolation proof
+excludes $N'<7d$.
+
+\paragraph{Unknown affinity on a single cycle.}
+Write $\disc_1,\disc_2$ for the two rational functions and
+$h=\alpha_1-\alpha_2$. Agreement of the inverse series through
+order $L$ gives
+\begin{equation}\label{pairid}
+   \disc_1^2+\disc_2^2-2\cosh h\,\disc_1\disc_2
+             +\sinh^2 h=O(z^{L+1}).
+\end{equation}
+The right side vanishes identically after clearing denominators
+if $L\ge2\max(6d+N'-2,6d-3+N')$. This is at most $26d-6$
+for $N'\le7d-1$. If $h\ne0$, the identity would make
+$\disc_1^2-1$ a rational square, by completing the square in
+$\disc_2$. The simple zeros in the quadratic factor of $f-1$
+exclude this. Hence the drives agree and the preceding proof applies.
+
+\paragraph{Arbitrary topology.}
+Write $\disc=H/R$ in lowest terms, now \emph{without} the division
+by $\sinh\alpha$. Set $y=e^\theta$. The polynomial
+\begin{equation}\label{minimal}
+       e^\alpha R y^2-2Hy+e^{-\alpha}R
+\end{equation}
+is irreducible over $\mathbb C(z)$ since its discriminant is
+not a square. It is primitive, so it is irreducible in
+$\mathbb C[z,y]$ and over $\mathbb C(y)$ as a polynomial in
+$z$, of degree $6d$. This already proves the lower bound from
+the full current generating function.
+
+For a competing graph with one marked channel the tilted
+determinant multiplied by $y$ has the form $a(z)y^2+b(z)y+c(z)$.
+Here $b$ has degree $N'$ and $a,c$ have degree at most $N'-2$
+because a marked off-diagonal requires at least one more
+off-diagonal in its permutation. Take the resultant in $y$ with
+\eqref{minimal}. Its degree in $z$ is at most $2(6d+N'-2)$,
+by the quadratic resultant formula. It vanishes through order $L$
+on matching data. Indeed it is a polynomial combination of the
+two equations, evaluated at $y=e^{B(z)}$. For $N'\le6d-1$ and
+$L\ge24d-6$ the resultant must vanish identically. A common factor
+contradicts irreducibility and the degree in $z$. This proves
+Theorem~\ref{main}.
+
+\paragraph{Interpretation.}
+The hidden mode can be absent from the observed law even when
+its removal from the single-cycle graph is impossible. A
+six-dimensional realization of the seven-state observation
+already exists within positive Markov dynamics. Allowing a second
+independent cycle changes the physical meaning of the dimension
+bound.
+
+\paragraph{General bounds and the first example.}
+For orientation, the degree bounds in Theorem~\ref{main} give
+the following sufficient orders. The fixed and free columns
+refer to the single-cycle minimum. The last column refers to
+arbitrary topology and arbitrary drives.
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}crrrrr@{}}\toprule
+$d$ & $\all$ & $\cyc$ & Fixed & Free & Any graph\\\midrule
+1 & 6 & 7 & 9 & 20 & 18\\
+2 & 12 & 14 & 22 & 46 & 42\\
+3 & 18 & 21 & 35 & 72 & 66\\\bottomrule
+\end{tabular}
+\end{center}
+For instance at $d=2$ a twelve-state graph can reproduce the
+entire record. Every single-cycle realization requires at least
+fourteen states. Two canceled factors remain even at the minimum.
+Order 22 already forces that size in the single-cycle class at
+the given drive. Determining the earliest sufficient order is
+a separate problem, which we solve below at $d=1$.
+
+\newpage\thispagestyle{opening}
+\section{Shorter tests for the seven-state example}\label{sec:short}
+
+For $d=1$ the observation orders in Theorem~\ref{main} can be
+substantially reduced. Throughout this section the data are the
+Taylor coefficients specified by~\eqref{f}. All terminating
+decimals used as boundaries denote exact rationals.
+
+\begin{theorem}[Minimum size at every observation order]\label{low}
+For the data in Figure~1 the exact minimum total at order $L$
+is as follows. Bold entries mark the first order forcing the
+minimum of the entire record. A fixed drive means $A=\log49$.
+\begin{center}\small\normalfont
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}ll*{11}{c}@{}}\toprule
+Model & Parallel & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & $12+$\\\midrule
+One cycle, fixed & either &3&3&4&6&\textbf{7}&7&7&7&7&7&7\\
+One cycle, free & allowed &2&3&3&4&4&5&6&6&\textbf{7}&7&7\\\midrule
+One drive, fixed & either &3&3&4&5&\textbf{6}&6&6&6&6&6&6\\
+One drive, free & absent &3&3&3&4&4&5&\textbf{6}&6&6&6&6\\
+One drive, free & allowed &2&3&3&4&4&5&5&\textbf{6}&6&6&6\\\midrule
+Any drives & absent &3&3&3&4&4&5&5&5&\textbf{6}&6&6\\
+Any drives & allowed &2&3&3&3&4&4&5&5&5&5&\textbf{6}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \emph{one drive} permits any topology but requires detailed
+balance on deleting the marked edge. The last two rows have
+no constraint on the number or values of the driving forces.
+\emph{Parallel} refers to another, unrecorded direct channel
+between the two terminals. Without it the detector sees every
+direct crossing. In the second row forbidding a parallel
+channel changes only the order-two entry to three.
+All upper bounds use finite rates strictly positive in both
+directions on every present edge.
+\end{theorem}
+
+For example, through order five, inferring a single cycle at
+the given drive requires six states. Keeping the same drive
+and permitting extra equilibrium paths reduces the minimum to
+five. Allowing independent driving forces and a parallel channel
+reduces it to three. The full record itself has no unrecorded
+direct channel, by~\eqref{return}. There is no such guarantee
+for a finite list of current cumulants.
+
+This section proves the first two rows. Section~\ref{sec:any}
+proves the last two, including the lower bounds for graphs with
+irreversible edges. Section~\ref{sec:balance} fills in the
+middle rows. The corresponding finite checks are in
+\texttt{detection.py}, \texttt{sixth\_order.py},
+\texttt{unrestricted.py} and \texttt{balanced.py}.
+
+\subsection{An inverse fact for the nine-term fit}\label{sec:inverse}
+We give the part of the inverse spectral construction needed
+here. It extends the Jacobi path construction for a bare ring
+\cite{kk,ring} to simple poles in different gaps.
+Suppose $\Phi=H/R$ with $\Phi(0)=c>1$, $\Phi'(0)=1$ and
+put $\zeta=\sqrt{c^2-1}$. Let $N=\deg H$, $n=N-\deg R\ge2$.
+Suppose $H$ has $N$ simple negative roots and $R$ has simple
+negative roots in distinct open gaps between them. Take one
+point in each remaining gap with $|\Phi|\ge\zeta$. Require
+positive leading coefficients, $R(0)=1$. Then $\Phi/\zeta$
+is the discriminant of a positive-rate ring of length $n$ with
+$\deg R$ leaves at one site, of affinity $2\operatorname{arccoth}c$.
+
+To prove this, let $D$ be monic with the $n-1$ selected gap
+points as roots. Choose $b>0$ so $b\Phi/D$ has slope one at
+infinity. Every residue is strictly negative by interlacing.
+Use a leaf for each pole coming from $R$, with the pole magnitude
+as diagonal and the square root of the absolute residue as the
+coupling magnitude. At a root $\rho$ of $D$, choose $L_\rho,
+R_\rho>0$ with
+\[
+ L_\rho^2+R_\rho^2=-b\Phi(\rho)/D'(\rho),\qquad
+ 2L_\rho R_\rho=b\zeta/|D'(\rho)|.
+\]
+The gap inequality ensures this is possible. Make a tridiagonal
+path with eigenvalues $-\rho$ and left endpoint weights
+$L_\rho^2/\sum L_\rho^2$ by the orthogonal-polynomial construction
+of Section~\ref{sec:price}. Couple the left end to the distinguished
+site with magnitude $\sqrt{\sum L_\rho^2}$. The product of the
+two endpoint eigenvector components at $-\rho$ is the product
+of the positive path coupling magnitudes divided by $D'(\rho)$,
+by the endpoint cofactor formula. Choose the right coupling so
+the product around the ring is $b\zeta/2$.
+This realizes the right magnitudes $R_\rho$, with the sign of the
+cross term determined by $D'(\rho)$.
+
+Using negative off-diagonals and a single phase $\phi$, elimination
+thus gives the scalar
+\[
+              b(\Phi-\zeta\cos\phi)/D .
+\]
+Its affine part fixes the last diagonal. The phase-zero matrix is
+positive definite at zero, since $c>\zeta$. Replace the two phases
+by $e^{\pm\alpha}$, $\cosh\alpha=c/\zeta$. The Schur complement
+now vanishes at zero. The positive inverse of the path matrix
+and the positive leaf diagonals give a strictly positive null
+vector. Conjugation by it and a change of sign give the required
+row generator. The field dependence and unit mean follow from
+the scalar identity. This also covers a one-vertex path with
+two channels.
+
+\subsection{Unknown drive}
+For a competitor write $c=\coth(A/2)$ and expand
+\[
+     c\cosh B+\sinh B=\sum_{j\ge0} a_j(c) z^j ,
+        \qquad a_0=c,\quad a_1=1 .
+\]
+All coefficients are affine in $c$. The two-site test of
+\cite[Theorem 1]{trees} already fails at order four with free
+affinity. Hence $N'\le6$ gives numerator and denominator degrees
+at most six and three. Write $R=\sum_{j=0}^3 r_j z^j$ with
+$r_0=1$. Degrees seven to nine imply
+\begin{equation}\label{pade}
+             \sum_{j=0}^3 a_{k-j}(c)\,r_j=0,\qquad k=7,8,9.
+\end{equation}
+Let $m_j(c)$ be the four signed maximal minors, using sign
+$(-1)^j$ on deleting column $j$. Their polynomial gcd is one.
+Thus at every possible $c$ the row rank is three and $m_0\ne0$
+is necessary. Put $r_j=m_j/m_0$ and take $H$ to be the product
+of $R$ with the observed series, truncated after degree six.
+
+\paragraph{A smaller realization.}
+Choose $c$ with $m_3(c)=0$. There is exactly one such root
+in $(1.020469784623,1.020469784624)$. Here the denominator
+is quadratic and the numerator has degree six, both with
+positive leading coefficients. The signs are as follows.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrr@{}}
+\toprule
+$z$ & $-600$ & $-30$ & $-8$ & $-3$ & $-1.5$ & $-1.4$ & $-1.06$ & $-1.025$ & $0$\\\midrule
+$H$ & $+$ & $-$ & $+$ & $-$ & $+$ & $+$ & $-$ & $-$ & $+$\\
+$R$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $-$ & $+$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $-30,-8,-3$, $H^2-(c^2-1)R^2>0$. These signs hold on the
+entire isolating interval when the quadratic denominator is
+formed by omitting the cubic term. Root counts use Sturm's
+theorem. The preceding construction gives a four-site ring
+with two leaves at the same site. It matches nine coefficients.
+With five or fewer states both degree budgets would have slack.
+Multiplying numerator and denominator by $1+z$ would then give
+a second, linearly independent solution of~\eqref{pade}. This
+contradicts the row rank. The order-nine minimum is six.
+
+\paragraph{The next coefficient.}
+The tenth condition gives $\sum_{j=0}^3 a_{10-j}m_j=0$.
+This quartic has the root $c_*=25/24$ and three further roots,
+one in each of
+\[
+ c_*+(1.264,1.265)\,10^{-9},\qquad
+ (1.04169,1.04170),\qquad (1.226,1.227).
+\]
+Throughout the first interval the cubic denominator discriminant
+is negative. The last two intervals already fail the order-nine
+moment test of~\cite[Theorem 2]{trees}. Indeed that test fails
+at period six and $c=c_*+10^{-6}$. The feasible sets increase
+with period and decrease with $c$. At $c_*$ the solution is the
+original reduced function, and Lemma~\ref{pins} excludes six
+states. This proves the two exact minima for unknown drive.
+
+\paragraph{Earlier changes of size.}
+The same linear calculation works with smaller degree budgets.
+For a total at most $3+r$ use a denominator of degree at most
+$r$, padding with zeros. Define the matrix
+\[
+ \mathcal A_r(j)=
+   \bigl(a_{4+r+i-k}(c)\bigr)_{0\le i<j,\ 0\le k\le r}.
+\]
+It must annihilate the coefficient vector of the denominator
+when $L=3+r+j$. At $r=0,1$, the maximal minors of
+$\mathcal A_r(r+2)$ have gcd one. Hence respectively three and
+four states are excluded at orders five and seven.
+
+To see the positive fits, take the signed maximal minors of
+$\mathcal A_r(r)$, using the single entry 1 when $r=0$, as
+the denominator. Divide by its constant term. Form the numerator
+as before, truncating at $3+r$. Use the following drives.
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}\toprule
+$r$ & $L$ & $c$ or isolating interval & Additional test points\\\midrule
+0 & 4 & $(1.04138824,1.04138825)$ & none\\
+1 & 6 & $(1.03579321,1.03579322)$ & $-1.4,-1.15$\\
+2 & 7 & $1.02$ & $-1.4,-1.26,-1,-.952$\\\bottomrule
+\end{tabular}
+\end{center}
+For each interval choose the unique root of
+$\det\mathcal A_r(r+1)=0$. This adds the last matching order.
+The gap checks use $-14,-8,-3$, then the indicated additional
+points, then zero. In these successive intervals the sequence
+of roots of numerator ($h$) and denominator ($d$) is
+$hhh(dh)^r$. Indeed exactly the indicated polynomial changes
+sign in each interval, exhausting both degrees. Their leading
+coefficients are positive. At $-8,-3$ the numerator square
+exceeds $(c^2-1)$ times the denominator square. This proves
+the three positive fits by Section~\ref{sec:inverse}.
+Polynomial signs on the two boxes hold throughout, checked
+by rational root counting after clearing squares of denominators.
+
+At order eight and total at most five,
+$\det\mathcal A_2(3)=0$ is a cubic with one root in each of
+\[
+ (0,1),\qquad c_*+(2,3)\,10^{-11},\qquad(1.041668,1.041669).
+\]
+The first is outside the drive range. On the second interval
+the quadratic denominator formed from $\mathcal A_2(2)$ has
+strictly negative discriminant. In particular the two rows
+have full rank and no other denominator direction is possible.
+The last root is excluded by the order-eight test at period
+five and $c=c_*+10^{-6}$, as for the two large roots at order
+ten. Thus the order-eight minimum is six.
+
+Finally $F>1/2$ allows two uniform sites at order two with free
+drive. At order three two states are impossible even with
+arbitrary topology, as shown in Section~\ref{sec:any}.
+Together these arguments give the second row of
+Theorem~\ref{low}.
+
+\subsection{A five-term fit at the original drive}
+Now fix $c=c_*$ and $\zeta=7/24$. Write
+$p(z)=\sum p_j z^j=c_*\cosh B+\sinh B$. The bare polynomials
+truncated after degree three and four have simple negative roots.
+In every gap their absolute values reach at least $\zeta$.
+These are checked as in Section~\ref{sec:inverse} by isolating the
+roots of the polynomial and its two level sets. As $p_4>0$,
+a bare triangle fails at order four. Period two is already excluded
+by $F$. This gives the first three columns in Theorem~\ref{low}.
+
+For order five use~\eqref{matrix} with two equal diagonal functions
+$U$ and a third $V$. Through degree five set
+\[
+ U=\frac52+\frac{12}{25}z-\frac{h z^2}{1+xz},\qquad
+ V=\frac{2p/\zeta+2U}{U^2-1}=\sum v_j z^j.
+\]
+Choose $h,x$ so
+\[
+     G(h,x)=(v_2 v_4-v_3^2,\ v_2 v_5-v_3 v_4)=0 .
+\]
+A root lies in the closed square of radius $w=10^{-8}$ about
+$y_0=(.004989478,.167853500)$. Here is a small rational
+certificate. With $J=G'(y_0)$ form
+$T(s)=s-J^{-1}G(y_0+ws)/w$. The two coordinates are polynomials.
+For each coordinate its absolute coefficient sum is below $1/10$,
+and the sum of the corresponding norms of the two first partials
+is below $1/10$. These checks give a contraction of the unit square
+into its interior. There $h,x>0$, $12x/25>h$, $v_2<0$, $v_3>0$
+and $v_1 v_3>v_2^2$. Replace $V$ by
+$v_0+v_1z+v_2z^2/(1-v_3 z/v_2)$. The five required coefficients
+are unchanged. Each diagonal now has one leaf and positive slope.
+The matrix at zero is as in Section~\ref{sec:pair}, giving a
+six-state fit.
+
+\subsection{Excluding every smaller fit at orders five and six}
+We give the full finite reduction. Write $L=5$ or $6$ and suppose
+a graph has at most $L$ states. Normalize its actual forest
+polynomial $D=\sum_{i=0}^3 d_i z^i$ by a positive factor to be
+chosen below. Its coefficients are nonnegative. Since $n\ge3$,
+no higher term is possible. Put
+\[
+ H=[pD]_{\le L},\qquad P_s=H-s\zeta D,\quad -1\le s\le1 .
+\]
+The square brackets denote truncation. The degree budget makes
+$H/D$ the exact normalized discriminant, with any common factors
+still present. Every $P_s$ has only negative real roots by
+\eqref{eqn}. Its coefficients are nonnegative. The two root counts
+to the right of any cut for $P_{-1}$ and $P_1$ differ by at most
+one. Indeed their Hermitian matrices differ on a single edge,
+with one positive and one negative eigenvalue in the difference.
+The min--max principle proves the assertion.
+
+\paragraph{Linear restrictions.}
+We recall the fixed-drive moment test in~\cite{trees}. Write
+$\alpha=\log 7$. For $j\ge n$ the function
+\begin{equation}\label{G}
+ G_j=\frac{j}{\sinh(\alpha/j)}
+       \{\cosh((\alpha+B)/j)-\cosh(\alpha/j)\},\qquad
+ G_j(z)/z=\int\frac{\nu(\dd x)}{1+xz}
+\end{equation}
+has a probability measure on the nonnegative half-line.
+Let its moments be $\mu_i$, known up to $L-1$ by expansion.
+For $s=0,1$, use a block of size $k_s$ to define
+\[
+ b_s=(\mu_{s+i})_{0\le i<k_s},\qquad
+ M_s(t)=(\mu_{s+i+l}+t\mu_{s+i+l+1})_{0\le i,l<k_s},\qquad
+ B_s(t)=b_s^{\mathsf T}M_s(t)^{-1}b_s .
+\]
+Completing the square in
+$\int x^s[1-(1+tx)q(x)]^2/(1+tx)\,\nu(\dd x)$ for polynomials
+of degree below $k_s$ gives
+\[
+ B_0(t)\le G_j(t)/t\le1-t B_1(t),\qquad t>0.
+\]
+All inverses used here exist, checked by the rational enclosures.
+With $\mathsf T_j(\cosh x)=\cosh(jx)$, use
+\begin{equation}\label{cheb}
+  H(t)/D(t)=\zeta\,\mathsf T_j\bigl(\cosh(\alpha/j)
+                           +\sinh(\alpha/j)G_j(t)/j\bigr).
+\end{equation}
+This gives linear inequalities since $D(t)>0$.
+
+For $L=5$ use $d_3=0$. Using $j=6,k_1=2,t=1$ gives
+$H(1)/D(1)<2.273376212$. At $n=3$, the choice
+$j=3,k_0=2,t=1$ gives $H(1)/D(1)>2.2733759515$.
+At $n\ge4$, $d_2=0$ and $H_5\ge0$ suffice for the same
+lower restriction below. With $d_0+6d_2=1$ we obtain
+\[
+      .157d_0+5.9d_2\le d_1\le .19d_0+6.2d_2 .
+\]
+For $L=6,n\ge4$ use $d_3=0$ and the same normalization.
+The upper bound at $j=6$ and $H_6\ge0$ give
+\[
+     .04d_0+5.25d_2\le d_1\le-(p_6d_0+p_4d_2)/p_5 .
+\]
+Each region is a quadrilateral, including end faces introduced
+by allowing $d_0=0$ in the search.
+
+At $L=6,n=3$ normalize $\sum d_i=1$. Use $j=3,k_0=3,k_1=2$
+at $t=1,5$, rounding the bounds from~\eqref{cheb} outward to
+32 decimal places. Bound the atom $\delta=\nu(\{0\})$ above by
+minimizing $\int(1+u x+v x^2)^2\,\nu(\dd x)$ over $u,v$.
+Taking the leading coefficient at infinity in~\eqref{cheb}
+gives
+\[
+    H_6=4\zeta(\delta\sinh(\alpha/3)/3)^3 d_3
+          \le .012319456 d_3 .
+\]
+For lower degree pairs the two coefficients vanish together.
+These inequalities and the nonnegative coordinates give a
+polytope with ten vertices. Joining its triangulated boundary
+to the reference point $D$ proportional to
+$(4+\lambda z)[2329(4+\lambda z)^2-220]$ gives sixteen tetrahedra.
+
+\paragraph{A quadratic test on a whole simplex.}
+For $P=D$ or $P=P_s$ define a matrix by evaluating
+\[
+ \mathcal B_P(x,y)=\frac{P(x)P'(y)-P'(x)P(y)}{x-y},
+ \qquad \mathcal B_P(x,x)=P'(x)^2-P(x)P''(x)
+\]
+at fixed real arguments. Real-rootedness makes this matrix
+positive semidefinite. It is the sum over roots $\rho$, with
+multiplicity, of outer products of the evaluations of
+$P(x)/(x-\rho)$. Consequently any fixed vector gives a nonnegative
+quadratic form $q(d)$ in the denominator coefficients. On a simplex
+with vertices $a_i$, write $d=\sum_i w_i a_i$, $w_i\ge0$,
+$\sum_i w_i=1$. If all entries $q(a_i,a_j)$ of its polarized
+form are negative, the entire simplex is excluded. If only the
+self-pair of the reference vertex is zero, that vertex is all
+that can remain.
+
+A second test uses the coefficients of $P_{\pm1}$ after translation
+to a rational cut. Strict signs at all vertices give the same signs
+throughout the simplex. Since every root is real, the number of
+sign changes is exactly the number of roots to the right of the
+cut, by Descartes' rule applied in both directions. A count
+difference greater than one is impossible.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Domain & Quadratic or coefficient & Count difference & Cells\\\midrule
+Order five, all periods & 364 & 470 & 834\\
+Order six, period three & 10\,471 & 0 & 10\,471\\
+Order six, longer periods & 445 & 1\,111 & 1\,556\\\bottomrule
+\end{tabular}
+\end{center}
+
+The subdivision records in \texttt{certificates/} specify bisections
+of simplex edges and the test for each final cell. The quadratic
+directions are integers. The levels use $s=0,\pm1,\pm1/2$ or
+odd eighths of either sign. The arguments for $P_s$ are the first
+$L$ values $(x-4)/\lambda$ for $x=-3,-2,-1/2,1/2,2,3$ in
+this order. For $D$ use $-7,-5,-2$. Numerical exploration selected
+the tests. Verification recomputes all signs and the full cover
+using rational arithmetic. At order five nothing remains. At
+order six only the original rational discriminant remains, which
+requires seven states by Lemma~\ref{pins} and the interpolation
+argument. This proves the fixed-drive part of Theorem~\ref{low}.
+
+\section{When the topology is unrestricted}\label{sec:any}
+We now allow the unobserved graph to have its own driven
+currents. The distinction between recording a channel and
+recording all direct transitions between its terminals first
+changes the minimum at order two. It changes the final
+identification threshold from ten to twelve.
+
+\subsection{A spectral obstruction for any marked channel}
+For a graph on $N$ states write the tilted characteristic
+polynomial as
+\begin{equation}\label{unrestricted}
+ H(z)-a(z)y-b(z)/y,\qquad y=e^\theta,\qquad
+ \deg H=N,\quad \deg a,\deg b\le N-2 .
+\end{equation}
+Here $H$ is monic. As in Section~\ref{sec:orders}, the degree
+bound on the marked terms follows by expanding the permutation
+cycle containing one mark. The polynomial $a$ is a sum of
+products of rates times principal determinants on vertices
+outside such a cycle. Each determinant has nonnegative
+coefficients, since the corresponding killed generator has
+spectrum in the closed left half-plane. The same holds for
+$b$. A cycle using both marks is field independent. When
+there is no direct silent channel, the marked cycle in either
+polynomial needs at least three edges, reducing both degree
+budgets to $N-3$.
+
+The signs of the coefficients do not suffice to exclude a
+four-state fit at order eight. The following additional test
+uses a real eigenvalue even when the full generator has
+complex eigenvalues.
+
+\begin{lemma}[Deleting a terminal]\label{perron}
+Let $x$ be the larger of the spectral abscissae of the two
+principal subgenerators obtained by deleting one terminal.
+It is real as an eigenvalue and $x<0$. Necessarily
+\begin{equation}\label{condition}
+           H(x)\le0,\qquad \Delta(x):=H(x)^2-4a(x)b(x)\ge0 .
+\end{equation}
+Moreover if $x\le-h\le0$, then
+\begin{equation}\label{tracetest}
+        H'(-h)\le N\left([z^{N-1}]H/N-h\right)^{N-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D$ for the principal determinant deleting both terminals,
+$L_0,L_1$ for those deleting just one each, and $m$ for the
+product of the two marked rates. Diagonal conjugation can make
+the marked rates $1,m$. Eliminate the hidden vertices. The
+terminal pencil then has the form
+\begin{equation}\label{terminal}
+ \begin{pmatrix}
+       L_0/D&-y-b/(mD)\\
+       -m/y-a/D&L_1/D
+ \end{pmatrix},
+ \qquad
+ L_0 L_1=H D+mD^2+ab/m .
+\end{equation}
+The off-diagonal terms follow by matching the two powers
+of $y$. First suppose all off-diagonal rates are positive.
+The Perron theorem applied after a scalar shift gives
+$x<0$ by killing, and $x$ strictly exceeds the spectral
+abscissa of the hidden block. Thus $D(x)>0$ and the
+hidden resolvent there is nonnegative. In particular
+$a(x),b(x)\ge0$. Since one principal determinant vanishes,
+$H(x)=-mD(x)-a(x)b(x)/(mD(x))$, proving~\eqref{condition}.
+A limit of dense positive graphs covers missing or one-way
+edges. The spectral abscissae depend continuously on the
+matrices. For two vertices use $D=1$ directly.
+
+For~\eqref{tracetest} let $s_i$ be each total escape rate
+minus $h$. All $s_i\ge0$, by comparison with a principal
+subgenerator containing $i$. At $z=-h$ every principal
+minor omitting at least one terminal is nonnegative, including
+smaller principal minors by the same spectral comparison.
+Each is at most the product of its diagonal entries. Indeed,
+expand in the permutation cycle of one vertex. Except for
+the diagonal contribution, each term is a nonpositive rate
+product times a nonnegative complementary minor. Induction
+proves the bound.
+
+For a minor containing both terminals, expand first in
+the cycle of a terminal and keep just the field-independent
+terms. Its diagonal contribution is bounded as before. A
+nontrivial retained cycle again leaves a nonnegative minor,
+including when the cycle uses both marks. Thus the same
+upper bound applies to the field-independent coefficient.
+Summing over all principal minors of size $N-1$ bounds
+$H'(-h)$ by the elementary symmetric sum of order $N-1$
+of the $s_i$. The arithmetic-mean bound on normalized
+elementary symmetric sums gives~\eqref{tracetest}, since
+$\sum_i s_i=[z^{N-1}]H-Nh$.
+\end{proof}
+
+\subsection{The exclusions in the last two rows}
+In this section the drive is free. Write $a_i,b_i$ for the
+coefficients of $a,b$ in ascending order. To construct the
+linear systems, form
+\begin{equation}\label{linmat}
+       P(z)=a(z)(e^{B(z)}-1)+b(z)(e^{-B(z)}-1).
+\end{equation}
+The degree-$N$ coefficient is one, and degrees $N+1$ through
+$L$ vanish. Then $H=[P]_{\le N}+a+b$. This uses only the
+prescribed prefix. If the graph has fewer than $N$ states,
+one can pad its determinant with monic linear factors $z+t$
+for independent killed states. We apply the tests below at
+each new size after the smaller sizes have been excluded.
+
+\paragraph{Two and three states.}
+At $(N,L)=(2,3)$ the unique normalized solution has
+$([z]H)^2<4H(0)$. But for two terminals the constant
+coefficient is at most the product of the two exit rates,
+whose sum is $[z]H$. At $(3,6)$ the unique solution has
+$a_1<0$. If no direct silent channel is allowed, two
+vertices cannot sustain a net count. At $(3,5)$ the two
+homogeneous rows of degrees four and five on the two
+constant coefficients of $a,b$ are nonsingular.
+
+\paragraph{Four states.}
+At $(4,8)$ the normalized solutions form an affine line.
+Nonnegativity of $a_2,b_2$ restricts it to the segment with
+endpoints obtained by setting $a_2=0$ and $b_2=0$, respectively.
+With no direct silent channel, the order-seven system with
+$a_2=b_2=0$ has a unique solution. All three test cases have
+$H>0$ on the negative axis outside
+\[
+                  [-10.3,-7.4]\ \cup\ [-4.5,-1] .
+\]
+On both intervals $\Delta<0$ in each case. For the two
+endpoints indexed by 0 and 1, the polarization
+\[
+           H_0 H_1-2(a_0 b_1+a_1 b_0)
+\]
+is also strictly negative there, where the indices in this
+display refer to the two entire polynomials. These signs
+hold on the full segment by linear and quadratic interpolation.
+This contradicts~\eqref{condition}. All univariate signs
+in these tests use rational evaluations and zero root counts
+in the stated intervals.
+
+\paragraph{Five states without a direct silent channel.}
+At $(5,10)$, setting $a_3=b_3=0$ gives a unique solution.
+On $[-5.5,0]$, $H>0$ outside $[-4.5,-1]$ and $\Delta<0$
+on the latter interval. Thus $x<-5.5$. But $H'(-5.5)>35$
+while the right side of~\eqref{tracetest} at $h=5.5$ is
+less than $.06$. This excludes the solution.
+
+\paragraph{Five states with a parallel channel allowed.}
+Through order twelve the homogeneous rows of degrees 6 to 12
+form a matrix with entries
+\[
+        [z^{k-j}]\,e^{\pm B(z)},\qquad
+       6\le k\le12,\quad 0\le j\le3,
+\]
+with the forward group first. Its kernel has dimension one.
+With $b_3=1$ it has $-.114<a_3<-.113$. Nonnegativity
+forces both polynomials to vanish, contradicting monicity.
+As a check, adjoining degree 13 gives determinant $329$
+modulo $1009$.
+
+\subsection{Making positive rates from two polynomial factors}
+For the matching upper bounds we use~\eqref{terminal} in
+reverse. Choose $m>0$ and $D=\prod_i(z+t_i)$ with $N-2$
+distinct $t_i>0$. Factor
+\begin{equation}\label{factorany}
+             J=HD+mD^2+ab/m=L_0 L_1
+\end{equation}
+into real monic polynomials of degree $N-1$, both positive
+at zero. The return matrix to be realized has residues
+\begin{equation}\label{resid}
+       R_i=\frac{1}{D'(-t_i)}
+           \begin{pmatrix}-L_0& b/m\\a&-L_1\end{pmatrix}_{z=-t_i}.
+\end{equation}
+Each has determinant zero by~\eqref{factorany}. A strictly
+positive rank-one matrix requires just one hidden state,
+using its two positive factors for the outgoing and incoming
+couplings. Its hidden diagonal is $-t_i$.
+
+We also use a two-state version of the invariant cone
+construction in positive realization theory \cite{survey}. Suppose
+$s<t$ and the residues for these pole magnitudes are
+$R_s=p q^{\mathsf T}>0$ and $R_t=u v^{\mathsf T}$,
+with $p,q>0$ and $R_s+R_t>0$ entrywise. The entries of
+$R_t$ may have either sign. Start with the hidden diagonal
+$\diag(-s,-t)$, output matrix $[p,u]$ and input matrix
+$[q,v]^{\mathsf T}$. Consider the open interval of numbers
+$\xi$ with $p+\xi u>0$ componentwise. It contains zero and
+all $v_j/q_j$, by positivity of the sum. Choose two values
+$l<0<r$ in the interval strictly bracketing all those ratios.
+The change of basis
+\[
+                      W=\begin{pmatrix}1&1\\ l&r\end{pmatrix}
+\]
+makes both $[p,u]W$ and $W^{-1}[q,v]^{\mathsf T}$ strictly
+positive. The matrix $W^{-1}\diag(-s,-t)W$ has positive
+off-diagonals. This realizes the two terms of the return
+matrix using exactly two hidden vertices.
+
+At the terminals take the polynomial parts in~\eqref{terminal}.
+The direct silent rates before diagonal similarity are
+$b_{N-2}/m,a_{N-2}$. The affine diagonal terms have slope
+one. At $z=0,y=1$ the terminal matrix has determinant zero,
+positive diagonal and strictly negative off-diagonal.
+Lift a positive null vector to the full matrix by the hidden
+resolvent, which is nonnegative at zero. The lifted vector
+is strictly positive by the chosen couplings. Conjugating
+by this vector gives a generator with zero row sums and
+positive paired rates. Its tilted characteristic polynomial
+is exactly~\eqref{unrestricted}. Simplicity at zero now
+gives the desired cumulants.
+
+\subsection{Four finite constructions}
+The following table completes the linear systems in
+\eqref{linmat}. In every row the solution is unique and the
+nonzero rate polynomials have positive coefficients through
+their respective degrees.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}cclll@{}}\toprule
+$N$ & $L$ & Additional restrictions & $m$ & $t_i$ in order\\\midrule
+3 & 5 & $a_1=.04$ & $10$ & $4.25$\\
+4 & 7 & $a_2=.05,\ b_2=.002$ & $4.25$ & $6,\ 6.5$\\
+5 & 9 & $a_3=b_3=0,\ a_0=2120$ & $7$ & $4.315,\ 4.36,\ 6.5$\\
+5 & 11 & $b_3=.00836$ & $6.27$ & $4.13,\ 4.36,\ 7.81$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Orders five and eleven.}
+At the points $-t_i$ both $a,b$ have alternating signs
+starting positive. The polynomial $J$ is positive there and
+at zero. It is negative at $-3,-8$ for order five, and at
+$-2.94,-4.31,-5.95,-8.85$ for order eleven. This gives
+exactly two simple roots in each interval of the negative
+axis separated by the $-t_i$. Assign one to each factor.
+Interlacing makes every entry of~\eqref{resid} positive.
+
+\newpage
+\paragraph{Orders seven and nine.}
+We list disk centers for the roots of $J(-z)$, grouped by
+factor. At order seven the radii are $.001$, and the centers
+for the two cubics are
+\[
+ (3.034,\ 9.009\pm2.176\phase),\qquad
+ (2.842,\ 6.452\pm.259\phase).
+\]
+At order nine the radii are $10^{-6}$. The two quartics use
+\[
+ \begin{gathered}
+   (2.917162,\ 4.317897,\ 8.558842\pm.811133\phase),\\
+   (2.962503,\ 4.320786,\ 4.989817,\ 6.429476).
+ \end{gathered}
+\]
+Each disk has exactly one root. To verify this, translate
+$J$ to the negative of each center. On the boundary its
+linear term exceeds the sum of the absolute values of all
+other terms, by rational arithmetic on real and imaginary
+parts. The disks are disjoint, and the real-centered disks
+contain real roots by conjugation. Interval substitution into
+\eqref{resid} gives strictly positive entries for all but
+the last residue, and for the sum of the last two. Thus the
+two-state construction applies. The order-nine graph has
+no direct silent channel.
+
+The earlier single-cycle constructions supply three states
+through order four and four through order six without a
+parallel channel. Two states suffice at order two when
+parallel channels are allowed. The six-state graph in
+Figure~1 fits to all orders with no direct silent channel.
+This proves the last two rows of Theorem~\ref{low}.
+
+The program \texttt{unrestricted.py} verifies the linear
+systems, interval signs and disk estimates. Separately, using
+rounded rates with 68 decimal places in the four generators,
+the first $L$ cumulants have absolute errors below $10^{-56}$.
+The next cumulant differs by more than $.0002$ in each example.
+The existence proof uses the exact polynomial factors.
+
+\paragraph{Why the sensor matters.}
+The three-state fit through order five uses a second channel
+between the observed endpoints. Its hidden vertex also provides
+a two-edge alternative. At order nine the five-state fit uses
+three hidden vertices and no direct alternative. At order eleven
+the five-state fit again needs a direct silent channel. In this
+last case one may take the hidden vertices to be mutually
+uncoupled. The difference in the degree budgets for $a,b$ is
+what lets the order-eleven fit pass the linear test. The
+factorization verifies that this freedom is physically usable.
+
+\newpage\thispagestyle{opening}
+\section{Extra cycles with a single drive}\label{sec:balance}
+We finish the middle rows of Theorem~\ref{low}. The unmarked
+graph must now satisfy detailed balance. This permits arbitrarily
+many paths and equilibrium cycles. Let $l_i^2$ be its detailed
+balance weights. Define
+\[
+       e^A=\frac{l_0^2 r_0}{l_1^2 r_1}.
+\]
+The unmarked graph is connected, since a net count is impossible
+on a bridge. The affinity is the same around every simple cycle
+crossing the marked channel in the positive orientation.
+It is positive since the mean is positive.
+
+\subsection{What survives of the phase test}
+In~\eqref{unrestricted} we now have $a=e^A b$. This follows by
+reversing each marked cycle in the permutation sum. Write
+\[
+     c=\coth(A/2),\qquad \zeta=\sqrt{c^2-1},\qquad
+     R=a-b,\qquad p=c\cosh B+\sinh B .
+\]
+Then $R(0)>0$, $R$ has nonnegative coefficients and
+$H/R=p$ as a germ. The degree of $R$ is at most $N-2$
+or $N-3$ according to the detector. A common positive
+normalization of $H,R$ is harmless.
+The two-phase balancing argument still makes
+\begin{equation}\label{phase2}
+          H-s\zeta R,\qquad -1\le s\le1,
+\end{equation}
+real-rooted with negative roots. Indeed, after balancing the
+unmarked edges, the field $-A/2+\phase\phi$ balances the marked
+amplitudes up to a phase, with $s=\cos\phi$. The edge quadratic
+form is positive definite since $A>0$. The two extreme matrices
+still differ by a rank-two matrix of inertia $(1,1)$.
+The polynomial $R$ itself can have nonreal roots, as the
+five-state example below illustrates.
+
+There is another useful implication. Suppose the translated
+coefficients of one of~\eqref{phase2} about $t<0$ are strictly
+positive. Then the corresponding Hermitian matrix plus $tI$
+is positive definite, since the translated polynomial has no
+nonnegative root. Every complementary determinant in the
+marked-cycle expansion has nonnegative translated coefficients.
+Indeed it omits both terminals and is therefore a principal
+determinant of that shifted Hermitian matrix. Thus all
+coefficients of $R(z+t)$ must be nonnegative.
+
+\subsection{Fixed drive}
+At two states all silent channels merge into one parallel
+channel. Since $F<2/3$, two states fail. The positive fourth
+coefficient $p_4$ excludes three states at order four, since
+$R$ then has degree at most one and $p_3>0$.
+
+At order five suppose $N=4$. Normalize $R=1+u z+v z^2$.
+Then $p_5+u p_4+v p_3=0$. Eliminate $v$, leaving
+$0\le u\le-p_5/p_4$. With $H=[pR]_{\le4}$ the discriminant
+of $H-\zeta R$ is negative at zero and has no root on
+this closed interval. This rational Sturm test excludes
+four states.
+
+At order six suppose $N=5$. Write $R=\sum_{i=0}^3 d_i z^i$.
+Now $H=[pR]_{\le5}$ and
+\begin{equation}\label{driveelim}
+         d_1=-(p_6 d_0+p_4 d_2+p_3 d_3)/p_5 .
+\end{equation}
+The three free coordinates are nonnegative. By homogeneity,
+normalize $(d_0,d_2,d_3)$ to the triangle with intercepts
+$1,1/30,1/6000$ on the three axes. The finite proof uses
+the tests of Section~\ref{sec:short} plus the preceding
+translated-coefficient test. The file \texttt{balanced.tree}
+covers this triangle by 1199 cells. Of these, 217 fail a
+quadratic or coefficient sign, 524 fail the two-phase count
+and 458 fail a translated coefficient of $R$ when
+$H+\zeta R$ has all positive translated coefficients.
+Only the degree-five polynomials in~\eqref{phase2} are tested
+for real roots. No forest interpretation of $R$ is used.
+
+With no parallel channel there is a short separate calculation.
+Set $R=1+u z+v z^2$ and eliminate $v$ by~\eqref{driveelim}.
+At $z=-6/\lambda$ test $H-\zeta R$, and at $z=-2/\lambda$
+test $H+\zeta R$, using $\lambda$ in~\eqref{base}.
+For either polynomial $P$ we require
+$(P')^2-PP''\ge0$. Both expressions are strictly concave
+quadratics in $u$, negative at $.347$. At that point the
+first has negative derivative, the second positive derivative.
+Together they exclude the entire real line.
+
+\subsection{A free choice of the single drive}
+At total $N$, let $r$ be the allowed degree of $R$.
+At $L=N+r+1$ the determinant
+\begin{equation}\label{detdrive}
+       \det\bigl[p_{N+1+i-j}(c)\bigr]_{0\le i,j\le r}
+\end{equation}
+must vanish. Each entry is affine in $c$. Recover $R$ from
+the signed maximal minors of the first $r$ rows, and form
+$H=[pR]_{\le N}$. In all the boxes used here the first
+minor is nonzero. This applies also to smaller denominator
+degrees by zero padding.
+
+Without a parallel channel we need only the new exclusion
+at $(N,L)=(5,8)$. The cubic is the one in the order-eight
+test of Section~\ref{sec:short}. At both roots above one,
+$P=H-\zeta R$ violates $(P')^2-PP''\ge0$ at $-6/\lambda$.
+This avoids any assumption about the roots of $R$.
+
+Allowing a parallel channel, take $r=N-2$. The following
+table gives the number of roots of~\eqref{detdrive} above
+one, followed by the number eliminated at each test.
+\begin{center}\small
+\begin{tabular}{@{}ccrrrr@{}}\toprule
+$N$ & $L$ & Roots & $d_r/d_0<0$ & Derivative & Quadratic\\\midrule
+3 & 5 & 2 & 1 & 1 & 0\\
+4 & 7 & 2 & 1 & 0 & 1\\
+5 & 9 & 3 & 1 & 0 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+The derivative test means that $(H+\zeta R)'$ is a quadratic
+with negative discriminant, contradicting real-rootedness
+of the cubic. The last column uses the same quadratic
+inequality at $-6/\lambda$ as above. The roots are isolated
+in rational intervals of width at most $10^{-58}$ for this
+table. Interval evaluation of the minors and these signs
+suffices. The code checks the root counts as well.
+
+\subsection{Two five-state constructions}
+We describe the two extra upper bounds needed here. For
+$A=\log49$ and $L=5$, choose
+\[
+     R=1+.33407z+.028028z^2,\qquad H=[pR]_{\le5}.
+\]
+This quadratic $R$ has negative discriminant. At order eight
+with a free drive and a silent parallel channel, choose
+$e^{-A/2}=.142317$. Solve the three linear equations
+$[z^j](pR)=0$ for $6\le j\le8$ with cubic $R$ normalized
+at zero, and put $H=[pR]_{\le5}$ again. In each case
+divide both polynomials by the leading coefficient of $H$.
+Set $a=(c+1)R/2$ and $b=(c-1)R/2$.
+Use~\eqref{factorany} with the following rational data.
+The separators are listed as positive magnitudes.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clll@{}}\toprule
+$L$ & $m$ & $t_i$ & Separators\\\midrule
+5 & $6.235$ & $4.152,\ 6.128,\ 7.5$ & $2.94,\ 5.7,\ 6.4177,\ 8.8$\\
+8 & $9.42$ & $1.10929,\ 7,\ 16.55$ & $1.10923,\ 2.98,\ 10,\ 22$\\\bottomrule
+\end{tabular}
+\end{center}
+The polynomial $J$ of~\eqref{factorany} is negative at the
+negated separators, positive at $-t_i$ and at zero.
+As before split the eight roots alternately between the
+two real factors. The diagonal residues of~\eqref{resid}
+are positive. For the off-diagonal terms the two directions
+are in a fixed positive ratio. Their signs are $+,-,+$ at
+order five and $+,+,-$ at order eight. In each case add the
+negative off-diagonal residue to the positive one immediately
+before it. This sum is strictly positive.
+
+One must keep detailed balance in realizing these residues.
+Balance the terminal coordinates by $l_1^2/l_0^2=b/(ma)$.
+The residue matrices become symmetric positive semidefinite
+of rank one. The pair to be mixed has columns $p,u$ with
+$p>0$, $u_0>0>u_1$. The positive cross entry of their sum
+gives $u_0/p_0<p_1/|u_1|$. Choose $r$ strictly between these
+numbers. In the construction of Section~\ref{sec:any}, take
+the rays $(1,-1/r)$ and $(1,r)$ and normalize each to length
+one. They form an orthonormal basis giving strictly positive
+terminal couplings and negative off-diagonals in the hidden
+positive operator. The third column needs no change.
+If a direct silent channel is present, the chosen balance
+symmetrizes that channel too. Conjugation to zero row sums
+preserves reversibility of the unmarked graph and gives
+marked affinity $A$.
+
+The implementation checks the exact signs and independently
+replays both rounded generators, including the silent balance
+ratios. The upper bounds at other orders follow from the
+single-cycle fits and from the six-state realization of the
+full record. The lower bounds at the remaining orders follow
+from the last two rows of Theorem~\ref{low} and monotonicity in
+observation order. This proves all entries.
+
+\paragraph{A distinction at order five.}
+At the prescribed affinity a single cycle requires six states.
+Permitting more equilibrium paths saves one state even when
+every direct crossing is recorded. This saving cannot be
+attributed to an extra source of dissipation. With our time
+unit, the steady entropy production in each model is $\log49$
+in units of Boltzmann's constant per unit time. Indeed, in the
+stationary sum of edge currents times log rate ratios, the
+logarithms of the silent equilibrium weights contribute a
+gradient, whose sum vanishes by current conservation. Only the
+net marked current times $A$ remains. The silent cross
+polynomial of the smaller fit has a conjugate pair of zeros.
+That behavior is impossible for the forest determinant of
+a single cycle.
+
+\newpage\thispagestyle{opening}
+\section{Stability of the exclusion}\label{sec:stable}
+The four contacts in Figure~4 are exact equalities. There is
+nevertheless a neighborhood excluding six-state single-cycle
+models. The following certificate gives a small explicit radius.
+It makes no claim that this radius is optimal or readily resolvable
+in an experiment.
+
+\subsection{When the drive is closely known}
+\begin{proposition}\label{stable}
+Allow $e^{-A}$ to differ from $1/49$ by at most $10^{-15}$
+and each of the eight ratios through order nine to differ from
+the corresponding reference ratio by at most $10^{-15}$.
+Then no single-cycle network with at most six states fits.
+\end{proposition}
+\begin{proof}
+The strict two-site exclusion persists. A putative fit must have
+a denominator of degree at most three. Write $\Lambda$ for the
+unit-mean current series in $\theta$ and solve the ten coefficient
+equations
+\[
+ H(\Lambda(\theta))=
+ [\sinh\theta+\coth(A/2)\cosh\theta]D(\Lambda(\theta))
+                     \pmod{\theta^{10}}.
+\]
+Here $D(0)=1$, $\deg H\le6$ and $\deg D\le3$. For each input this is a linear system $M u=b$. The following
+bounds from \texttt{stability.py} use rational interval arithmetic.
+Let $Z$ be the inverse at the reference, $u_0$ the reference
+solution. Put $L=ZM-I$, $e=Z(b-Mu_0)$. Bound the uncertainty
+in each entry by retaining the linear terms in the eight
+independent errors and the error in $\coth(A/2)$, enclosing the
+higher terms by intervals. The row-sum norm of $L$ is less
+than $.006$. Start with
+$\|u-u_0\|_\infty\le\|e\|_\infty/(1-\|L\|_\infty)$ and apply
+$u-u_0=e-L(u-u_0)$ three times componentwise.
+For a row $w$ evaluate $we$ and $wL$ before bounding the
+correction. This keeps cancellations in polynomial evaluations.
+
+Use $x=4+\lambda z$ as before. The three roots of $D$ are in
+$(-.35,-.25),(-.05,.05),(.25,.35)$ in this coordinate,
+by signs at the endpoints. Thus $N=6$ and $n=3$. At the
+four indicated contacts expand the polynomial
+$\sinh(A/2)H-\sigma D=\sum a_j(x-x_*)^j$.
+The following strict bounds suffice.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$x_*$ & $-2$ & $-.5$ & $.5$ & $2$\\\midrule
+$\sigma$ & $1$ & $-1$ & $1$ & $-1$\\
+Radius $h$ & $.004$ & $.019$ & $.006$ & $.001$\\
+Response error below & $.0071$ & $.2345$ & $.0643$ & $.0014$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $\sum_{j\ne2}|a_j|h^j<.9|a_2|h^2$.
+Rouch\'e's theorem gives two roots in the disk, both real by
+the Hermitian representation. Delete one ring site. Interlacing
+gives a root between them for the remaining principal submatrix.
+There is no forest pole there, so the other two normalized
+diagonals satisfy $D_iD_j=1$. Consequently
+$\disc=-(D_i+1/D_i)/2$ at that root. If
+$|\disc-\sigma|\le\eta$, then
+$|D_i+\sigma|\le\eta+\sqrt{\eta(2+\eta)}$.
+Bounding the polynomial by its absolute term sum and the
+denominator away from zero gives the last row above.
+
+A site with at most one pole has the form
+$D_i=(a x^2+b x+c)/(x-\beta)$. Use one interpolating value $w$
+in each of the four intervals just proved, at the corresponding
+unknown $x$. The four linear equations have rows
+$[x^2,x,1,w]$ and right sides $xw$. The interval determinant
+excludes zero and Cramer's rule gives $|\beta|<.16$, using
+the unrounded bounds in the code. An affine site could use an
+arbitrary dummy pole, so it is impossible. Thus all three sites
+must have one pole and all three must be central, contradicting
+the two exterior denominator roots.
+\end{proof}
+
+\subsection{At the first identifying orders}
+The same type of exclusion is possible at three shorter
+observation budgets. We state explicit conservative radii.
+
+\begin{proposition}[Componentwise perturbations]\label{radii}
+Take all the indicated ratios of the seven-state example,
+including $F$. Independent absolute errors up to the radii
+below still exclude the indicated smaller graphs.
+\begin{center}\small\normalfont
+\begin{tabular}{@{}clll@{}}\toprule
+Order & Excluded size & Inputs & Radius\\\midrule
+6 & Single cycle, at most 6 & five ratios and $e^{-A}$ & $10^{-21}$\\
+10 & Single cycle, at most 6 & nine ratios, free drive & $10^{-17}$\\
+12 & Any graph, at most 5 & eleven ratios & $2\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row permits a silent parallel channel. The first row
+is centered at $e^{-A}=1/49$.
+\end{proposition}
+
+Here are the finite checks for the proposition. The programs
+\texttt{robust.py} and \texttt{sixth\_box.py} use rational
+intervals, with outward rounding to multiples of $10^{-75}$
+where needed. We use powers of the forward series $\Lambda$
+to keep the input coefficients divided by factorials.
+
+\paragraph{A linear system in a box.}
+For an interval matrix $M$, let $M_0$ be its midpoint, $W$
+its entrywise radius, $Z=M_0^{-1}$ and $T=|Z|W$ with absolute
+values taken entrywise. Find a positive weight vector $w$
+such that $\alpha=\max_i(Tw)_i/w_i<1$. Hence $M$ is invertible
+throughout the box with constant determinant sign, by the
+weighted maximum norm. To solve $M x=b$ use $x_0=Zb_0$ and
+\[
+  r=|Z|\operatorname{rad}(b)+T|x_0|,\qquad
+  |x-x_0|\le r+T|x-x_0|.
+\]
+An initial bound is $w\max_i(r_i/w_i)/(1-\alpha)$. Substitution
+on the right ten times gives the componentwise bounds used here.
+The code checks the weight inequality explicitly.
+
+\paragraph{Order twelve.}
+Use the homogeneous marked equation
+\[
+ P(\Lambda(\theta))-(e^\theta-1)a(\Lambda(\theta))
+                    -(e^{-\theta}-1)b(\Lambda(\theta))=0
+                 \pmod{\theta^{13}},
+\]
+where $P$ has degree at most five and no constant term.
+Use its five nonconstant coefficients as independent
+unknowns before imposing any normalization. The twelve rows
+of degrees one to twelve are invertible on the twelve columns
+other than $b_3$. Thus $b_3=0$ would force the zero solution.
+With $b_3=1$ the enclosure gives $-.152<a_3<-.075$, a
+contradiction.
+
+\paragraph{Order ten.}
+Two sites fail the shifted two-by-two moment test at infinite
+drive, throughout the box. At $c=c_*+10^{-6}$ the leading
+shifted three-by-three determinant for six sites is strictly
+negative. Thus $c<c_*+10^{-6}$ by the period and affinity
+tests of~\cite{trees}. Consider the eleven homogeneous
+coefficient rows through degree ten of
+\[
+ H(\Lambda)-(\sinh\theta+c\cosh\theta)D(\Lambda)=0 .
+\]
+Order the columns as $H_0,\ldots,H_6,d_0,\ldots,d_3$.
+Only the last four depend on $c$, so the determinant has
+degree at most four. With $w=c-c_*$ and
+$h=1.2646408964482188\cdot10^{-9}$ its signs on the entire
+input box are as follows, listed at the two endpoints of
+each interval.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Interval for $w$ & Left & Right\\\midrule
+$[-10^{-15},10^{-15}]$ & $-$ & $+$\\
+$[h-10^{-13},h+10^{-13}]$ & $+$ & $-$\\
+$[2\cdot10^{-5},4\cdot10^{-5}]$ & $-$ & $+$\\
+$[.17,.20]$ & $+$ & $-$\\\bottomrule
+\end{tabular}
+\end{center}
+The weighted test proves every sign. The four intervals exhaust
+the roots. The last two are past the drive bound. In the
+second, use the first ten rows with $d_2=1$. The remaining
+columns are invertible, justifying the normalization. The
+cubic discriminant is below $-.001$, using the midpoint
+value plus interval gradient bounds times the coefficient
+radii. This rules out a forest. In the first interval the
+change in $e^{-A}=(c-1)/(c+1)$ is below $10^{-15}$.
+Proposition~\ref{stable} applies.
+
+\paragraph{Order six.}
+The two-site noise bound still excludes period two. Repeat the
+order-six subdivisions from Section~\ref{sec:short}, enclosing
+every coefficient. For the moment bounds a fixed trial vector
+$v$ gives the lower estimate $2v^{\mathsf T}b-v^{\mathsf T}Mv$
+in place of $b^{\mathsf T}M^{-1}b$. Choose $v$ by solving the
+midpoint system. The same trial argument bounds the zero atom
+from above. The four-vertex region for longer periods is rounded
+outward at its upper edge. All 1556 cells remain excluded.
+
+For the triangle let $d_*$ denote the original denominator
+normalized by $\sum d_i=1$. An enlargement of the ten-vertex
+polytope by a factor $1+\epsilon$ about $d_*$ contains all
+perturbed candidates, with $\epsilon<2\cdot10^{-7}$. Indeed for
+each original inequality $a\cdot d\ge0$, let $\widetilde a$
+be an enclosure of the corresponding perturbed normal in the
+same scale. It suffices to take
+\begin{equation}\label{debt}
+ \epsilon\ge \max_i\frac{\widetilde a_i-a_i}{a\cdot d_*}
+\end{equation}
+at every upper endpoint, and $\epsilon\ge0$. Then
+$(d+\epsilon d_*)/(1+\epsilon)$ is in the original polytope
+by nonnegativity of $d$ and the unit sum.
+
+On each enlarged cell bound the polarized entries of its
+original quadratic test from above. Outside the 263 cells
+touching $d_*$ they all remain strictly negative. In each
+touching cell, write $u_0=d_*$ and let $u_i$ denote the other
+vertices. The only potentially nonnegative entry is the
+self-pair of $u_0$. Let $e\ge0$ bound that entry and
+$-b_i<0$ bound the pairs $(u_0,u_i)$. A possible denominator
+$d=\sum\omega_i u_i$ must have $\omega_0>0$ and
+\[
+ 2\sum_{i>0} b_i\omega_i\le e\omega_0,\qquad
+ \|d-d_*\|_\infty
+       \le\frac e2\max_{i>0}\frac{\|u_i-d_*\|_\infty}{b_i}.
+\]
+Both the numerator and the denominator of the ratio scale
+equally in homogeneous cell coordinates. The largest bound
+is below $4\cdot10^{-10}$.
+
+Use this last box in $H=[pD]_{\le6}$ directly, grouping each
+coefficient of the translated polynomial by $d_i$ before taking
+ranges. The three denominator intervals and four contact disks
+of Proposition~\ref{stable} still work. The largest ratio of
+the remainder to the quadratic term on the circles is below
+$.85$. The four response errors are below $.008,.173,.048,.0014$
+in the order of that proposition. The final pole magnitude
+is below $.124$. This gives the same contradiction and
+completes Proposition~\ref{radii}.
+
+\newpage\thispagestyle{opening}
+\section{Interpretation and reproduction}
+The full record cannot distinguish the two graphs in Figure~1.
+Knowing there is only one cycle forces the canceled state.
+Knowing there is only one drive permits the smaller graph.
+The exclusions give no guarantee of a fit at the reference
+size for arbitrary nearby data. The sharp overhead for longer
+paths with $\all-n\ge3$ remains open here. The companion study
+\cite{sampling} treats a different experiment, estimating
+cumulants from one finite record on a ring. Both studies
+assume that the detector misses no crossings.
+
+\paragraph{Reproduction.}
+From the study directory run \texttt{python -B verify.py} with
+the pinned dependencies. The commands \texttt{python -B records.py}
+and \texttt{python -B invisible.py} give the rates. For the complete record use the marking in \texttt{records.py}.
+For the first two values of $d$, the checks use the complete
+generators to compute stationary weights, terminal resolvents,
+cumulants and determinant cancellations. The routine
+\texttt{readout.py} uses the waiting transforms as its input.
+The program \texttt{detection.py} verifies the first two
+and last two rows of the size table, including a separate order-seven
+calculation. Run \texttt{balanced.py} for the middle rows.
+The file \texttt{data/marked-pair.json} contains both
+graphs, the four conditional transforms, the first thirteen
+cumulants and the size table. The checks recover both minima from the transforms and compare
+the size table to the text. No search is needed to verify
+the subdivision files.
+
+\paragraph{Rate examples.}
+The file \texttt{data/short-fits.csv} gives fourteen additional
+finite networks. Group the rows by candidate class and order,
+using the signed increment column to identify the observed pair.
+Numerators and denominators are stored separately. These are
+rounded witnesses, independent of the exact exclusion tests.
+The program \texttt{rate\_examples.py} reconstructs them from
+the isolated spectral data, or from the certified square at
+order five. For example, the Jacobi path construction takes
+gap points $-8,-3$ for three sites and $-30,-8,-3$ for four.
+The following table gives the terminal order of each fit.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Class & Orders & Corresponding totals\\\midrule
+Single cycle, fixed & $3,4,5$ & $3,4,6$\\
+Single cycle, free & $2,4,6,7,9$ & $2,3,4,5,6$\\
+Extra equilibrium paths & $5,8$ & $5,5$\\
+Any drives & $5,7,9,11$ & $3,4,5,5$\\\bottomrule
+\end{tabular}
+\end{center}
+With the exact pair in Figure~1 these examples cover all upper
+bounds in Theorem~\ref{low}. Recomputing derivatives of the
+full tilted generators gives absolute errors below $3\cdot10^{-66}$
+through the indicated orders for the fourteen fits. The next
+cumulant differs by more than $6\cdot10^{-7}$ for each.
+
+\paragraph{Status.}
+Unsigned working manuscript. OpenAI Codex contributed to
+the derivations, writing, figures and software. The finite
+certificates check the stated computations. Independent human
+review and formal verification remain open. No priority claim
+is made.
+
+\newpage\thispagestyle{opening}
+\begin{thebibliography}{99}\setlength{\itemsep}{5pt}
+\bibitem{wait} J. van der Meer, B. Ertel and U. Seifert,
+\href{https://doi.org/10.1103/PhysRevX.12.031025}
+{Thermodynamic inference in partially accessible Markov networks:
+A unifying perspective from transition-based waiting time distributions},
+Phys. Rev. X \textbf{12}, 031025 (2022).
+\bibitem{visible} P. E. Harunari, A. Dutta, M. Polettini and
+\'E. Rold\'an,
+\href{https://arxiv.org/abs/2203.07427}
+{What to learn from a few visible transitions' statistics?},
+arXiv:2203.07427 (2022).
+\bibitem{paths} A. M. Maier, U. Seifert and J. van der Meer,
+\href{https://doi.org/10.1103/p4k1-1dvb}
+{From observed transitions to hidden paths in Markov networks},
+Phys. Rev. Research \textbf{7}, 033067 (2025).
+\bibitem{gu} J. Gu,
+\href{https://arxiv.org/abs/2609.39205}
+{Excursion-resolved thermodynamic inference without observing reverse transitions},
+arXiv:2609.39205 (2026).
+\bibitem{ics} M. Bruderer et al.,
+\href{https://doi.org/10.1088/1367-2630/16/3/033030}
+{Inverse counting statistics for stochastic and open quantum systems:
+the characteristic polynomial approach}, New J. Phys.
+\textbf{16}, 033030 (2014).
+\bibitem{positive} L. Benvenuti and L. Farina,
+\href{https://www.sciencedirect.com/science/article/abs/pii/S016769119800098X}
+{An example of how positivity may force realizations of `large'
+dimension}, Systems Control Lett. \textbf{36}, 261--266 (1999).
+\bibitem{survey} L. Benvenuti,
+\href{https://doi.org/10.1016/j.automatica.2022.110422}
+{Minimal positive realizations: A survey},
+Automatica \textbf{143}, 110422 (2022).
+\bibitem{kienker} P. Kienker,
+\href{https://doi.org/10.1098/rspb.1989.0024}
+{Equivalence of aggregated Markov models of ion-channel gating}
+(1989).
+\bibitem{petkov} S. Petkov,
+\href{https://hexagonmath.org/2611.00658v1}
+{Complete positivity and equilibrium realizations of reversible observations},
+Hexagon 2611.00658v1 (2026).
+\bibitem{trees}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.1/output/pdf/synthesis.pdf}
+{Current cumulants on a cycle with trees: exact inference of ring
+length and affinity}. Unsigned working manuscript, v0.1 (2026).
+\bibitem{br} G. Bordes and B. Roehner,
+\href{https://doi.org/10.2307/1426617}
+{Application of Stieltjes theory for S-fractions to birth and death
+processes}, Adv. Appl. Probab. \textbf{15}, 507--530 (1983).
+\bibitem{basu} S. Basu,
+\href{https://arxiv.org/abs/1409.1534}
+{Algorithms in real algebraic geometry: a survey},
+arXiv:1409.1534 (2014).
+\bibitem{pbs} P. Pietzonka, A. C. Barato and U. Seifert,
+\href{https://doi.org/10.1088/1751-8113/49/34/34LT01}
+{Affinity- and topology-dependent bound on current fluctuations},
+J. Phys. A \textbf{49}, 34LT01 (2016).
+\bibitem{kk} E. Korotyaev and A. Kutsenko,
+\href{https://arxiv.org/abs/0710.2833}
+{Marchenko--Ostrovski mappings for periodic Jacobi matrices},
+arXiv:0710.2833 (2007).
+\bibitem{ring}
+\href{https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/output/pdf/winding.pdf}
+{Winding-current cumulants in Markov rings: the sharp convex hull
+and a sign threshold}. Unsigned working manuscript, Appendix on
+spectral realization, distributed with v0.2 (2026).
+\bibitem{sampling}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/output/pdf/sampling.pdf}
+{How long must a winding current be observed?}
+Unsigned companion working manuscript, v0.3 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2737 @@
+\input{style.tex}
+\newcommand{\shorttitle}{Counting states at fixed cycle affinity}
+\hypersetup{pdftitle={Counting states at fixed cycle affinity}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\la}{\Lambda}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tail}{\mathcal T}
+\newcommand{\step}{\mathcal N}
+\newcommand{\Hk}{\mathcal H}
+\begin{document}
+\heading{Counting states at fixed cycle affinity}{Network size, escape rates and return times from winding cumulants}
+
+\begin{abstract}
+We fix the driving force on one cycle with arbitrary reversible
+trees and ask how few states can reproduce a list of current
+cumulants. For one fixed list of four cumulants, the minimum
+runs through every odd integer from five onward as the drive
+decreases to a finite limit. Four states suffice when the drive
+is free. Another family has an isolated increase at the drive
+of a reference Poisson difference. The increase on approaching
+from stronger driving is unbounded in the observation order.
+We give an exact decision procedure for the general problem,
+a closed four-cumulant classification whenever a two-site
+ring is feasible, and a rank formula for a class of arbitrary
+orders. We also determine the largest possible minimum total
+at each prescribed shortest ring length and affinity. The proof
+localizes the spectral counting measure while retaining control
+of the drive. A high-frequency expansion also gives the exact
+infimum of the largest escape rate on the ring. At strict
+even orders, approaching this infimum forces a diverging
+tree return time with a sharp product limit. In an explicit
+four-cumulant example an exit rate ceiling raises the minimum
+from five states to seven. Near the limiting rate, we compute
+the leading improvement in return time from concentrating the
+slowest branch at a single site.
+\end{abstract}
+
+\plotblock{ladder}{1}{\textbf{The same four observations at different drives.}
+The ratios are $F=3$, $S=49/4$, $K=100$. The limiting affinity is
+$\sqrt{24/5}$. A filled point is attained. At $A=\log9$ the minimum
+is seven states, even though five suffice immediately to its left
+on this reversed logarithmic scale.}
+
+\section{Why the driving force matters}
+If the current measured by a detector is compatible with a small
+network, one might expect additional information about its driving
+force to change the inferred state count only slightly. Figure~1
+gives an example with no such bound. Even with the same three
+dimensionless numbers, the minimum can go from four to arbitrarily
+many states. The thresholds are exact. A small change in a parameter
+can therefore matter more than additional digits of a rate fit.
+
+\newpage
+\subsection{Model and observations}
+Consider a finite, time-homogeneous, irreducible continuous-time
+Markov chain. All edges have strictly positive finite rates in
+both directions. Removing pendant trees leaves one ring of
+$n\ge2$ sites. At $n=2$ the two edges are distinguishable
+channels. The signed count $J_t$ increases by one on a forward
+crossing of one ring edge and decreases by one on a reverse
+crossing. Tree excursions add no increment. Put
+\[
+ A=\log\prod_{i=1}^n\frac{u_i}{w_i}>0,\qquad
+ \alpha=A/2,\quad Q=e^{-A},\quad c=\coth\alpha,\quad
+ \ell=\tanh(\alpha/2),\quad \la=1/\ell .
+\]
+The rates $u_i,w_i$ act on the same edge, in opposite directions.
+In units with Boltzmann's constant one the steady entropy production
+rate is $A$ times the mean winding rate. Indeed tree currents vanish,
+and the equal ring currents multiply log flux ratios that telescope
+to $A$.
+
+Use the ordinary long-time cumulants per unit time
+$C_j=\lim_{t\to\infty}\kappa_j(J_t)/t$. Rescale time to $C_1=1$.
+A list through order $L\ge2$ starts with
+\[
+     F=C_2/C_1,\qquad S=C_3/C_1,\qquad K=C_4/C_2
+\]
+and continues with $C_5/C_1,C_6/C_2,\ldots$ as far as measured.
+Use $n_0$ for the shortest feasible ring and $\Nmin$ for the
+smallest \emph{total} number of states, including every vertex in
+every tree. An attachment site is a ring site with at least one
+incident tree. Unless stated otherwise, $A$ is the same in every
+competitor.
+
+\begin{theorem}[A staircase at fixed observations]\label{ladder}
+Choose $1/5\le V\le1/4$ and set
+\[
+ F=3,\qquad S=6(9/4-V),\qquad K=100 .
+\]
+Define for $j\ge1$
+\[
+  a_j=\sqrt{4j^2 V+2/3},\quad
+  Q_j=\left(\frac{a_j-1}{a_j+1}\right)^j,\quad
+  A_*=\frac1{\sqrt V},\quad Q_\infty=e^{-A_*}.
+\]
+Then $Q_j$ increases strictly to $Q_\infty$. The exact minima are
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Drive & Ring & Attachment sites & Through $S$ & Through $K$\\\midrule
+$0<Q<Q_1$ & $2$ & $1$ & $3$ & $4$\\
+$Q_{n-1}\le Q<Q_n,\ n\ge2$ & $n$ & $n$ & $2n$ & $2n+1$\\
+$Q_\infty\le Q<1$ & \multicolumn{4}{c}{no finite realization}\\\bottomrule
+\end{tabular}
+\end{center}
+The first two minima in each feasible row apply to both lists.
+In the second row at least $n+1$ off-ring states are needed through $K$,
+even if the ring may be arbitrarily long.
+\end{theorem}
+
+For $V=5/24$, $Q_1=5-2\sqrt6$ and $Q_2=1/9$. At $Q=1/10$,
+$.11$, $1/9$ and $.1118$ the minimum totals for the four cumulants
+are $4,5,7,13$, respectively. At $Q=.112$ no finite graph in
+the class works. In general
+\begin{equation}\label{fourthroot}
+   \Nmin\sim 2\left(\frac{A_*^5}{480(A-A_*)}\right)^{1/4}
+          \qquad(A\downarrow A_*).
+\end{equation}
+In particular, realizing a very high step requires very fine
+control of the drive.
+
+\subsection{Other conclusions and relation to earlier work}
+The staircase is proved in Section~\ref{sec:stair}. A different
+effect occurs in Section~\ref{sec:poisson}. Take the exact input
+$(F,S,K)=(5/4,1,1)$. The minimum is five at $A=\log 9$ and four
+on both sides sufficiently close to it. Consequently monotonicity
+of feasibility in the driving force does not extend to monotonicity
+of the minimum total.
+
+Here is a general upper envelope, proved below.
+\begin{theorem}[Largest minimum at fixed shortest ring]\label{worst}
+Fix $A>0$, $n\ge2$ and $L\ge2$. Over all lists through order $L$
+whose shortest ring at this drive is $n$, the maximum value of
+$\Nmin$ is
+\begin{equation}\label{envelope}
+ \begin{cases}
+ n+\one_{\{n=2\}},& L=2,\\
+ (m+1)n,& L=2m+1,\quad m\ge1,\\
+ (m+1)n+1,& L=2m+2,\quad m\ge1.
+ \end{cases}
+\end{equation}
+For each $m\ge1$, the two adjacent orders have sharp examples
+with the same observations through order $2m+1$.
+\end{theorem}
+
+Current fluctuations have long been used to bound kinetic state
+counts and dissipation \cite{bs,pbs}. Higher-order bounds for
+currents on bare rings are discussed in~\cite{pt,region}.
+The characteristic-polynomial method of inverse counting
+statistics \cite{ics} is central here. Our starting point is the
+fixed-length existence test in~\cite{trees}. Earlier work in this
+series \cite{free} minimized total size with free positive drive.
+Its constructions can approach a forward cycle. Prescribing $A$
+prevents that step. We keep both rates positive throughout and
+account for the drive in the lower bound on local spectral variance.
+The distinction already matters at order two.
+
+Sections~\ref{sec:rates}--\ref{sec:delay} study rate constraints. In one
+example the smallest graph needs a total escape rate above
+$296$ million in the chosen time unit. Adding two states
+brings every escape rate below $11000$. We prove that adding
+just one state cannot reach this ceiling.
+
+A separate manuscript~\cite{record} considers complete time-stamped
+records, topology and characteristic factors that cancel.
+Finite observation times are treated in~\cite{sampling}.
+Our results here concern population cumulants. They give
+lower bounds on a compatible graph, with no assertion that the
+observed system is minimal.
+
+\section{Two representations of the same data}\label{sec:notation}
+Let $\lambda(\theta)=\sum_{j\ge1} C_j\theta^j/j!$ be the scaled
+cumulant generating function near zero. It is the simple
+eigenvalue through zero of the row generator with the marked
+forward and reverse entries multiplied by $e^{\pm\theta}$.
+Write $B$ for its inverse near zero and use formal inversion for
+a finite input. Thus
+\begin{align}
+ B(z)&=z-\tfrac F2z^2+\tfrac{3F^2-S}6z^3
+    -\tfrac{15F^3-10FS+FK}{24}z^4+O(z^5),\label{inverse}\\
+ \G_h(B)&=\frac{h}{\sinh(\alpha/h)}
+ \left[\cosh\left(\frac{\alpha+B}{h}\right)
+                      -\cosh\left(\frac\alpha h\right)\right],
+ \qquad f_h=\frac{\coth(\alpha/h)}h .\label{transform}
+\end{align}
+The real parameter $h>0$ in the transform need not denote a
+physical ring. In particular
+\[
+ \G_1(B)=\sinh B+c(\cosh B-1)=z+a z^2+b z^3+d z^4+O(z^5)
+\]
+with
+\begin{equation}\label{coeff}
+ a=(c-F)/2,\qquad b=(1-S-6Fa)/6,\qquad
+ d=(c-FK-(8S+6F^2)a-36Fb)/24 .
+\end{equation}
+
+\subsection{Spectral counting and the drive}\label{sec:measure}
+We recall the facts of~\cite[Sections 2--4]{trees} and give the
+details used in the new estimates. Let $U_+,U_-$ be the forward and
+reverse rate products on the ring. With $P(z)$ the full untilted
+characteristic polynomial and $R(z)$ its principal determinant on
+the forest off the ring, set
+\[
+ \D(z)=\frac{P(z)/R(z)+U_++U_-}{2\sqrt{U_+U_-}},\qquad
+ \Phi(z)=\D(z)/\sinh\alpha=c+\G_1(B(z)).
+\]
+The tilted characteristic polynomial is
+$2\sqrt{U_+U_-}\,R(z)[\D(z)-\cosh(\alpha+\theta)]$, by expansion in
+permutations. At $\theta=-\alpha+\phase\phi$ its roots are
+negative. Indeed the negative tilted generator is similar to a
+positive definite Hermitian matrix $H_\phi$ by balancing each
+edge. The quadratic form is a sum of squared edge differences,
+with both components weighted by the square roots of the outgoing
+rates. A common zero would force $U_+=U_-$.
+
+Use descending order for the full eigenvalue reciprocals
+$Y_i(\phi)$ and the forest reciprocals $x_1,\ldots,x_r$.
+Angular brackets mean uniform average over $[0,\pi]$. Then
+\begin{align}
+ B(z)&=\left\langle \sum_{i=1}^{n+r}\log(1+zY_i)
+                      -\sum_{i=1}^r\log(1+z x_i)\right\rangle,\label{angle}\\
+ \frac{B(z)}z&=\int_0^\infty\frac{\psi(t)}{1+tz}\,\dd t,\qquad
+ \psi(t)=\left\langle\#\{i:Y_i>t\}-\#\{i:x_i>t\}\right\rangle .
+ \label{density}
+\end{align}
+For~\eqref{angle}, average the logarithm of
+$2(\cosh(\alpha+B)-\cos\phi)$, then subtract its value at zero.
+The two logarithms of $1-e^{-(\alpha+B)\pm\phase\phi}$ have
+zero mean in sum. Integrating each log term gives~\eqref{density}.
+Interlacing yields $0\le\psi\le n$ and the total mass is one.
+The support is compact and $\psi=n$ on a neighborhood of zero
+for every finite network.
+
+The continuation of $\alpha+B$ has positive real part and
+imaginary part in $(0,n\pi)$ in the upper half-plane. For the
+real part, $\D$ avoids $[-1,1]$ by the Hermitian calculation.
+Take the logarithm of the exterior solution of
+$w+w^{-1}=2\D$, starting at $w(0)=e^\alpha$. The imaginary
+bound also follows directly from~\eqref{density}, or from the
+ordered arguments in~\eqref{angle}. Hence for $h\ge n$,
+$\G_h(B)$ maps the upper half-plane into itself. It is positive
+on the positive axis. By the representation of complete Bernstein
+functions \cite[Chapter 6]{ssv},
+\begin{equation}\label{measure}
+       \frac{\G_h(B(z))}{z}=\int_{[0,\infty)}
+             \frac{\nu_h(\dd t)}{1+tz},\qquad \nu_h([0,\infty))=1 .
+\end{equation}
+For $h=n$ the mass at zero is strictly positive, by the linear
+growth of $\G_n(B)$ at positive infinity.
+
+\subsection{Two kinds of moments}
+Use $M_j$ for the moments of $\psi(t)\,\dd t$ and $\mu_j$ for
+those of~\eqref{measure} at the specified transform parameter.
+Thus $\mu_j=(-1)^j[z^{j+1}]\G_h(B)$, $\mu_0=1$.
+The two Hankel blocks for a list through order $L$ are
+\begin{equation}\label{blocks}
+ H_0=(\mu_{i+j})_{0\le i,j<\lceil L/2\rceil},\qquad
+ H_1=(\mu_{i+j+1})_{0\le i,j<\lfloor L/2\rfloor}.
+\end{equation}
+Call a list of moments strict when both blocks are positive
+definite. The following test will be used repeatedly.
+
+\begin{proposition}[Length test, \cite{trees}]\label{period}
+At fixed $n,A$, feasibility is equivalent to the existence of a
+probability measure in~\eqref{measure} for the prescribed moments
+at $h=n$, with strictly positive mass at zero. When $n$ is free
+use $\G_\infty=B+B^2/A$ and require strict blocks. A feasible
+fixed length remains feasible, with strict blocks, at every larger
+length. At a singular feasible list, a unique measure with $j$
+positive nodes forces $nj$ or more off-ring states at that period,
+and this count is attainable.
+\end{proposition}
+
+In particular the fixed-length test includes its allowed
+singular boundaries. At order four it reduces to a uniform bare
+ring with $F=f_n,S=K=n^{-2}$, or the following conditions.
+Write $B_0=n^{-2}$, $D=F-f_n$, $s=S-B_0$. Then
+\begin{align}
+ D&>0,\quad S<B_0+\tfrac32(F^2-f_n^2),\label{ceiling}\\
+ K&\ge B_0-\frac{3D(F^2-B_0)}{F}
+              +\left(\frac{4D}{F}-2\right)s+\frac{4s^2}{3FD}.
+              \label{floor}
+\end{align}
+Equality in~\eqref{floor} uses one positive node and the zero
+node. The three-cumulant test just omits the last inequality.
+
+For later use denote the mean, variance and third centered moment
+of the counting density by
+\begin{equation}\label{center}
+  \mu=F/2,\qquad V=F^2/4-S/6,\qquad
+  T=F(3F^2-4S+K)/24.
+\end{equation}
+Here $\mu$ has no subscript. Put
+\begin{equation}\label{Th}
+  \tail_h(\alpha)=f_h^2/4-1/(6h^2)
+    =\frac1{12h^2}+\frac1{4h^2\sinh^2(\alpha/h)} .
+\end{equation}
+Expansion gives
+\[
+       \mu_1=\mu-f_h/2,\qquad \mu_2-\mu_1^2=V-\tail_h(\alpha).
+\]
+At $h=1$ this is an algebraic change of coordinates, even when
+$\G_1(B)/z$ fails to have a positive measure. In particular
+$V=\tail_1+b-a^2$.
+
+\subsection{A transfer product in stationary coordinates}\label{sec:transfer}
+Normalize the current to one and use $q_i$ for the ratio of
+reverse to forward stationary flux on edge $i$.
+Then $0<q_i<1$ and $\prod q_i=Q$. Let $p_i$ be the
+stationary probability at site $i$ including all its branches.
+Eliminating the branches gives an effective diagonal contribution
+\begin{equation}\label{sites}
+ D_i(z)=z\left(\delta_i+
+               \sum_j\frac{h_{ij}}{1+x_{ij}z}\right),\qquad
+ p_i=\delta_i+\sum_j h_{ij},\qquad \sum_i p_i=1,
+\end{equation}
+where $\delta_i>0$ is the root probability and $x_{ij},h_{ij}>0$.
+Indeed the killed tree is diagonally similar to a positive
+definite matrix after negating its generator. Resolving its
+coupling to the root into eigenspaces gives the positive residues.
+The first coefficient is the total mass of the site, by detailed
+balance on its tree. For a direct verification write the killed
+block as $-M$ and the row of entry rates as $a$. The return column
+is $M\one$ and the stationary mass off the root is
+$\delta_i a M^{-1}\one$. The Schur addition is
+$\delta_i z a(zI+M)^{-1}\one$.
+
+One leaf realizes each summand. The ring rates, leaf entry rate
+and leaf return rate on this representation are
+\begin{equation}\label{rates}
+ \frac1{(1-q_i)\delta_i},\qquad
+ \frac{q_i}{(1-q_i)\delta_{i+1}},\qquad
+ \frac{h_{ij}}{\delta_i x_{ij}},\qquad\frac1{x_{ij}} .
+\end{equation}
+Conversely these give exactly the assigned masses and fluxes.
+A set of leaves can also be written as a path by the positive
+continued fraction in~\cite{br,trees}.
+
+Move the counting field into a boundary condition for a right
+eigenvector. Set $j_i=(v_{i+1}-v_i)/(1-q_i)$.
+Elimination gives $j_i=q_{i-1}j_{i-1}+D_i v_i$.
+The map on $(v_i,q_{i-1}j_{i-1})$ is consequently
+\begin{equation}\label{trace}
+ T_i(z)=\begin{pmatrix}1+(1-q_i)D_i&1-q_i\\q_i D_i&q_i\end{pmatrix},
+ \quad
+ \tr(T_n\cdots T_1)=1+Q+(1-Q)\G_1(B).
+\end{equation}
+The determinant of the product is $Q$ and one eigenvalue is
+$e^B$. This proves the trace identity. In particular $B$ is
+specified to any finite order exactly when the trace is.
+
+For an oriented arc from $i$ to $j$ let $q_{ij}$ be the product
+of its edge ratios. Expansion in the $D_i$ gives
+\begin{equation}\label{pair}
+ \G_1(B)=\sum_i D_i+\sum_{i<j}C_{ij}D_iD_j+\cdots,\qquad
+ C_{ij}=\frac{(1-q_{ij})(1-Q/q_{ij})}{1-Q}\le\ell.
+\end{equation}
+More generally the coefficient on any nonempty subset is the
+product of $1-q_{\rm arc}$ over its successive arcs divided by
+$1-Q$. To see this, separate the shear
+$\left(\begin{smallmatrix}1&0\\D_i&1\end{smallmatrix}\right)$
+on the right of each constant transfer. The constants multiply
+by replacing $q$ by its product. Each chosen shear uses the
+single upper-right entry of the next arc. All coefficients are
+positive. For two sites write $C=C_{12}$. Every $0<C\le\ell$
+is obtained by varying $q_1$ in $(Q,1)$ with $q_2=Q/q_1$.
+
+\section{A finite procedure for the total size}\label{sec:algorithm}
+
+\subsection{Correcting only the highest moment}
+Here we give the upper bound in Theorem~\ref{worst} and the
+construction behind the decision procedure. Fix any feasible
+period $n$ and take all $q_i=Q^{1/n}$. If every $D_i=G/n$,
+the transfer product satisfies
+\begin{equation}\label{uniform}
+       \D(z)=\T_n\left(\cosh(\alpha/n)
+              +\frac{\sinh(\alpha/n)}{n}G(z)\right).
+\end{equation}
+This follows by using the trace and determinant of a single
+transfer. It shows that identical local distributions with
+moments $\mu_j$ from $\G_n(B)$ work.
+
+At odd order $L=2m+1$ a rule with zero and at most $m$
+positive nodes suffices. We recall the quadrature argument
+\cite{cf,trees}. For strict blocks put
+$\delta=(e_0^{\mathsf T} H_0^{-1} e_0)^{-1}$. Subtract this
+atom at zero to leave a positive semidefinite matrix of rank
+$m$. The leading block of size $m$ is positive definite.
+Indeed a null polynomial of degree less than $m$ would also
+have vanishing shifted quadratic form, by the available moment
+identities and Cauchy--Schwarz. The shifted block has stayed
+positive definite. Its compressed multiplication operator in
+the polynomial space of degree below $m$ therefore has $m$
+positive nodes. The vector $1$ is cyclic. The resulting
+quadrature is exact through degree $2m$, the final entry being
+the forced Schur complement. At a singular feasible list
+Proposition~\ref{period} supplies the smaller exact rule.
+
+Let $L=2m+2$ with strict blocks. The odd rule on the prefix has
+a last moment $\widehat\mu_{2m+1}<\mu_{2m+1}$, because it attains
+the minimum Schur complement in $H_1$. Write
+$e=\mu_{2m+1}-\widehat\mu_{2m+1}$. Use the odd rule at $n-1$
+sites and a rule with the same prefix and last moment
+$\widehat\mu_{2m+1}+ne$ at one site. The latter blocks are strict.
+At even length $2m+2$ one can subtract half the largest removable
+zero mass from the ordinary block. Both blocks stay positive
+definite and ordinary Gaussian quadrature on the remaining moments
+uses $m+1$ positive nodes. This follows by compressing multiplication
+to degrees at most $m$. Its shifted Gram matrix gives the last
+entry, through degree $2m+1$.
+
+Scale each rule by $1/n$ in~\eqref{sites}. The local series agree
+through degree $L-1$. In degree $L$ of~\eqref{pair} their changes
+enter only through the sum. It equals the sum from identical
+rules with the required last moment. Equation~\eqref{uniform}
+therefore gives the entire target prefix. All rates in~\eqref{rates}
+are positive and the drive is unchanged. For even singular data
+a representing measure with positive zero mass has at most $m$
+positive nodes, since either block would otherwise be full rank.
+The bound follows in all cases. This construction also works
+at $m=0$ with the odd rule replaced by just the zero atom.
+
+\paragraph{Order two.}
+On a bare ring~\eqref{pair} gives $F<c$. With uniform $q_i$,
+vary the stationary masses continuously from equality towards
+concentration at one site. The noise runs from $f_n$ towards $c$.
+Thus every value in $[f_n,c)$ occurs. At $F\ge c$ the shortest
+ring is two and one extra state is necessary and sufficient.
+When the shortest length is greater than two, $F<f_{n-1}<c$.
+This proves the first row of~\eqref{envelope}.
+
+\subsection{Bounding the search and preserving the drive}
+A finite procedure for real algebraic $Q\in(0,1)$ and algebraic
+observations is as follows.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Test unrestricted length by Proposition~\ref{period}. The
+strict tests are polynomial sign tests at $1/A$. Since
+$A=-\log Q$ is transcendental by the Hermite--Lindemann theorem,
+nonzero polynomials with algebraic coefficients cannot vanish.
+Identically zero polynomials are detected directly. Rational
+enclosures decide all remaining signs.
+\item If feasible, find $n_0$ by doubling and bisection. At each
+length $Q^{1/n}$ is algebraic. A singular boundary requires
+checking the positive zero atom. For example, a finite measure
+with $j$ positive nodes has a shifted moment recurrence of
+order $j$. Its leading shifted block of size $j$ and ordinary
+block of size $j+1$ are positive definite. Conversely those
+conditions and exact replay of the recurrence suffice, by
+quadrature of the shifted moments and a positive Schur complement
+at zero. See \cite{trees} for this test.
+\item With the upper bound $U$ from~\eqref{envelope} at $n_0$,
+scan totals $N\le U$ and lengths $n_0\le n\le N$. Match
+\eqref{trace} through degree $L$ with~\eqref{sites} and
+$\prod_i q_i=Q$. Enumerate up to $N-n$ positive nodes.
+Each site needs at most $\lfloor L/2\rfloor$. To replace a
+larger tree apply the same odd or even quadrature to its
+normalized local moments, with no change to $p_i,q_i$.
+This never increases its size.
+\end{enumerate}
+The last tests are polynomial equalities and inequalities, so
+real quantifier elimination decides them \cite{basu}. If $A$
+itself is positive algebraic, the unrestricted test is algebraic
+and the finite tests may keep $Q$ as a parameter. Eliminate
+all other unknowns, including positive radicals defining $f_n$,
+and compare the resulting polynomial signs using transcendence
+of $e^{-A}$. These statements assume effective input descriptions.
+
+The supplied decision code uses rational $Q$ and rational data.
+For example, for $Q=1/9$ a positive cube root of a rational may
+enter a period-three test even if every observation is rational.
+The code uses rational enclosures, with exact algebraic comparisons
+at possible singularities. The remaining real feasibility systems
+can be large. The mathematical decision procedure has no practical
+time guarantee. A software timeout yields bounds.
+
+\subsection{Recovering a rational discriminant directly}\label{sec:recover}
+A useful shortcut works if a candidate has $n$ ring sites and
+at most $r$ off-ring sites and $L\ge n+2r$. Then there is at most
+one rational continuation of $\Phi$ with numerator degree at most
+$n+r$ and denominator degree at most $r$. Cross multiplication
+proves uniqueness. Solve linear equations making the coefficients
+of the product of the observed series and the denominator vanish
+from degrees $n+r+1$ to $L$. Reduce the resulting fraction $H/R$,
+normalizing $R(0)=1$. Its degree difference must be $n$.
+
+\begin{proposition}[One attachment site]\label{gaps}
+Assume $H/R$ is reduced, $\Phi(0)=c$ and $\Phi'(0)=1$. It has a
+realization with at most one attachment site precisely under the
+following conditions.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Both leading coefficients are positive. All roots of $H$
+are simple and negative.
+\item The roots of $R$ are simple, negative, and in distinct
+internal gaps between successive roots of $H$.
+\item Every remaining internal gap has a point with
+$|\Phi|\ge\sqrt{c^2-1}$.
+\end{enumerate}
+The count $n+\deg R$ suffices.
+\end{proposition}
+\begin{proof}
+Sufficiency is the gap construction in \cite[Section 7.1]{record}.
+We include the inverse argument. Delete the distinguished site
+after Hermitian balancing. Its complement consists of its forest
+and an open Jacobi path. The latter has simple spectrum and
+no eigenvector vanishes at an endpoint, by the three-term
+recurrence. Let $D$ be its monic characteristic polynomial in $z$.
+Up to a positive constant, the Schur complement at angle $\pi/2$
+is $\Phi/D$. It has positive leading slope and simple poles
+with negative residues. The two endpoint components of the coupling
+are in quadrature, so their squared contributions add.
+All path poles occur. A forest pole coincident with a path pole
+only increases the magnitude of the residue. It does not remain
+a pole of $\Phi$.
+
+Thus the reduced ratio $\Phi/D$ is strictly increasing between
+its poles and has one zero in each complementary interval.
+All zeros are negative by positive definiteness. Each pole
+of $\Phi$ lies in a different gap. At a path pole $\rho$, varying
+the phase replaces $\Phi$ by $\Phi-\sqrt{c^2-1}\cos\phi$ in this
+Schur expression. Nonpositive residues at both endpoints give
+the third condition. The same proof treats a bare cycle by
+choosing any site.
+\end{proof}
+
+There is a different test for two sites allowing both to carry
+branches. At the level $\phi=\pi$ write
+\[
+  1+\ell\,\G_1(B)=\prod_j(1+y_j z)\bigg/\prod_i(1+x_i z) .
+\]
+The full roots are positive in reciprocal coordinates.
+The counting difference for the two lists must stay between zero
+and two. These conditions also suffice. Starting with two active
+intervals, end one at each $y_j$ and start one at each $x_i$.
+Assign each event to an available one of two labels. This factors
+the ratio into two interlacing factors. The positive-rate
+interpretation is given in the next section.
+
+\paragraph{Checking the levels by root order.}
+The following explains the preliminary filter in \texttt{gaps.py}.
+Write $\xi=\sqrt{c^2-1}$. For a reduced physical candidate all
+roots of $H-s\xi R$ are real and negative for every $|s|\le1$.
+An interior level has only simple roots. Otherwise a small change
+of level on at least one side would create nonreal roots, since
+$R$ does not vanish at a root. Thus each interior root varies
+strictly monotonically with $s$, by implicit differentiation.
+Distinct branches trace disjoint open intervals. The two endpoints
+of each interval are roots of $H^2-\xi^2R^2$, counted with
+multiplicity if two intervals meet. Each interval contains one
+zero of $H$ and no pole. The order of roots relative to poles
+is the same at every level. A canceled factor contributes
+equally to the two counts in~\eqref{density}, so the height
+test applies to the reduced lists too. After these checks
+distinct pole gaps give the construction of Proposition~\ref{gaps}.
+When an inverse with several attachment sites is still needed,
+the general search remains available.
+
+\paragraph{Example with different minimizing lengths.}
+Let $Q=1/729$ and take a six-site ring with $q_i=1/3$,
+$p_i=(2i-1)/36$ for $1\le i\le6$. At the first site put a
+two-step path with forward and return rates $(1,1)$ on its first
+edge and $(2,2)$ on its second. The root mass there is $p_1/3$.
+The other sites are bare. Through order eleven the shortest ring
+is five, by Proposition~\ref{period}. The reduced $\Phi$ has
+degrees $(8,2)$, with denominator $1+5z/2+z^2/2$.
+Every competitor of total at most eight has denominator degree
+at most three, since at least five sites must be on the ring.
+Cross multiplication through order eleven forces exactly this
+rational function. Its degree difference forces six ring sites.
+The minimum is therefore eight. A five-site ring needs at
+least nine states.
+
+\subsection{Exact rates in the input field}\label{sec:rational}
+Even for rational observations and rational $Q$, the value
+$Q^{1/n}$ need not be rational. There is a way to keep the
+rates rational without relaxing any observation.
+
+\begin{proposition}[No field extension in the general upper bound]\label{field}
+Suppose the observations and $Q$ belong to a subfield $K_0$
+of the real numbers. At any feasible period $n$ and $L\ge3$
+the construction of Section~\ref{sec:algorithm} can achieve its
+size bound with rates in $K_0$. At $L=2$, $n+1$ states
+suffice over $K_0$. A singular feasible list at period $n$
+forces $Q^{1/n}\in K_0$.
+\end{proposition}
+\begin{proof}
+First assume strict blocks. Take flux ratios $q_i$ close to
+$u=Q^{1/n}$, in the field, with product exactly $Q$. One may
+choose the first $n-1$ equal to a nearby rational $v$ and the
+last equal to $Q/v^{n-1}$. Put $D_i=Y/n$ and use~\eqref{pair}
+to obtain the polynomial $R_q(Y)$ with linear coefficient one.
+Use
+\[
+              Y=R_q^{-1}\bigl(\G_1(B)\bigr)
+\]
+as a formal series through degree $L$. Its coefficients are in
+$K_0$. At equality of flux ratios this gives $\G_n(B)$, so
+strictness of the two blocks for $Y/z$ persists. Use the same
+quadratures and the same correction of the last moment as
+before. That correction used only the unit coefficients of
+the singleton terms in~\eqref{pair}.
+
+All these operations can be made in the field. The monic
+denominator in reciprocal coordinates of a quadrature rule
+is found by the moment recurrence. Its coefficients are obtained
+by linear solution, as are the coefficients of the rational
+transform with that denominator. For the zero-node rule do this
+after separating the atom at zero. The positive continued
+fraction converting each proper transform to a path uses only
+field operations \cite{br,trees}. Thus individual roots of
+the recurrence need never be adjoined.
+
+For the singular case write $f=f_n$ and consider the same
+moment pencil at $f^\sharp=\tanh(\alpha/n)/n$. The series
+in place of $\G_n(B)$ becomes
+\[
+ \frac n{\cosh(\alpha/n)}
+   \left[\sinh\big((\alpha+B)/n\big)-\sinh(\alpha/n)\right].
+\]
+It too maps the upper half-plane into itself and is positive
+on the positive axis. The imaginary-part bound of
+Section~\ref{sec:measure} suffices. Thus there is a positive
+moment measure at $f^\sharp$.
+
+At the actual $f$, singularity makes $\nu_n$ a finite rule.
+The function $\cosh((\alpha+B)/n)$ is then rational with a
+positive linear part and negative residues. It takes the
+value one at a simple point on the negative axis before
+its first pole when moving left from zero. With no poles
+use the same assertion for an affine function. Its square
+minus one therefore has a simple zero. The transform with
+the hyperbolic sine cannot be rational, so its measure has
+infinite support. Both blocks at $f^\sharp$ are positive
+definite.
+
+Choose a block singular at $f$. Its determinant is a nonzero
+polynomial over $K_0$, all of whose roots are real. In fact
+the block is an affine real symmetric pencil in $f$, positive
+definite at $f^\sharp$, so a congruence reduces it to
+$I+(f-f^\sharp)T$ with $T$ symmetric. Any conjugate of $u$
+over $K_0$ is a root of $X^n-Q$. A nonreal conjugate gives a
+nonreal conjugate of $f=(1+u)/(n(1-u))$. The only possible
+other real conjugate is $-u$, giving $f^\sharp$. Both are
+excluded by the determinant. Hence $u\in K_0$. The exact
+singular rule and its path can now be computed in the field.
+\end{proof}
+
+For example, at $Q=1/9$ in Figure~1 use three flux ratios
+$(1/2,1/2,4/9)$. Then
+\[
+ R_q(Y)=Y+\frac{43}{288}Y^2+\frac5{864}Y^3 .
+\]
+The four alternating moments of $Y/z$ are
+\[
+     1,\qquad \frac{295}{288},\qquad
+          \frac{43549}{41472},\qquad
+          \frac{256404887}{23887872}.
+\]
+The two blocks are strict. The program \texttt{rational\_plan.py}
+constructs a seven-state graph and recovers the four ordinary
+cumulants $(1,3,49/4,300)$ exactly from its generator.
+The proposition concerns the general upper bound. It makes
+no claim about the field of the smallest realization
+for an arbitrary input.
+
+\section{An exact rank formula at arbitrary order}\label{sec:rank}
+Consider the one-site transform
+\[
+  G(z)=\G_1(B(z)),\qquad v_i=(-1)^i[z^{i+1}]G(z).
+\]
+These are computable observations. A physical one-site ring is
+not part of the model. The new condition in this section is that
+$v_0,\ldots,v_{L-1}$ admit a positive representing measure on
+$[0,\infty)$, with no restriction on the mass at zero.
+For example at $L=3$ it holds when $a<0,b\ge a^2$.
+
+\begin{theorem}[Rank law]\label{rank}
+Under this condition let $h$ be the rank of the ordinary Hankel
+block $H_0$ in~\eqref{blocks} formed from $v$. The list is feasible
+and
+\begin{equation}\label{ranklaw}
+                        \Nmin=L+2-h .
+\end{equation}
+Every minimum realization has a two-site ring.
+\end{theorem}
+
+\subsection{Lower bound from the degree at infinity}
+Choose an $h$-node quadrature for the one-site data.
+If $L$ is even and $h=L/2$, ordinary Gaussian quadrature gives
+it, allowing a zero node. If $L$ is odd and $h=(L+1)/2$,
+there must be at least $h-1$ positive nodes in any representing
+measure. The shifted block is positive definite and we can use
+the zero-node rule of Section~\ref{sec:algorithm}. At smaller rank
+a null polynomial for the ordinary matrix forces the support to
+consist of exactly $h$ points. These statements follow also from
+the finite recursion in~\cite{cf}.
+
+Let $\epsilon_0$ be one if the chosen rule includes zero and
+zero otherwise. Denote the $k=h-\epsilon_0$ positive nodes by
+$t_j$. The rational rule is
+\[
+ G_*(z)=z\,W(z)/D(z),\qquad D(z)=\prod_{j=1}^k(1+t_jz),
+        \qquad\deg W=h-1.
+\]
+All coefficients of both polynomials through their degrees are
+positive. The function agrees with $G$ through order $L$.
+
+For a competitor of total $N$ and period $n$, write $G=P_*/R$
+with $P_*=P/(U_+-U_-)$ using the two rate products of
+Section~\ref{sec:measure}. Thus $P_*$ has degree $N$, with
+positive coefficients in every degree from one to $N$.
+Indeed the nonzero eigenvalues of the generator have negative
+real part. The forest determinant has degree $N-n$. Therefore
+\[
+              P_* D-zW R=O(z^{L+1}).
+\]
+The first term has degree $N+k$ and the second has degree
+$h+N-n<N+k$. All coefficients of the first term above the
+second degree are positive. Hence $L\le h+N-n$, which proves
+the lower bound and the restriction on the optimal period.
+
+\subsection{Positive realization by splitting intervals}
+Use a two-site ring and fix any $C$ in $(0,\ell]$.
+Equation~\eqref{pair} becomes
+\begin{equation}\label{factor}
+                1+C G=(1+C D_1)(1+C D_2).
+\end{equation}
+Each factor in~\eqref{factor} with an admissible response has a
+rational function
+\[
+      \frac{\prod_{i=0}^{s}(1+y_i z)}{\prod_{j=1}^s(1+x_j z)},
+      \qquad 0<y_0<x_1<y_1<\cdots<x_s<y_s .
+\]
+Indeed its partial fractions have negative residues and it is
+one at zero. Subtract one and divide by $Cz$ to obtain the
+positive constant and positive simple fractions of~\eqref{sites}.
+The interlacing is equivalent to an indicator of intervals in
+the reciprocal variable, starting at height one and ending at
+height zero. Each numerator root ends an interval and each
+denominator root starts one. The ordered product of two such
+factors is precisely the labeling rule just after
+Proposition~\ref{gaps}, with total initial height two.
+
+Our task is to insert just enough further roots to split the
+\emph{given} rule into two factors without changing the observations.
+In the variable $x=-1/z$, set
+\[
+ A(x)=x^h[D(-1/x)-(C/x)W(-1/x)],\qquad
+ D_*(x)=x^kD(-1/x).
+\]
+The definition of $A$ when $\epsilon_0=0$ uses $h=k$ and
+when $\epsilon_0=1$ uses $h=k+1$. These monic polynomials
+have positive, simple, interlacing roots. To see this, follow
+$1+C G_*(z)$ on the real axis. It increases strictly between
+successive poles, with a positive limit at negative infinity
+in the case of no zero node. The resulting indicator starts
+at height $\epsilon_0$ in the $x$ coordinate, and ends at zero.
+
+Put $N=L+2-h$, $r=N-2$, $p=2-\epsilon_0$. Our quadrature choice
+ensures $r\ge k$. Choose a monic polynomial $B_*$ of degree $r-k$
+with distinct roots in open intervals of height one. Use $B_*=1$
+if there are no extra roots. For $\eta>0$ put
+\[
+ U_\eta=A(0)B_*(0)D_*(0)
+         \left[\prod_{j=1}^p(x-j\eta)-x^p\right] .
+\]
+We seek monic $Y,X$ of degrees $N,r$ satisfying
+\begin{equation}\label{bezout}
+          Y D_* = x^p A X + U_\eta .
+\end{equation}
+Let $X=D_*B_*+V_\eta$, where $V_\eta$ of degree less than $k$
+interpolates $-U_\eta/(x^p A)$ at every root of $D_*$. If
+$k=0$ take $V_\eta=0$. Division now gives $Y$ exactly. At
+infinity,
+\[
+  \frac{Y}{x^2 X}-\frac{A}{x^{\epsilon_0} D_*}
+        =\frac{U_\eta}{x^2 X D_*}=O(x^{-L-1}),
+\]
+which is the required agreement in~\eqref{factor}.
+
+As $\eta\downarrow0$ we have $X\to D_* B_*$ and
+$Y\to x^p A B_*$. Every positive simple root persists in its
+own polynomial. Substitute $x=\eta t$ in~\eqref{bezout}.
+Then $Y(\eta t)/\eta^p$ converges on bounded intervals to
+$A(0)B_*(0)\prod_{j=1}^p(t-j)$. Thus the $p$ additional roots
+are strictly positive and simple. Roots from a common $B_*$
+split since $U_\eta$ has no zero near them.
+
+Starting with two active intervals, the new small roots reduce
+the count to $\epsilon_0$. The other roots reproduce the old
+indicator, except for pairs near $B_*$, where the count can
+move from one to zero or two and back to one. No step leaves
+$[0,2]$. Assigning the steps to two labels gives strictly
+interlacing factors with positive linear terms at infinity.
+Their first derivatives in~\eqref{factor} enforce the unit
+total mass. Equations~\eqref{sites}--\eqref{rates} complete
+the construction and prove Theorem~\ref{rank}.
+
+\paragraph{A simpler implementation in the strict case.}
+When both blocks of $v$ are positive definite, take
+$D_2=\varepsilon z$ and solve
+\[
+              D_1=(G-\varepsilon z)/(1+C\varepsilon z)
+\]
+through order $L$. Small positive $\varepsilon$ preserves the
+strict blocks of $D_1/z$. A single attachment site, with
+$\lfloor L/2\rfloor$ extra states, then suffices. For rational
+$Q$ choose rational $q_1,q_2$ with product $Q$, making $C$
+rational. A rational path is available from the moment
+recurrence. The general interpolation construction in
+\texttt{rank\_law.py} also handles singular data.
+
+\section{The cost of matching a reference drive}\label{sec:poisson}
+
+Take a reference affinity $A_0=2\alpha_0>0$,
+$c_0=\coth\alpha_0$ and $\ell_0=\tanh(\alpha_0/2)$.
+For a fixed $\tau\ge0$, prescribe the series $B$ by
+\begin{equation}\label{poisson}
+       \sinh B+c_0(\cosh B-1)=u(z)=\frac{z}{1+\tau z} .
+\end{equation}
+At $\tau=0$ this describes the difference of two independent
+Poisson processes of rates $(c_0+1)/2$ and $(c_0-1)/2$.
+The data are then $F=c_0$ and every subsequent ratio is one.
+This is a reference list only. All candidate models still have
+at least two ring sites.
+
+\begin{theorem}[Different costs on the two sides]\label{drive}
+For $L\ge3$ take the observations in~\eqref{poisson} through
+order $L$ and vary $A$. Then
+\begin{equation}\label{threecost}
+       \Nmin=
+       \begin{cases}
+       \lfloor L/2\rfloor+2,& A>A_0,\\
+       L+1,& A=A_0,\\
+       2\lceil L/2\rceil,& A<A_0\text{ and two sites are feasible}.
+       \end{cases}
+\end{equation}
+A two-site ring is feasible on a neighborhood of $A_0$.
+At the match every minimum has two ring sites and the numbers
+of states in their attached trees differ by at most one. For
+every $A<A_0$ an arbitrary competitor needs at least
+$2(\lceil L/2\rceil-1)$ off-ring states. In particular the
+free-affinity minimum is $\lfloor L/2\rfloor+2$.
+\end{theorem}
+
+\plotblock{shift}{2}{\textbf{The same eight observations.}
+The observed channel is orange. At $A_0=\log9,\tau=0$ one may use
+$Q=1/16$, $1/9$, and $(1/3+10^{-10})^2$ from left to right.
+The displayed optimal paths use respectively four, seven and
+six off-ring states. The integer counts are exact.}
+
+\subsection{The reference and the stronger side}
+At the reference, the one-site moment measure is $\delta_\tau$.
+Theorem~\ref{rank} gives $L+1$ and fixes the optimal period.
+Also
+\begin{equation}\label{half}
+ \G_2(B)=\frac{2}{\ell_0}
+            \left(\sqrt{1+\ell_0 u}-1\right)
+                    \qquad(A=A_0).
+\end{equation}
+After division by $z$ this is the Stieltjes transform of the
+density
+\[
+    \frac{2}{\pi\ell_0}\sqrt{\frac{\ell_0-x}{x}}\,\dd x,
+           \quad 0<x<\ell_0,
+\]
+translated by $\tau$. Direct integration with
+$x=\ell_0\sin^2 t$ verifies the formula. Both finite blocks
+are strict. Openness proves the asserted neighborhood, including
+on the weaker side.
+
+At any other drive put $\Delta=c-c_0$. Solving~\eqref{poisson}
+gives
+\begin{equation}\label{semicircle}
+ \G_1(B)=u+\Delta\,u^2 J(u),\qquad
+ J(u)=\frac1{1+c_0u+\sqrt{1+2c_0u+u^2}} .
+\end{equation}
+Here $J(u)=\int(1+xu)^{-1}\rho(\dd x)$, with
+\[
+ \rho(\dd x)=
+ \frac{\sqrt{(x-\ell_0)(\ell_0^{-1}-x)}}{\pi(c_0^2-1)}\,\dd x,
+            \qquad \ell_0<x<1/\ell_0 .
+\]
+Indeed rationalizing the square root gives this jump across
+the cut by Cauchy's formula. The mass is $1/2$ and
+$\int x^{-1}\rho(\dd x)=1/(c_0+1)$ by the limit of $uJ(u)$.
+Using $u=z/(1+\tau z)$, the measure for $\G_1(B)/z$ is
+\begin{equation}\label{signed}
+  \left(1+\frac{\Delta}{c_0+1}\right)\delta_\tau
+      -\Delta\int\delta_{\tau+x}\,\frac{\rho(\dd x)}x .
+\end{equation}
+For $A>A_0$, $\Delta<0$. This gives a positive measure
+with an interval of support. The strict version of the rank
+law proves the first line of~\eqref{threecost}.
+
+\subsection{Counting changes of sign}
+For any physical network and any fixed phase put
+$\lambda_\phi=\sinh\alpha/(\cosh\alpha-\cos\phi)$.
+The determinant gives
+\begin{equation}\label{phase}
+      1+\lambda_\phi\G_1(B)
+        =\prod_i(1+Y_i(\phi)z)\bigg/\prod_j(1+x_j z).
+\end{equation}
+Replace $z$ by $-1/s$ with $\im s>0$. The logarithm continued
+from zero at infinity is the Cauchy integral
+$\int \psi_\phi(t)/(t-s)\,\dd t$ of the integer counting
+difference at this phase. The first $L$ coefficients of the log
+fix its moments of degrees zero to $L-1$.
+
+A nonzero integrable density with compact support, finitely many
+sign changes and vanishing moments through degree $L-1$ must
+change sign at least $L$ times. Otherwise a polynomial with one
+root at each sign change would have a nonzero integral against
+the density. Intervals of zero values are skipped.
+
+For an optimal model at the reference, apply this argument to
+the log of~\eqref{factor} with its own $C$. The two interval
+indicators from the factors sum to two near zero. Subtract the
+indicator of $[\tau,\tau+C]$, the log density of $1+C u$. The
+difference starts positive. All its negative intervals occur
+inside the reference interval, when both physical indicators
+are zero. A positive interval between two negative ones needs
+both physical indicators equal to one. There are at least
+$\lceil L/2\rceil$ negative runs, so each factor needs at least
+$\lceil L/2\rceil-1$ starts after zero. Each start costs an
+off-ring state. Since there are only $L-1$ off-ring states at
+the minimum, the two counts differ by at most one.
+
+\subsection{The weaker side}
+Let $A<A_0$, and consider the analytic reference from
+\eqref{poisson} with $s=-1/z$. Define
+\begin{equation}\label{weak}
+ h_0=\operatorname{arcosh}\left(\cosh\alpha_0-
+                 \frac{\sinh\alpha_0}{s-\tau}\right),
+ \qquad w=h_0-(\alpha_0-\alpha)=\alpha+B .
+\end{equation}
+In the upper half-plane use the branch $\re h_0>0$,
+$0<\im h_0<\pi$. For $0<C\le\ell$,
+\begin{equation}\label{plus}
+  1+C\G_1(B)=\frac C{\sinh\alpha}(\cosh w+\cosh\beta),
+  \qquad \cosh\beta=\frac{\sinh\alpha}C-\cosh\alpha\ge1 .
+\end{equation}
+When $\re w=0$ the parenthesis is real positive. Elsewhere
+its imaginary part has the sign of $\re w$. Hence the principal
+log and square root in the open upper half-plane are well
+defined.
+
+At $C=\ell$ we have $\beta=0$. On the real axis write
+$y=s-\tau$ and put
+\[
+       u_*=\frac{\sinh\alpha_0}
+        {\cosh\alpha_0+\cosh(\alpha_0-\alpha)},\quad
+       \theta_*=\tau+u_* .
+\]
+The upper boundary imaginary part of the log in~\eqref{plus},
+divided by $\pi$, is one on $(\tau,\theta_*)$ and nonpositive
+elsewhere. To see this, for $0<y<\ell_0$ the imaginary part
+of $h_0$ tends to $\pi$, and the real part decreases through
+$\alpha_0-\alpha$ at $u_*$. For $\ell_0<y<\ell_0^{-1}$ the
+real part of $h_0$ vanishes. For $y<0$ or $y>\ell_0^{-1}$
+the logarithm is real. The density is strictly negative on the
+open cut $\ell_0<y<\ell_0^{-1}$. It represents the logarithm by
+Cauchy's formula. The possible endpoint singularities are
+logarithmic and the log vanishes at infinity.
+
+Compare with~\eqref{phase} at $\phi=\pi$, where $\lambda_\pi=\ell$.
+The actual minus reference density starts positive, has at
+least $L$ sign changes, and can be negative only when the
+actual integer count vanishes in $(\tau,\theta_*)$. Between
+successive negative runs, at least two upward jumps counted with
+multiplicity are required. There are at most $r$ such jumps.
+This gives the off-ring lower bound in Theorem~\ref{drive}.
+At odd order the construction in Section~\ref{sec:algorithm}
+on a feasible two-site ring attains it.
+
+\subsection{Saving one state at even order}
+Let $L=2k\ge4$ and suppose a two-site ring is feasible. Consider
+\begin{equation}\label{contact}
+ J_C(z)=\frac{2}{C}\bigl(\sqrt{1+C\G_1(B(z))}-1\bigr),
+              \qquad 0<C\le\ell .
+\end{equation}
+At $C=\ell$ this is $\G_2(B)$ for the candidate drive.
+At $C=0$ define the continuous extension $J_0=\G_1(B)$.
+For $C>0$ equation~\eqref{plus} gives a signed measure for
+$J_C(z)/z$ whose sign is nonnegative below $\theta_*$ and
+nonpositive above $\theta_*$. Indeed its density in $s$ is
+$\im J_C(-1/(s+\phase0))/\pi$. The sign follows from the
+same boundary calculation, allowing intervals where the
+square root is real. At $s=\tau$ the possible singularity is
+of order $|s-\tau|^{-1/2}$, so there is no endpoint atom.
+This proves the integral identity by closing the contour.
+The negative part is nonzero on an open interval.
+
+For the two blocks of size $k$ obtained from $J_C/z$ it follows
+that
+\[
+                    \theta_* H_0(C)-H_1(C)\succ0 .
+\]
+At $C=0$ the shifted form is negative on $x-\tau$ by
+\eqref{signed}. At $C=\ell$ it is positive semidefinite by
+feasibility. Therefore at some $C\in(0,\ell]$ the shifted block
+is singular positive semidefinite and $H_0(C)$ is positive
+definite. In the $H_0$ inner product the compressed multiplication
+operator with Gram form $H_1$ is positive semidefinite, with
+cyclic vector $1$. It has $k$ distinct spectral points, including
+zero. Its rule is exact through degree $2k-1$. This gives the
+required positive zero atom with $k-1$ further nodes.
+
+Use this rule at each of the two ring sites with $D_i=J_C/2$.
+Then $(1+C J_C/2)^2=1+C\G_1(B)$ and the given $C$ is available
+at the prescribed drive. The total is $2k$, completing the proof
+of Theorem~\ref{drive}. At $L=4,A_0=\log9,\tau=0$ the theorem
+gives the isolated change stated in Section~1.
+
+\newpage\thispagestyle{opening}
+\section{Four cumulants when the shortest ring has two sites}\label{sec:binary}
+The next result gives the exact minimum over all periods for
+a full region of inputs, including both the uniform exception
+and the lower equality in~\eqref{floor}. Use~\eqref{coeff} and set
+\[
+ t_*=\ell/4,\qquad r=a^2-b,\qquad H=-d+3ab-2a^3,\qquad
+ r_*=\begin{cases}0,&a\le0,\\(\sqrt{a\ell}-a)^2,&a>0.\end{cases}
+\]
+Here $r$ is a moment parameter, no longer a count of off-ring
+vertices. The coordinates result from replacing $z$ in $\G_1(B)$
+by $z/(1+az)$, giving $z-r z^3-H z^4+O(z^5)$.
+
+\begin{theorem}[Two-site classification]\label{binary}
+Suppose two sites are feasible by Proposition~\ref{period}.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item If $0<a\le t_*$ and $b=d=0$, the minimum is two.
+\item Otherwise $a<t_*$ and $r<t_*^2$. If $r\ge r_*$ then the
+minimum is four for $H<-2r^{3/2}$ and five from equality onward.
+\item If $r<r_*$, the minimum is three if one of the two tests
+in Section~\ref{sec:three} succeeds and four otherwise.
+\end{enumerate}
+For the prefix through order three use $0<a\le t_*$ and $b=0$
+for size two. Outside that case the answer is four at $r\ge r_*$
+and three at $r<r_*$.
+\end{theorem}
+
+Indeed~\eqref{pair} on a bare two-site ring gives
+$a=Cp(1-p)$ with $C\in(0,\ell]$, hence the size-two test.
+At $a=t_*$ the uniform exception is necessary. Otherwise
+$r<t_*^2$ since $\tail_1-\tail_2=\ell^2/16$.
+At fixed $a,r$ the value $H$ increases strictly with $K$.
+
+\subsection{Excluding a single attachment at every period}
+We first prove that $r\ge r_*$ requires at least two sites with
+branches whenever $a<t_*$ and a bare pair has been excluded.
+For any bare ring $a>0$ and $b\ge0$, inconsistent with the
+given range. Suppose there is exactly one actual attachment
+site. Delete that site at $\phi=\pi$. The remaining principal
+matrix consists of the forest and an open ring path with
+reciprocal eigenvalues $y_i>0$. Dividing~\eqref{phase} by
+$\prod(1+y_i z)$ leaves a scalar normalized Schur complement
+\[
+   1+z\left(\delta+\sum_i\frac{w_i}{1+t_i z}\right).
+\]
+Here $\delta>0$ from the linear term at infinity and at least
+one positive pole weight occurs from the tree. All other terms
+also have positive weights after zero couplings are discarded.
+Thus the local zero and first two higher moments pass the strict
+three-term tests of \cite[Section 8.1]{free} with one attachment.
+This is a use of the algebraic moment test at one phase.
+
+For clarity we give the short minimization. Normalize all lengths
+by $\ell$ so the first log power is one. The second and third
+powers of $\log(1+\ell\G_1(B))$ in this scale are
+\[
+       F'=1-2a/\ell,\qquad q'=1-3a/\ell+3b/\ell^2 .
+\]
+For plain lengths $X_i=y_i/\ell$ put $l=1-\sum X_i$ and
+$P=F'-\sum X_i^2$. The local moment tests give $l>0,P>l^2$ and
+\begin{equation}\label{third}
+  q'>\sum X_i^3+\frac{l^3+3P^2/l}{4}
+             =\sum X_i^3+v^3-u^3,\qquad v-u=l,\quad v+u=P/l .
+\end{equation}
+At a finite interior minimum, every positive $X_i$ is $u$ or
+$v$, by the derivative $3(X_i-u)(X_i-v)$. A copy of $u$
+leaves a bare list by cancellation. At $u=0$, $v=u$, or
+$v\to\infty$ with bounded objective the same limiting argument
+gives at least $(F')^2$ by Cauchy--Schwarz. In the last case
+$v^j-u^j\to0$ for $j=1,2$. These cases exhaust a bounded
+minimizing sequence after passage to a subsequence.
+
+When $q'\le(F')^2$ only $j$ copies of $v$ and zeros remain, with
+$1/(j+1)<F'$ and $jF'<1$ by the first two powers. At $F'=1$
+there is no such $j$. For $F'>1$ use $j=0$. For $1/2<F'<1$
+use $j=1$ and $v=1-\sqrt{a/\ell}$, $u=1-2\sqrt{a/\ell}$.
+The signed two-position third power in either case is below
+$(F')^2$. Therefore the following bounds hold also at
+$q'>(F')^2$:
+\[
+ b>a^2\quad(a\le0),\qquad
+ b>-a(\ell-2\sqrt{a\ell})\quad(0<a<t_*).
+\]
+They are precisely $r<r_*$. Thus, if $r\ge r_*$, a total of four
+requires two distinct attachment sites on the two-site ring,
+each with exactly one leaf.
+
+\subsection{What two leaves can do}\label{sec:twoleaves}
+Write $p_1=p,p_2=q=1-p$ for the site probabilities.
+At site $i$ normalize the masses in~\eqref{sites} by $p_i$.
+The local random variable $X_i$ with these masses takes values
+$0,x_i$, with both masses positive. Use
+\[
+        y_i=a+\E X_i,\qquad v_i=\operatorname{Var}X_i .
+\]
+Every $y_i>a,v_i>0$ is allowed. The positive value is
+$x_i=y_i-a+v_i/(y_i-a)$. Multiplying~\eqref{factor} and
+using the translated variable gives
+\begin{align}
+  p y_1+q y_2 &= Cpq,\qquad
+   r=y_1y_2-pv_1-qv_2,\label{two12}\\
+  H&=-r(y_1+y_2)
+     +\sum_{i=1}^2 p_i v_i
+      \left(a-\frac{y_{3-i}}{p_i}+\frac{v_i}{y_i-a}\right).
+           \label{two3}
+\end{align}
+For example the translated third local moment is
+$y_i^3+v_i(2y_i+a)+v_i^2/(y_i-a)$, since its two
+positions are $a$ and $a+x_i$.
+
+Suppose $r\ge r_*$. Then $y_1,y_2>0$ by the two equations in
+\eqref{two12}. Both parentheses in~\eqref{two3} are strictly
+negative. Indeed $p_i v_i<y_1y_2-r$. At $a\le0$ this already
+suffices. At $a>0$ the numerator of the first parenthesis after
+multiplication by $p(y_1-a)$ is strictly below
+\[
+ a(p y_1+y_2-pa)-r
+       \le a p(C-a/q)-r\le (\sqrt{a\ell}-a)^2-r\le0 .
+\]
+The first bound follows by eliminating $y_2$ and using $y_1>a$.
+The second maximizes $p(\ell-a/q)$ over $p$.
+Interchange the two sites for the other parenthesis. Hence
+$H<-2r^{3/2}$, including the strict bound at $r=0$.
+
+For the converse take $p=q=1/2$, $C=4t$,
+$y_1=y_2=t$, $v_1=v_2=t^2-r$. Then
+\begin{equation}\label{symm}
+             H(t)=-2t^3+a(t^2-r)+\frac{(t^2-r)^2}{t-a}.
+\end{equation}
+At $t=t_*$ this is the uniform two-site single-leaf rule at
+equality in~\eqref{floor}. Here and below, single-leaf rule means
+one leaf \emph{per} site. Indeed $C=\ell$ and identical responses
+force the two-site transform in~\eqref{uniform}. For $r\ge r_*$
+take $\sqrt r<t\le t_*$. At $a>0$ we have $\sqrt r>a$ since
+$a<t_*$. The limit at the left end is $-2r^{3/2}$, including
+when $a=r=0$. Continuity realizes every admissible lower value.
+The upper bound of five at the threshold and beyond follows
+from Section~\ref{sec:algorithm}.
+
+Now suppose $r<r_*$. Starting from the same lower endpoint
+$t=t_*$ we give continuous two-leaf families with unbounded
+$H$. Put $C=\ell$, $y_1=\ell q^2$, $y_2=\ell p^2$.
+For $a\ge0$ decrease $q$ from $1/2$ towards $\sqrt{a/\ell}$
+and set $v_1=v_2=y_1y_2-r$. The product decreases to $r_*$,
+so the variance stays positive and the term with denominator
+$y_1-a$ diverges to positive infinity. The negative terms
+remain bounded, also at $a=0$, after multiplication by the
+site probabilities. For $a<0$ we have $r<0$. Decrease $p$ from
+$1/2$ to zero and set $pv_1=qv_2=(y_1y_2-r)/2$. In this case
+$y_1/p$ does not occur in the first parenthesis and $y_2/p$
+tends to zero. The contribution $p v_1^2/(y_1-a)$ diverges.
+This proves the four-state upper bound throughout the remaining
+region.
+
+\subsection{The three-state tests}\label{sec:three}
+We have only to distinguish three from four in the last case.
+A bare triangle works exactly when $a,b>0$, $d=0$, and both
+cubics
+\begin{equation}\label{cubic}
+ b z^3+a z^2+z+c\pm\sqrt{c^2-1}
+\end{equation}
+have three real roots counted with multiplicity. Indeed these
+are the two extreme phase tests of Proposition~\ref{gaps}.
+The roots at the middle level are simple, since the extreme
+levels are distinct. All roots in question are negative.
+
+Otherwise the only possibility is a two-site ring with one leaf.
+Let $p$ be the total probability of the site with the leaf, and
+put $y=C(1-p)$. Write $D_1=p z-H_1 z^2/(1+xz)$, where here
+$H_1$ is a scalar with $0<H_1<px$. Then
+\begin{equation}\label{leaf}
+        a=py-H_1,\qquad b=H_1(x-y),\qquad d=-xb.
+\end{equation}
+If $b=0$, then $x=y$, $d=0$, $a>0$, already covered by a bare
+pair. For $b\ne0$ require
+\[
+    x=-d/b>0,\qquad b+ax>0,\qquad
+    D=x^2-x\ell+\ell^2-3a\ell>0 .
+\]
+Set $s=\operatorname{sgn} b$ and $y=(x+\ell-s\sqrt D)/3$.
+The remaining tests are
+\begin{equation}\label{cubic2}
+ 0<y<\ell,\qquad s(x-y)>0,\qquad
+ s\big[(x-y)(y(1-y/\ell)-a)-b\big]\ge0 .
+\end{equation}
+
+To verify this rule, $b+ax=y(px-H_1)$ and
+$H_1=b/(x-y)$. Thus $p=(a+H_1)/y>0$ and
+$p\le1-y/\ell$ is precisely the last inequality
+in~\eqref{cubic2}. The left side of that inequality is
+strictly negative at the endpoints of the allowed open
+interval, by $b+ax>0$ and the sign of $b$. A nonnegative
+value therefore occurs exactly when an interior local maximum
+is nonnegative. Differentiation gives $D>0$ and the stated
+choice of $y$. Recover $C=y/(1-p)$, which is attainable
+by~\eqref{pair}. This also proves sufficiency at a tangency.
+
+For just three observations with $r<r_*$, take $C=\ell$,
+$y=\ell(1-p)$, $H_1=py-a$, $x=y+b/H_1$. It suffices that
+$H_1>0$ and $b>-aH_1/p$. When $a>0$, take
+$p=\sqrt{a/\ell}$. When $a\le0$, choose $p$ sufficiently
+close to one, using $b>a^2$. For $r\ge r_*$ the symmetric
+construction at $t_*$ works through order three. This
+completes Theorem~\ref{binary}.
+
+\newpage\thispagestyle{opening}
+\section{Localizing the counting density}\label{sec:local}
+The preceding small graphs could be analyzed directly. To
+bound the size of much larger graphs we need to count states in
+restricted parts of the spectrum. A restriction of a Cauchy
+integral can change its real part, which is where the drive
+enters the argument.
+
+\subsection{A variance inequality on part of the line}
+For $\im s>0$ use~\eqref{density} in the form
+\begin{equation}\label{upper}
+  B(-1/s)=\int_0^\infty \frac{\psi(t)}{t-s}\,\dd t,\qquad
+               \re(\alpha+B(-1/s))>0 .
+\end{equation}
+For a weight $0\le w\le1$ on the real line let $B_w$ denote
+the integral with density $w\psi$. Put $p=\int w\psi$.
+
+\begin{lemma}[Local variance]\label{local}
+Suppose $w\psi\le h$ almost everywhere, with $h>0$. Use
+$\alpha'=\alpha$ for $w=\one_{(b,\infty)}$ and
+$\alpha'=\alpha+\operatorname{Lip}(w)$ for Lipschitz $w$.
+For every real $x$,
+\begin{equation}\label{localineq}
+ \int (t-x)^2 w(t)\psi(t)\,\dd t
+                 \ \ge\ p^3\tail_h(\alpha') .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume $p>0$. Write $u=\re s$. For a right tail with $u\le b$,
+the retained contribution has nonnegative real part. With
+$u>b$ the removed contribution has nonpositive real part.
+Thus $\re(\alpha+B_w)>0$. For Lipschitz weights,
+\[
+ \left|\re\big(B_w(s)-w(u)B(-1/s)\big)\right|
+ \le\int\frac{\operatorname{Lip}(w)(t-u)^2}{|t-s|^2}
+                                      \psi(t)\,\dd t
+ \le\operatorname{Lip}(w).
+\]
+This gives $\re(\alpha'+B_w)>0$. In both cases
+$0<\im B_w<h\pi$ by the Poisson kernel and compact support.
+
+Apply~\eqref{transform} to $B_w$ using $\alpha'$.
+The result has positive imaginary part in the upper half-plane,
+is real outside a compact interval on the real axis, and is
+$-p/s+O(s^{-2})$ at infinity. It is the Cauchy integral of
+a positive compactly supported measure of mass $p$ by the
+Herglotz representation. Let $m_j=\int t^j w(t)\psi(t)\,\dd t$
+and $f=\coth(\alpha'/h)/h$. Its first two higher moments are
+\[
+              m_1-fp^2/2,\qquad m_2-fpm_1+p^3/(6h^2).
+\]
+Their variance inequality gives $m_2-m_1^2/p\ge p^3\tail_h(\alpha')$.
+This proves~\eqref{localineq} at the best center and hence
+at every center.
+\end{proof}
+
+The constant is strictly decreasing and strictly convex as a
+function of $h>0$, at every fixed $\alpha>0$. Indeed put
+$u=\alpha/h$ in~\eqref{Th}. Two derivatives give
+\begin{equation}\label{convex}
+ 2h^4\sinh^4 u\,\partial_h^2\tail_h(\alpha)
+  =3(u\cosh u-\sinh u)^2+\sinh^2 u\,(\sinh^2 u-u^2)>0 .
+\end{equation}
+The finite limit $\tail_\infty=1/(4\alpha^2)$ then implies
+strict decrease.
+
+\subsection{Counting sites and states}
+Return to $r=N-n$ off-ring states. Use $g$ for the number of
+attachment sites and $p_0=\sum_i\delta_i$ for the probability
+of being on the ring. Recall $\la=1/\ell$.
+
+\begin{lemma}[Two upper bounds on height]\label{height}
+For almost every $t$,
+\begin{align}
+       t>\ell &\quad\Longrightarrow\quad \psi(t)\le\max(1,g) ,
+                 \label{g-height}\\
+       t>\la p_0 &\quad\Longrightarrow\quad
+       \psi(t)\le\#\{j:t-\la<x_j\le t\} .\label{r-height}
+\end{align}
+Always $\supp\psi\subset[0,\max_j x_j+\la]$ with maximum
+zero for an empty forest. For $a<b$ the upward change
+$\psi(b)-\psi(a)$ is at most the number of $x_j$ in $(a,b]$.
+Here all forest eigenvalues are counted with multiplicity,
+including those canceled in the rational discriminant.
+\end{lemma}
+\begin{proof}
+At every phase, interlacing and the derivative of~\eqref{phase}
+give
+\begin{equation}\label{traces}
+       Y_j\ge x_j\quad(1\le j\le r),\qquad
+       \sum_j Y_j-\sum_j x_j=\lambda_\phi\le\la .
+\end{equation}
+In particular $Y_j\le x_j+\la$ for $j\le r$, and the remaining
+$Y_j$ sum to at most $\la$. The support claim follows. The
+upward change follows directly from~\eqref{density}.
+
+For $g>0$, delete all attachment sites in $H_\phi$. This leaves
+the forest and disjoint open paths whose spectra are independent
+of phase. At $\phi=\pi$ interlacing shows that the sum of the
+reciprocals on the paths is at most $\lambda_\pi=\ell$.
+Thus above $\ell$ the deleted matrix contributes exactly the
+forest count. Reinserting $g$ sites adds at most $g$. If $g=0$,
+the full ring can depend on phase, so this deletion argument
+does not apply. In this case the general uniform conclusion is
+$\psi(t)\le1$ above $\ell$, by deleting any one ring site.
+
+To bound $Y_{r+1}$, consider the ring principal block of
+$H_\phi^{-1}$. Its $i$th diagonal entry is
+$\lambda_\phi\delta_i$. Indeed the principal cofactor at a ring
+site is independent of the field, since deletion breaks the
+cycle. In the untilted generator it is the stationary probability
+there times $P'(0)$ by the stationary projection at the simple
+eigenvalue zero. Equation~\eqref{phase} gives
+$P'(0)/\det H_\phi=\lambda_\phi$. Interlacing in the inverse
+now gives $Y_{r+1}\le\lambda_\phi p_0$. Above $\la p_0$ only
+the first $r$ reciprocals can contribute, and their displacements
+in~\eqref{traces} give~\eqref{r-height}.
+\end{proof}
+
+\begin{corollary}[A third-order count]\label{high}
+Suppose $F>c$ and $\mu\ge\ell+\sqrt{3V}$, with $V>0$.
+Let $j$ be the least positive integer with $V>\tail_j(\alpha)$.
+If none exists, the list through $S$ is infeasible. Otherwise
+the minimum attachment count is $j$. The minimum total is
+three at $j=1$ and $2j$ at $j\ge2$.
+\end{corollary}
+\begin{proof}
+A bare ring is excluded by $F>c$. Put $p=\int_\ell^\infty\psi$,
+which is strictly less than one. If $\tail_g\ge V$,
+Lemmas~\ref{local} and~\ref{height} imply
+\[
+  V\ge p^3\tail_g+(1-p)(\mu-\ell)^2
+       \ge V\,[p^3+3(1-p)]>V.
+\]
+Thus $g\ge j$. When $j=1$ the strict case of Theorem~\ref{rank}
+applies. At $j\ge2$, $F>c>f_j$ and $V>\tail_j$ give strict
+blocks, hence a realization with one leaf at each of $j$ sites.
+\end{proof}
+
+\newpage\thispagestyle{opening}
+\section{Proof of the staircase}\label{sec:stair}
+We now fix the observations of Theorem~\ref{ladder}. First,
+$\tail_j$ decreases strictly to $1/A^2$ by~\eqref{convex}.
+For each fixed $j$ it increases strictly with $Q$. Solving
+$\tail_j=V$ gives exactly $Q_j$ of Theorem~\ref{ladder}.
+This proves the order of the thresholds and their limit.
+At $Q\ge Q_\infty$ even the third-order strict test at infinite
+length fails by Proposition~\ref{period}.
+
+\subsection{The strong side and the three-cumulant prefix}
+When $Q<Q_1$ we have $1<c<4/3$. In~\eqref{coeff},
+\[
+  -1<a<-5/6,\qquad b=(1-S)/6-3a,\qquad
+  d=\frac{-315+18S+(272-8S)a}{24}.
+\]
+Thus $0<b<7/6$, $d<-9$, $ad>b^2$. Also $b>a^2$ by
+$V>\tail_1$. The one-site blocks are strict for both lists.
+Theorem~\ref{rank} and its single-attachment construction
+give three and four. No bare ring works. This is the first
+row of Theorem~\ref{ladder}.
+
+Suppose next that $Q_{n-1}\le Q<Q_n$ with $n\ge2$. Then
+\begin{equation}\label{constants}
+ \frac65<c<\frac43,\quad
+ \ell<\frac35,\quad \la<\frac94,\quad
+ D_0=\mu-c/2>\frac56,\qquad \mu=\frac32 .
+\end{equation}
+Indeed $c\ge\sqrt{4V+2/3}>6/5$ at and above $Q_1$,
+and $A>A_*\ge2$ gives $c<\coth(1)<4/3$.
+The two remaining hyperbolic bounds follow from
+$\ell=c-\sqrt{c^2-1}$ and $\la=c+\sqrt{c^2-1}$.
+Corollary~\ref{high} now gives the exact minimum $2n$ through
+$S$, with at least $n$ ring sites and at least $n$ attachments
+at every competing period.
+
+\subsection{Keeping the poles close together}
+To force one more state through order four, the number of
+attachments alone is insufficient. We next show that at least
+$n$ forest reciprocals must occur in one interval of bounded
+width.
+
+Choose a site $i$ with probability $p_i$. Given this site, draw
+$X$ with masses $\delta_i/p_i$ at zero and $h_{ij}/p_i$ at
+$x_{ij}$ as in~\eqref{sites}. Then $\Pr(X=0)=p_0$.
+Put $y_i=\sum_{j\ne i}C_{ij}p_j$ and let $b_0$ be the
+third coefficient of~\eqref{pair} with all $D_i=p_i z$.
+It is nonnegative. The actual coefficients satisfy
+\[
+     a=\E(y_i/2-X),\qquad
+     b=b_0+\E(X^2-Xy_i).
+\]
+Since $V=\tail_1+b-a^2$, we have
+\begin{equation}\label{root}
+ V=\tail_1+b_0-\tfrac14\E y_i^2+\operatorname{Var}(X-y_i/2).
+\end{equation}
+The mean of $X-y_i/2$ is $D_0>0$. On $X=0$ its value is
+nonpositive. Since $V\le\tail_1$ and $0\le y_i\le\ell$,
+\[
+             p_0\le\ell^2/(4D_0^2),\qquad \la p_0<3/5 .
+\]
+
+Apply Lemma~\ref{local} to the right tail above $b_*=3/5$.
+As in Corollary~\ref{high}, since $(\mu-b_*)^2>3V$ and
+$\tail_{n-1}\ge V$, the height on this tail must exceed $n-1$
+on a set of positive measure. Equation~\eqref{r-height} forces
+at least $n$ reciprocals in a single interval of width $\la$.
+
+Suppose there were only $n$ off-ring states. The whole list of
+$x_j$ would then lie in that interval. Moreover
+$\min_j x_j\le\mu+\sqrt V$. Indeed for every $\epsilon>0$
+the support has positive mass in
+$(b_*,\mu+\sqrt V+\epsilon)$ by the variance, and
+\eqref{r-height} applies there. The support bound in
+Lemma~\ref{height} would give
+\[
+         T\le(\sqrt V+2\la)V .
+\]
+This is less than $5/4$ by~\eqref{constants}, whereas the
+specified fourth observation requires $T>9$. Thus at least
+$n+1$ off-ring states are necessary even with an unrestricted
+ring length.
+
+\subsection{Attainment and rate of divergence}
+At period $n$, $m_1=\mu-f_n/2>5/6$ and
+$V-\tail_n>0$. The zero-node rule for the prefix has one
+positive node at
+\[
+                 x=m_1+(V-\tail_n)/m_1<2 .
+\]
+With one leaf there at each ring site it attains the lower
+equality in~\eqref{floor}. Lemma~\ref{height} bounds the
+support above by $x+\la$, so its third centered moment is less
+than $9$. Since $T$ is strictly increasing in $K$, the requested
+$K$ is strictly feasible. The one-site correction of
+Section~\ref{sec:algorithm} gives a total of $2n+1$, completing
+the exact counts.
+
+Finally Taylor expansion, uniform for $A$ near $A_*$, gives
+\[
+ \tail_n(A/2)=\frac1{A^2}+\frac{A^2}{240n^4}+O(n^{-6}),
+ \qquad
+ -\log Q_n=A_*+\frac{A_*^5}{480n^4}+O(n^{-6}).
+\]
+Bounding $A$ between two consecutive thresholds proves
+\eqref{fourthroot}. The cancellation of the order $n^{-2}$
+term is essential to this exponent.
+
+\paragraph{Locating a step in decimal data.}
+For $V=5/24$ the table gives the integer part of $10^{12}Q_j$.
+Passing an endpoint, including equality, gives the indicated
+minimum total. The physical ring cannot have length one,
+including on the strong side of the first threshold.
+\begin{center}\small
+\begin{tabular}{@{}rrrcrrr@{}}\toprule
+$j$ & $\lfloor10^{12}Q_j\rfloor$ & At $Q_j$ &&
+$j$ & $\lfloor10^{12}Q_j\rfloor$ & At $Q_j$\\\midrule
+1 & 101020514433 & 5 && 6 & 111808134988 & 15\\
+2 & 111111111111 & 7 && 7 & 111812282500 & 17\\
+3 & 111674809189 & 9 && 10 & 111815987625 & 23\\
+4 & 111771748817 & 11 && 20 & 111817087843 & 43\\
+5 & 111798485894 & 13 && 100 & 111817161184 & 203\\\bottomrule
+\end{tabular}
+\end{center}
+For example, $.1118$ lies strictly between $Q_5$ and $Q_6$,
+which forces six ring sites and seven off-ring states.
+An input quoted to only four decimal places can conceal an
+arbitrarily large step if its rounding interval includes the
+limit. The table entries are certified with rational intervals
+from \texttt{ladder.py}. They are not used as thresholds in
+the algorithm.
+
+\newpage\thispagestyle{opening}
+\section{Sharp totals at every fixed drive}\label{sec:sharp}
+We prove the remaining lower bounds of Theorem~\ref{worst}.
+Fix $A>0$, $n\ge2$ and $m\ge1$. The idea is to force a
+cost of $n$ off-ring states in each of $m$ disjoint spectral
+intervals, even against models with longer cycles. The
+observations need only determine a few polynomial averages.
+Throughout this section expectation is with respect to
+$\psi(t)\,\dd t$.
+
+\subsection{A finite test using disjoint intervals}
+Take $0<b<1/5$, a scale $R>0$, and $\delta=1/(Rb)<1/(2m)$.
+Here $R$ denotes a scale, unrelated to the earlier determinant.
+In the variable $X=t/R$, put
+\[
+  P_m(X)=\prod_{i=1}^m(X-i),\qquad
+  P_{m,i}(X)=P_m(X)/(X-i),\qquad J=R^2\E P_m(X)^2.
+\]
+Use the $2m+1$ moments of degrees zero through $2m$ to compute
+\begin{align}
+  l_i&=\frac{\E P_{m,i}(X)^2-\E P_m(X)^2/b^2}
+                     {\prod_{j\ne i}(|j-i|+b)^2},\label{massfloor}\\
+  W&=\min_i\left[l_i^3\prod_{j\ne i}(|j-i|-2b)^2\right].\label{weight}
+\end{align}
+We claim that the strict inequalities
+\begin{equation}\label{certificate}
+ \min_i l_i>0,\qquad
+           J<m W\,\tail_{n-1/(2m)}(\alpha+\delta)
+\end{equation}
+force at least $n$ attachment sites and at least $mn$ off-ring
+states. In the case of exactly $mn$ off-ring states they also
+imply
+\begin{equation}\label{last}
+           \supp\psi\subset[0,R(m+2b)+\la].
+\end{equation}
+
+Indeed $l_i$ is a lower bound on the mass at $|X-i|\le b$,
+by estimating $P_{m,i}^2$ separately inside and outside.
+Choose a weight $w_i$ equal to one on this interval, decreasing
+linearly to zero at $|X-i|=2b$, and zero beyond. In the variable
+$t$ its Lipschitz constant is $\delta$. Let $k_i$ count the
+forest reciprocals in $R[i-3b,i+2b]$. These counting intervals
+are disjoint. The preceding interval $R[i-3b,i-2b]$ has
+length $1/\delta$. It has a point of height at most $\delta$,
+since the total mass is one. Lemma~\ref{height} shows that
+on the support of $w_i$ the height never exceeds
+\[
+              h_i=\delta+\min\{\max(1,g),k_i\},
+\]
+provided the support lies above $\ell$. This proviso follows
+from $R(1-2b)>1$ and $\ell<1$.
+
+Inside the weighted interval all the other factors in $P_m$
+have modulus at least $|j-i|-2b$. Using disjoint supports and
+Lemma~\ref{local} at centers $iR$ gives
+\[
+ J\ \ge\ \sum_{i=1}^m\prod_{j\ne i}(|j-i|-2b)^2
+               \int (t-iR)^2 w_i(t)\psi(t)\,\dd t
+ \ \ge\ W\sum_{i=1}^m\tail_{h_i}(\alpha+\delta).
+\]
+If $g<n$ or $\sum k_i<mn$, the average of the $h_i$ is at
+most $n-1/(2m)$. Convexity and strict decrease contradict
+\eqref{certificate}. Thus the counting intervals already
+contain at least $mn$ forest reciprocals. If that exhausts
+the forest,~\eqref{last} follows from Lemma~\ref{height}.
+
+\subsection{Realizing the strict inequalities}
+It remains to prove that the test can succeed for every
+prescribed $A,n,m$. We construct a reference at period $n$.
+Choose weights $a_i>0$ summing to one with
+\begin{equation}\label{equal}
+   a_i\ \propto\ \binom{m-1}{i-1}^{2/3},\qquad
+        a_i^3 P_m'(i)^2=\omega>0\quad(1\le i\le m).
+\end{equation}
+For a large integer $d$ use $b=1/d,R=d^3$, and put
+$\epsilon=R^{-3}$. Give $\nu_n$ in~\eqref{measure} mass
+$\epsilon$ at zero and masses $w_i=(1-\epsilon)a_i$ at
+\begin{equation}\label{centered}
+                    t_i=iR-\tfrac12 f_n w_i .
+\end{equation}
+For large $d$ the nodes are distinct and positive. The
+construction of Section~\ref{sec:algorithm} gives a full graph
+with exactly $(m+1)n$ states. We will use its observations
+through order $2m+1$. In particular every competitor has the
+same $J,l_i,W$.
+
+We show
+\begin{equation}\label{limcost}
+            J\longrightarrow m\omega\,\tail_n(\alpha),
+        \qquad l_i\longrightarrow a_i,\qquad W\longrightarrow\omega .
+\end{equation}
+The shift in~\eqref{centered} centers each contribution on
+the scale used by the test. Omitting it would add a positive
+term to the first limit.
+
+For the computation use Cauchy series with the sign convention
+\[
+       C(s)=\int\frac{\psi(t)}{s-t}\,\dd t,\qquad
+       D(s)=\int\frac{\nu_n(\dd t)}{s-t}.
+\]
+Thus $C=-B(-1/s)$ and $D=-\G_n(B(-1/s))$.
+Formal inversion of~\eqref{transform} gives
+\[
+ C=D+\tfrac12 f_n D^2+
+       \left(\tfrac12 f_n^2-\tfrac1{6n^2}\right)D^3+O(D^4).
+\]
+For the scaled moments replace $C,D$ by $R C(Rs)$ and
+$R D(Rs)$. The quadratic and cubic terms acquire the factors
+$R^{-1}$ and $R^{-2}$. Through every fixed degree in $1/s$
+the omitted terms after scaling are $O(R^{-3})$. Meanwhile
+\[
+  R D(Rs)=\frac{\epsilon}{s}
+         +\sum_i\frac{w_i}{s-i+f_n w_i/(2R)}.
+\]
+
+Pair the resulting series with $P_m^2$, that is, take the
+coefficient of $s^{-1}$ in its product with $P_m(s)^2$.
+Simple and double poles at $i$ give zero because $P_m^2$
+has a double zero there. At order $R^{-2}$ the coefficient
+of $(s-i)^{-3}$, writing $b_i=f_n w_i/2$, is
+\[
+ w_i b_i^2-f_n w_i^2 b_i+
+       \left(f_n^2/2-1/(6n^2)\right)w_i^3
+   =\tail_n(\alpha) w_i^3 .
+\]
+Mixed products with other poles have order at most two at
+each $i$. The atom at zero contributes $O(R^{-3})$ to
+the paired series. Since the triple pole pairs to $P_m'(i)^2$,
+we get the first limit in~\eqref{limcost}. The scaled moments
+converge to those of the masses $a_i$ at $i$, and
+$\E P_m^2/b^2=O(\delta^2)$. This proves the other limits.
+
+The strict decrease in~\eqref{convex} now gives
+\eqref{certificate} for large finite $d$. The period is
+minimally $n$, since $n$ different attachment sites are
+required, and the total is minimally $(m+1)n$. The same
+argument allows any sequence of positive probability weights
+converging to the $a_i$ as $d\to\infty$, using the actual
+weights in the shift.
+
+\subsection{One additional observation}
+In the reference rule keep all moments through order $2m$.
+Raise $\mu_{2m+1}$ by a positive amount. The ordinary block
+is positive definite on the $m+1$ original nodes. The shifted
+block was singular with a positive definite leading $m$ by $m$
+block, so it becomes positive definite. The increase has unit
+effect on $M_{2m+1}$ by~\eqref{transform}. Choose it large
+enough that
+\[
+                 M_{2m+1}>(R(m+2b)+\la)M_{2m}.
+\]
+Equation~\eqref{last} excludes every competitor with just $mn$
+off-ring states. The same $n$ attachment sites are still forced
+by the prefix. The construction at period $n$ attains the total
+$(m+1)n+1$. Together with order two this proves
+Theorem~\ref{worst}.
+
+\subsection{Finite examples}
+The asymptotic proof provides examples that can be verified
+without taking a limit. Replace the weights in~\eqref{equal}
+by the normalized integers
+$\lfloor d\binom{m-1}{i-1}^{2/3}\rfloor$. In~\eqref{certificate}
+write $H$ for the right side with the rational lower bound on
+the kernel described in the computation notes. Listed below
+are examples with $d=2^j$. The last two entries give the exact
+minimum totals at orders $2m+1$ and $2m+2$.
+\begin{center}\small
+\begin{tabular}{@{}rrcrccrr@{}}\toprule
+$n$ & $m$ & $Q$ & $j$ & Lower bound on $\min l_i$ &
+Upper bound on $J/H$ & Odd & Even\\\midrule
+2 & 1 & $1/9$    & 4 & $.99$ & $.997$ & 4 & 5\\
+3 & 2 & $1/8$    & 15 & $.49$ & $.99992$ & 9 & 10\\
+7 & 3 & $1/2187$ & 16 & $.27$ & $.99976$ & 28 & 29\\
+4 & 4 & $1/81$   & 16 & $.16$ & $.99963$ & 20 & 21\\
+2 & 5 & $81/121$ & 25 & $.09$ & $.9999994$ & 12 & 13\\\bottomrule
+\end{tabular}
+\end{center}
+All displayed inequalities are strict. For the last row, for
+example, the reference nodes are spaced on the scale $2^{75}$.
+Estimating the variance after subtracting moments of this size
+can lose the entire margin of the test. The certificate uses the
+exact rational moments, including the displacement of every node
+in~\eqref{centered}.
+
+To obtain the even input in each row, start from the reference
+moments through $2m+1$ and add
+\[
+           1+[R(m+2b)+\la']M_{2m}
+\]
+to $\mu_{2m+1}$, with a rational upper bound $\la'\ge\la$.
+The bounds in the table are unaffected. This gives a family
+of finite test cases with a known answer at two adjacent
+observation orders.
+
+\newpage\thispagestyle{opening}
+\section{How fast must the network run?}\label{sec:rates}
+
+A minimum graph can require very fast transitions. A bound
+on their rates is a separate physical constraint. We start
+with the ring sites because the information about their rates
+has a simple expression at high frequency. Here and below
+the mean current is still one. Fix a feasible period $k$.
+
+Let $r_i$ be the total escape rate from ring site $i$,
+including every edge to a tree. Write
+\[
+      g=U_+^{1/k},\qquad \bar r=k^{-1}\sum_i r_i,
+      \qquad R_{\rm ring}=\max_i r_i .
+\]
+Thus $g$ is the geometric mean of the forward rates on the
+ring. For the measure $\nu_k$ in~\eqref{measure}, denote
+\[
+ \delta=\nu_k(\{0\}),\qquad
+ J=\int_{(0,\infty)}\frac{\nu_k(\dd t)}t,\qquad u=Q^{1/k}.
+\]
+This $\delta$ is a spectral mass. It need not equal the
+stationary probability of being on the ring.
+
+\subsection{Two exact rate identities}
+In terms of the full and forest determinants of
+Section~\ref{sec:measure},
+\[
+     \frac{P(z)}{R(z)}
+       =z^k(1+k\bar r/z+O(z^{-2}))\qquad (z\to+\infty).
+\]
+The two traces cancel off the ring. Since $k\ge2$, inserting
+this expansion in $\cosh(\alpha+B)=\D(z)$ gives
+\[
+ \cosh\big((\alpha+B)/k\big)=
+       \frac{z+\bar r}{2(U_+U_-)^{1/(2k)}}+O(z^{-1}).
+\]
+On the other hand $\G_k(B(z))-\delta z$ increases to $J$
+by monotone convergence. Comparing the slope and the
+constant term proves finiteness of $J$ and the identities
+\begin{equation}\label{rateidentity}
+        \boxed{\displaystyle
+        \delta=\frac{k}{(1-u)g},\qquad
+        \delta\bar r=k^2 f_k+J .}
+\end{equation}
+
+In particular a prescribed pair $(g,\bar r)$ is feasible
+exactly when $0<\delta\le1$, $J\ge0$, and
+\begin{equation}\label{inversemeasure}
+             J,\ 1-\delta,\ \mu_1,\ldots,\mu_{L-1}
+\end{equation}
+are successive moments starting at degree zero of a
+nonnegative measure on the \emph{open} positive half-line.
+Allow the zero measure. Necessity follows by taking
+$t^{-1}\nu_k$ off zero. Conversely choose a finite quadrature
+on the open half-line. Multiplication by $t$ and addition of
+the atom $\delta$ give the desired local rule in the uniform
+construction. All ring sites then have the same forward rate
+and the same escape rate. The quadrature claim also follows
+from the block argument below.
+
+\subsection{The rate region and its lower corner}
+For a strict odd list of length $2m+1$ take the zero-node
+rule from Section~\ref{sec:algorithm}. For a strict even list
+of length $2m+2$ take that rule on the prefix, using just
+unit mass at zero when $m=0$. For singular data use the
+unique representing rule. Write this reference as
+\[
+     \delta_*\delta_0+\sum_{j=1}^b w_j\delta_{t_j},
+     \qquad
+     J_*=\sum_j w_j/t_j,\qquad S_*=\sum_j 1/t_j .
+\]
+Here $b=m$ for either strict case, and possibly smaller at
+singularity. Define
+\[
+       P_*(t)=\prod_j(1-t/t_j),\qquad
+       g_*=\frac{k}{(1-u)\delta_*},\qquad
+       \Gamma_k=\frac{k^2 f_k+J_*}{\delta_*}.
+\]
+
+\begin{theorem}[Rates on the ring]\label{escape}
+For a strict list and $0<\delta<\delta_*$ put
+$d=\lfloor L/2\rfloor$, $a=(1-\delta,\mu_1,\ldots,\mu_{d-1})^{\mathsf T}$.
+The exact region in~\eqref{rateidentity} is
+\begin{equation}\label{ratefront}
+     J\ge a^{\mathsf T}H_1^{-1}a\quad (L\ {\rm even}),\qquad
+     J> a^{\mathsf T}H_1^{-1}a\quad (L\ {\rm odd}) .
+\end{equation}
+At $\delta=\delta_*$ a strict odd list has only $J=J_*$,
+and a strict even list is infeasible. A singular feasible
+list fixes the pair $(\delta_*,J_*)$. No larger $\delta$
+is possible.
+
+The infimum of the largest forward ring rate is $g_*$.
+The infimum of $R_{\rm ring}$ is $\Gamma_k$. They are attained
+simultaneously except for strict even lists, when both are
+approached but neither is attained. For either infimum the
+fewest total states permitting arbitrary approximation are
+\begin{equation}\label{minratecost}
+          k(1+b)+\one_{\{\text{strict even list}\}} .
+\end{equation}
+If every $1/t_j$ is at most $\Gamma_k$, the same conclusions
+for $\Gamma_k$ apply to the maximum escape rate over \emph{all}
+vertices.
+\end{theorem}
+
+\begin{proof}
+In all cases $\int P_*^2\,\dd\nu_k=\delta_*$, since the
+integral uses only the known moments. Thus $\delta\le\delta_*$.
+Equality puts the entire positive part on the reference nodes.
+Their masses are fixed by interpolation. At strict even length
+the last moment would be too small.
+
+For the interior of the strict case the ordinary moment block
+of~\eqref{inversemeasure} is
+$\left(\begin{smallmatrix}J&a^{\mathsf T}\\a&H_1\end{smallmatrix}\right)$.
+Its shifted block is $H_0-\delta e_0 e_0^{\mathsf T}$, positive
+definite by the choice of $\delta_*$. The first block must
+be positive semidefinite. At odd $L$ the shifted block has the
+same size, so the ordinary block must be positive definite.
+These are precisely~\eqref{ratefront}. At odd $L$ compress
+multiplication in this positive definite inner product to
+get a positive-node Gaussian rule. At even $L$, if the ordinary
+block is positive definite, extend the shifted block by a
+sufficiently large last moment and do the same. At equality
+the leading ordinary submatrix of size $d$ is positive definite.
+A null polynomial there would annihilate the shifted form by
+Cauchy--Schwarz, as in Section~\ref{sec:algorithm}. Compression
+in dimension $d$ gives a rule with positive nodes, with the
+last ordinary entry forced by the singular Schur complement.
+This proves sufficiency, including a finite choice of the measure.
+
+Integrating $(1-P_*^2)/t$ off zero gives
+\begin{equation}\label{Jlb}
+                J\ge J_*+2S_*(\delta_*-\delta).
+\end{equation}
+Indeed the integrand is a polynomial with value $2S_*$ at
+zero. Its prescribed integral over the full measure equals
+that of the reference rule. For the empty product use zero.
+Equation~\eqref{rateidentity} and the two mean inequalities
+give the claimed lower bounds. With the reference rule at
+every site they are attained whenever the whole list permits
+that rule. The extra vertices may be leaves with return
+rates $1/t_j$.
+
+\paragraph{Approaching the corner.}
+For a strict even list let $e>0$ be the excess in the final
+moment over the reference. Use the one-site correction of
+Section~\ref{sec:algorithm}, choosing zero mass
+$\delta_*-\varepsilon$ at the corrected site. Write $V$ for
+the square matrix with columns $(1,t_j,\ldots,t_j^m)^{\mathsf T}$
+and the last coordinate vector $e_m$. The two Gram matrices
+off zero at the corrected site are
+\begin{align}
+ H_\varepsilon&=V\diag(w_1,\ldots,w_m,0)V^{\mathsf T}
+                        +\varepsilon e_0 e_0^{\mathsf T},\label{gram}\\
+ K&=V\diag(t_1w_1,\ldots,t_m w_m,ke)V^{\mathsf T}.
+ \nonumber
+\end{align}
+The reciprocals of the positive quadrature nodes are the
+eigenvalues of the pencil $H_\varepsilon-\lambda K$.
+Thus they tend to $1/t_1,\ldots,1/t_m,0$. The inverse
+moment is $e_0^{\mathsf T}H_\varepsilon K^{-1}
+H_\varepsilon e_0$, tending to $J_*$. These statements
+include $m=0$. Taking leaves shows simultaneous approximation
+with the size in~\eqref{minratecost}, including the assertion
+for all exits under the stated hypothesis.
+
+\paragraph{Why smaller graphs cannot even approach it.}
+Either optimum requires $\delta\to\delta_*$ by
+\eqref{rateidentity} and~\eqref{Jlb}. Then the positive
+part of the measure has $\int_{t>0} P_*^2\,\dd\nu_k\to0$.
+Consequently the measures converge weakly to the reference.
+For $b>0$, the fixed moment of degree $2b$ gives tightness
+and convergence of lower moments along weakly convergent
+subsequences. The polynomial forces support on the reference
+nodes off zero, and also excludes extra positive mass
+accumulating at zero since $P_*(0)=1$. Interpolation fixes
+the weights. At $b=0$ the positive mass tends to zero.
+
+It follows from~\eqref{uniform}, equivalently the definition
+of $\G_k$, that the rational discriminants converge pointwise
+on the positive axis to that of the reference rule. The latter
+has reduced denominator degree $kb$, since each simple pole
+becomes a pole of order $k$ under the Chebyshev polynomial.
+If the competitors have at most $kb$ off-ring states,
+normalize their forest determinants to one at $z=1$.
+The nonnegative coefficients admit a convergent subsequence.
+The numerator coefficients are bounded by interpolation at
+$k+kb+1$ fixed positive points. In the limit the denominator
+must contain the reduced reference denominator. This excludes
+any smaller degree. At degree $kb$ no further factor is
+possible, so the limiting denominator is nonzero at zero.
+All Taylor coefficients then converge to the reference
+values, impossible at the final strict even moment.
+This proves the lower bound on the approximation size.
+\end{proof}
+
+\subsection{The cost in return time}\label{sec:return}
+For a nonempty forest put $X=\max_j x_j$, its largest
+reciprocal eigenvalue. It has units of time. Some off-ring
+starting vertex has mean first return time to the ring at
+least $X$. The inverse of the negative killed generator
+is nonnegative, has spectral radius $X$ and has the mean
+return times as its row sums. For an empty forest set $X=0$.
+
+\begin{theorem}[A sharp product limit]\label{slow}
+Suppose the list is strict of length $2m+2$. Write
+$E=e([t^m]P_*)^2>0$, with $e$ as in~\eqref{gram}.
+Then
+\begin{equation}\label{sharpdelay}
+ (X+\la)(R_{\rm ring}-\Gamma_k)\ \ge\
+         \frac{E}{\delta_*}(R_{\rm ring}+2S_*).
+\end{equation}
+There are graphs of the minimum approximation size
+$k(m+1)+1$ with $R_{\rm ring}\downarrow\Gamma_k$ and
+\begin{equation}\label{product}
+         X(R_{\rm ring}-\Gamma_k)
+                     \ \longrightarrow\
+         E\,\frac{\Gamma_k+2S_*}{\delta_*}.
+\end{equation}
+They may be chosen with leaves, so $X$ is also the longest
+mean return time. When every $1/t_j<\Gamma_k$, the limit
+holds for the overall peak escape rate as well.
+\end{theorem}
+\begin{proof}
+The measure $\nu_k$ is supported below or at $X+\la$.
+Indeed the Cauchy transform of the counting density in
+\eqref{upper} is real analytic beyond that endpoint by
+Lemma~\ref{height}. The transform $\G_k$ is entire in its
+argument, so Stieltjes inversion gives the same upper
+support bound. Therefore
+\[
+ E=\int tP_*^2\,\dd\nu_k
+          \le (X+\la)\int_{t>0} P_*^2\,\dd\nu_k
+          =(X+\la)(\delta_*-\delta).
+\]
+The first equality subtracts the reference integral, zero,
+leaving only the excess in degree $2m+1$.
+Combining~\eqref{Jlb} with
+$\delta R_{\rm ring}\ge k^2 f_k+J$ gives
+\[
+    (\delta_*-\delta)(R_{\rm ring}+2S_*)
+                      \le\delta_*(R_{\rm ring}-\Gamma_k).
+\]
+This proves~\eqref{sharpdelay}.
+
+To attain the limit we must distribute the small increase
+in the ring exit rates. Keep all $q_i=u$. Vary the total
+site probabilities by
+\[
+    p_k=1/k+s\varepsilon,\qquad
+    p_i=1/k-s\varepsilon/(k-1)\quad(i<k).
+\]
+In~\eqref{pair} put $D_i=p_i Y$ and invert the resulting
+polynomial in $Y$, as in Proposition~\ref{field}. The new
+common moments differ from the original ones by
+$O(\varepsilon^2)$. Indeed the polynomial has unit linear
+coefficient and is cyclically invariant in the $p_i$, so
+its differential at equality vanishes on the zero-sum
+directions. The reference rule varies smoothly, since the
+pivots are positive and the nodes simple.
+
+Use these new lower moments at all sites. At site $k$ raise
+the last reference moment by the new excess divided by $p_k$,
+and subtract $\varepsilon$ from the new reference zero mass
+before positive-node quadrature. Use the new reference rule
+unchanged elsewhere. As before, only the singleton terms see
+the last correction, now with weights $p_i$.
+
+For the corrected site use~\eqref{gram}, replacing $ke$ by
+$ke+O(\varepsilon)$. At $\varepsilon=0$ the null direction
+of $H_\varepsilon$ is the coefficient vector of $P_*$.
+The zero generalized eigenvalue is simple. Its derivative
+is $P_*(0)^2/(ke([t^m]P_*)^2)=1/(kE)$ by differentiating
+the pencil on this vector. Thus the escaping time satisfies
+$X\sim kE/\varepsilon$. The corrected inverse moment is
+$J_*+2S_*\varepsilon+O(\varepsilon^2)$. For this last identity,
+at the reference the vector $K^{-1}H_0 e_0$, with $H_0$
+here denoting~\eqref{gram} at zero, represents the polynomial
+$(1-P_*(t))/t$. It interpolates $1/t_j$ at the positive nodes
+and has zero coefficient of degree $m$. Its constant is $S_*$,
+so the derivative follows from the quadratic form after
+\eqref{gram}. A change in the last term of $K$ has zero
+first-order effect.
+
+For a local rule with mass $\delta_i'$ at zero and inverse
+moment $J_i'$, the total site exit rate is
+\[
+     \frac{\coth(\alpha/k)/p_i+J_i'}{\delta_i'}.
+\]
+Set $a=k^2\coth(\alpha/k)/\delta_*$ and
+$b'=(\Gamma_k+2S_*)/\delta_*$. To first order the rate
+increases are $as\varepsilon/(k-1)$ at the uncorrected
+sites and $(b'-as)\varepsilon$ at the corrected one.
+Taking $s=(k-1)b'/(ka)$ makes them all $b'\varepsilon/k$,
+which proves~\eqref{product}. The leaf return rates have the
+limits given after~\eqref{gram}.
+\end{proof}
+
+\newpage\thispagestyle{opening}
+\section{A speed limit changes the state count}\label{sec:speed}
+
+Return to the fixed lists of Theorem~\ref{ladder}. Impose a
+common upper bound on the total exit rate from each vertex,
+including those outside the ring. Write $R_{\max}$ for the
+largest of these rates. In ordinary units divide all rates
+by the observed mean current before applying the bound.
+For a feasible length $k$ define
+\begin{equation}\label{lifted}
+       m=\mu_1=\tfrac32-f_k/2,\quad
+       e_k=V-\tail_k(\alpha),\quad s=\mu_2=m^2+e_k .
+\end{equation}
+In this section $m$ denotes the first moment, not a node
+count. The positive node of the reference rule is $s/m$.
+
+\begin{theorem}[Minimum peak escape rate]\label{optimum}
+For either prefix through $S$ or $K$ the infimum of
+$R_{\max}$ at period $k$ is
+\begin{equation}\label{peak}
+              \Gamma_k=\frac{k^2 f_k s+m^3/s}{e_k}.
+\end{equation}
+It is a minimum through $S$, and is not attained through
+$K$. Let $k_*$ be the least period minimizing $\Gamma_k$.
+The smallest total sizes permitting arbitrary approach to
+the global infimum are $2k_*$ and $2k_*+1$, respectively.
+
+For $Q_1\le Q<Q_\infty$ a comparison of consecutive values
+of~\eqref{peak} locates the minimum by bisection. With $n$
+the shortest feasible ring and $\Delta=V-1/A^2$, as
+$A\downarrow A_*$ one has
+\begin{align}
+ \frac{k_*}{n}&\longrightarrow 3^{1/4},\label{lengthfactor}\\
+ \min_k\Gamma_k&\sim
+  \frac{3}{\sqrt{80}}\left(\frac32-\frac1{A_*}\right)^2
+                           \Delta^{-3/2} .\label{costfactor}
+\end{align}
+At the shortest ring the cost $\Gamma_n$ grows at least
+as a positive constant times $n^7$, whereas the optimum
+grows as a constant times $n^6$.
+\end{theorem}
+
+\begin{proof}
+Here $m>5/6$ and $e_k>0$ at every feasible $k$. The one-leaf
+rule has $\delta_*=e_k/s$ and $J_*=m^3/s^2$. Its return
+rate $m/s$ is below $6/5$, while $\Gamma_k>k$. The requested
+fourth moment is strictly above the one-leaf value. For
+$Q\ge Q_1$ this follows as in Section~\ref{sec:stair} at
+every $k\ge n$. For smaller $Q$ the strict one-site moments
+have an interval of admissible fourth cumulants about the
+given value, all realizable at period two by Theorem~\ref{rank}.
+The length test then proves strictness also for $k>2$.
+Apply Theorem~\ref{escape}. Since $\Gamma_k>k$, only finitely
+many periods can compete below any finite bound. This proves
+the assertions about attainment and total sizes, including ties.
+
+\paragraph{A single minimum in the continuous variable.}
+In the range $Q\ge Q_1$ let $t=k^{-2}$ vary in $(0,1/4]$
+on the feasible interval. We have $1\le\alpha<6/5$. Define
+$f(t)=\sqrt t\coth(\alpha\sqrt t)$,
+$T(t)=f(t)^2/4-t/6$ and $e=V-T(t)$. By the partial
+fraction for the hyperbolic cotangent \cite{dlmf}, with
+$D_j=\pi^2j^2$,
+\begin{align*}
+ f(t)&=\frac1\alpha+2\alpha t\sum_{j\ge1}\frac1{D_j+\alpha^2t},
+ & T(t)&=\frac{t}{12}+\frac{f(t)-2t f'(t)}{4\alpha},\\
+ T''(t)&=3\alpha^2\sum_{j\ge1}
+              \frac{D_j(D_j-\alpha^2 t)}{(D_j+\alpha^2t)^4}.
+\end{align*}
+The series and the derivatives used here converge uniformly
+on $[0,1]$. Since $\sum D_j^{-1}=1/6$ and
+$\sum D_j^{-2}=1/90$, we have $0<f'\le.4$ and
+$-.08<f''<0$. On $[0,1]$, $0<T''\le\alpha^2/30$.
+On $[0,1/4]$, $\alpha^2t/D_j\le.04$, so
+$T''\ge(\alpha^2/30)(1-.04)/(1+.04)^4>1/40$.
+Also $T'(0)=0$ and $V\le T(1)$, so
+$0<e\le T(1)-T(0)\le\alpha^2/60\le.024$.
+
+Now $s=9/4+V-3f/2+t/6$. Directly,
+\[
+  (\log(f/t))''>15,\qquad
+  (-\log e)''>1,\qquad
+  (\log m)''>-.06,\qquad (-\log s)''>-.18 .
+\]
+For the last two use $m>5/6$, $|m'|\le.2$,
+$m''>0$, $s\ge m^2$ and $s''<.12$.
+Thus each summand in
+\[
+           \Gamma=\frac f t+\frac{f m^2}{t e}
+                              +\frac{m^3}{s e}
+\]
+is strictly log convex, as is their sum by H\"older's inequality.
+The feasible sequence has a single minimum, possibly shared
+by two adjacent lengths. The first $k$ with
+$\Gamma_k\le\Gamma_{k+1}$ is $k_*$. For $Q<Q_1$ a finite
+scan using $\Gamma_k>k$ suffices.
+
+\paragraph{Divergence.}
+Put $b=A^2/240$, $h=(b/\Delta)^{1/4}$. By~\eqref{fourthroot},
+$n\sim h$. Uniformly on compact subintervals of $1<x<\infty$,
+when $k/h\to x$,
+\[
+   \frac{\Delta}{h^2}\Gamma_k\longrightarrow
+    \frac2{A_*}\left(\frac32-\frac1{A_*}\right)^2
+                   \frac{x^2}{1-x^{-4}}.
+\]
+Indeed $e_k=\Delta-b/k^4+O(k^{-6})$. The scaled cost diverges
+if $k/h\to1$ from the feasible side or $k/h\to\infty$,
+by~\eqref{peak}. The limiting function has its unique minimum
+at $x=3^{1/4}$. This proves~\eqref{lengthfactor} and
+\eqref{costfactor}. Finally $e_n\le\tail_{n-1}-\tail_n
+=O(n^{-5})$ by the same expansion. Equation~\eqref{peak}
+gives the stronger growth at the shortest period.
+\end{proof}
+
+\plotblock{speed}{3}{\textbf{The period minimizing the rate requirement.}
+Use $V=5/24$ and $Q=.11181708$. The shortest period is 20,
+with peak infimum above $29.89$ billion. The minimum is at 26
+sites and is between $7.121$ and $7.122$ billion. The points
+are integer periods. The lines guide the eye. Panel (b) enlarges
+the five points nearest the minimum.}
+
+\paragraph{Certifying integer comparisons.}
+The program \texttt{kinetics.py} first encloses the radicals by
+rational bounds. To resolve exact equality of two values at
+$k,l$, set $h=\operatorname{lcm}(k,l)$, $x=Q^{1/h}$.
+Each cost is rational in $x^{h/k}$ or $x^{h/l}$ with numerator
+and denominator of degree at most five in its own variable.
+Cross multiplication gives degree at most $5(h/k+h/l)$.
+The polynomial is nonzero for distinct periods since their
+singular thresholds $Q_k,Q_l$ differ. A common positive root
+with $X^h-Q$ is decidable by the polynomial gcd. Large
+degrees can often be skipped. If $x$ has degree $d$, its
+field norm has absolute value $Q^{d/h}$, a rational number.
+For rational $Q$ of reduced denominator $b_0$, this implies
+$h/\gcd(h,d)\le\log_2 b_0$. Hence $d\ge h/\log_2 b_0$.
+The same reasoning applies to comparison with a rational cap.
+
+\subsection{Why one extra state may be insufficient}
+Consider the step $Q_{n-1}\le Q<Q_n$ with $n\ge2$.
+A graph using at most $2n+1$ states through $S$, or at most
+$2n+2$ states through $K$, satisfies
+\begin{equation}\label{insufficient}
+        R_{\max}\ge
+           \frac{n\big[(3/2-3/5)^2-3\tail_n\big]}{2 e_n} .
+\end{equation}
+To prove this, the height above $3/5$ cannot exceed $n$.
+Otherwise Lemma~\ref{height} and~\eqref{root} force at least
+$n+1$ attachment sites and $n+1$ forest reciprocals in one
+interval of width $\la$. This already rules out $2n+1$
+states. With $2n+2$ states and the fourth observation,
+these are all the forest reciprocals, impossible by the
+support argument of Section~\ref{sec:stair}.
+
+Every eigenvalue of the positive Hermitian matrix at each
+phase and of its forest block is at most $2R_{\max}$.
+This follows by bounding each squared edge difference by
+twice the sum of the two weighted squares. Thus
+$\psi=k$ for $0<t<1/(2R_{\max})$, where $k\ge n$ is the
+actual period. This interval lies below $3/5$. With
+$p=\int_{3/5}^{\infty}\psi$ we have
+\[
+ 1-p\ge n/(2R_{\max}),\qquad
+ V\ge p^3\tail_n+(1-p)(3/2-3/5)^2.
+\]
+Using $1-p^3\le3(1-p)$ proves~\eqref{insufficient}.
+The right side diverges as $Q\uparrow Q_n$, at each fixed
+$n$. Allowing two extra states instead permits period $n+1$
+with a bounded peak rate in this limit by Theorem~\ref{optimum}.
+
+\subsection{An explicit capped example}\label{sec:cap}
+Take $F=3,S=49/4,K=100$ and
+\[
+         Q=\frac19-10^{-8}=\frac{99999991}{900000000}.
+\]
+Without a rate ceiling the minimum is five states. With
+$R_{\max}\le11000$ the minimum is seven, and the only possible
+ring length is three. Moreover some state outside the ring
+must have mean time to the ring greater than $210431$.
+A seven-state graph with rational rates has longest mean
+time below $210435$.
+
+\plotblock{cap}{4}{\textbf{The same data with and without the ceiling.}
+The orange edge carries the count. On the right, vertex 6 is
+rarely entered. Its long mean wait is within four time units
+of the universal lower bound proved below. The time unit
+corresponds to one net winding on average.}
+
+Indeed $n=2$. A five-state fit must have two ring sites
+by Theorem~\ref{ladder}. Direct rational enclosures give
+\[
+ \begin{aligned}
+   296296305&<\Gamma_2<296296306,\\
+   10472&<\Gamma_3<10473,\qquad
+   15148<\Gamma_4<15149 .
+ \end{aligned}
+\]
+Theorem~\ref{optimum} rules out all larger periods at this cap.
+Equation~\eqref{insufficient} gives $R_{\max}>10962966$ for
+any graph of at most six states.
+
+\paragraph{Necessary long times.}
+At period three write $h=\mu_3=225/16+1/12-775 f_3/216$
+and use $m,s$ from~\eqref{lifted}. Cauchy--Schwarz off zero
+gives $J\ge(1-\delta)^2/m$. Consequently
+$11000\delta\ge9 f_3+(1-\delta)^2/m$ and
+$\delta>d_0=.00086630134396$. Set $a=m/(1-d_0)$.
+On the positive part of the measure integrate $(t-a)^2$
+and then $t(t-a)^2$. Since $s-am>0$,
+\[
+           X\ \ge\ \frac{h-2as+a^2m}{s-am}-\la>210431 .
+\]
+This uses the support bound of Theorem~\ref{slow}, and implies
+the claimed return time by the row-sum argument. It holds for
+every realization at this cap regardless of its size.
+
+\paragraph{A rational graph close to the bound.}
+Use equal site masses, $q_1=q_2=.480749842$,
+$q_3=Q/(q_1q_2)$, and compute the common moments
+$1,m',s',h'$ as in Proposition~\ref{field}. Set
+$d=.00086630135$, $a'=m'/(1-d)$. The first two sites each
+use zero mass $d$ and one positive node at $a'$.
+The three second moments are $s_1=s_2=m'a'$,
+$s_3=3s'-2s_1$. At the last site the required third moment is
+\[
+     h_3=3h'-2m'(a')^2+
+            \frac13\sum_{i<j} C_{ij}(s_i+s_j-2s').
+\]
+Indeed the only additional cross terms at degree four in
+\eqref{pair} come from a linear term times a change in a
+cubic term. Take the two positive nodes $a'$ and
+$b'=(h_3-a's_3)/(s_3-a'm')$, with weights
+\[
+       \frac{m'b'-s_3}{a'(b'-a')},\qquad
+       \frac{s_3-m'a'}{b'(b'-a')}.
+\]
+Use the remaining mass at zero. All weights are positive.
+Use~\eqref{rates} with each local mass divided by three.
+
+The file \texttt{data/capped-seven.csv} gives the resulting
+rates as exact fractions. Substitution in the full generator
+gives $(C_1,C_2,C_3,C_4)=(1,3,49/4,300)$, with
+$10999.9999<R_{\max}<11000$ and $210434<b'<210435$.
+The smallest edge rate lies between $1.70$ and $1.71$ times
+$10^{-17}$. This small edge rate is a feature of the example.
+The universal obstruction bounds the return time.
+
+\section{Concentrating the slowest returns}\label{sec:delay}
+
+The sharp product in Theorem~\ref{slow} still leaves a
+design question. At a given rate ceiling, how short can the
+longest return time be? The rule used to find the rate
+infimum treats all ring sites alike. We will show that it is
+strictly advantageous to break this symmetry. The size of
+the advantage has a power fixed by the last observed order.
+
+Fix $k,A$ and a strict even list of length $L=2m+2$. Put
+$p=L-1$ and keep the notation $e,\delta_*,S_*,\Gamma_k$
+of Section~\ref{sec:rates}. Write $R>\Gamma_k$ for an upper
+bound on every ring-site escape rate. We compare two infima
+of the largest forest time $X$.
+\begin{itemize}
+\item $Z=Z(R)$ restricts the graph to identical ring sites,
+meaning equal $q_i$ and identical local rules $D_i$.
+\item $X_{\rm opt}(R)$ allows every graph of this period, of
+any finite size.
+\end{itemize}
+The same two values apply if we minimize the largest mean
+first hitting time of the ring over off-ring starting states.
+Indeed that maximum dominates $X$. Replacing the trees by
+their spectral leaves preserves the ring exits and gives a
+largest mean time at most $X$.
+
+\begin{theorem}[A gain from one slow branch]\label{concentration}
+The uniform optimum $Z$ is attained with $k(m+2)$ states.
+As $R\downarrow\Gamma_k$,
+\begin{equation}\label{gain}
+  Z^p\big(Z-X_{\rm opt}(R)\big)\ \longrightarrow\
+             \beta e,\qquad \beta=\frac{c-f_k}{2}>0 .
+\end{equation}
+The full leading gain is possible with $k(m+1)+1$ states.
+Each site has $m$ leaves with bounded times. Just one site
+has an additional leaf whose time diverges. Concentration at
+one site is also necessary in the sense of~\eqref{localgain}.
+All ring exits
+are exactly $R$. No smaller size suffices arbitrarily close
+to $\Gamma_k$. If the reference leaf rates $1/t_j$ are all
+strictly below $\Gamma_k$, these conclusions also hold for an
+exit ceiling on every vertex, for $R$ sufficiently close to
+$\Gamma_k$.
+\end{theorem}
+
+For example at order four the improvement has order $Z^{-3}$.
+It can be much smaller than the precision with which either
+time is known from a floating-point calculation. We first give
+a method to bound it at a finite cap, then prove the limit.
+
+\subsection{The uniform optimum and a comparison at two points}
+Use the two moment matrices of~\eqref{blocks}. Set
+\[
+ H(d)=H_0-d e_0e_0^{\mathsf T},\quad K_1=H_1,\quad
+ a(d)=H(d)e_0,\quad J(d)=a(d)^{\mathsf T}K_1^{-1}a(d).
+\]
+Take $d$ to be the unique root in $(0,\delta_*)$ of
+\begin{equation}\label{atomcap}
+                 R d=k^2 f_k+J(d).
+\end{equation}
+In fact $J(d)$ is decreasing on this interval. For the
+Gaussian rule of $H(d),K_1$ on positive nodes $s_j$,
+$K_1^{-1}a(d)$ represents $(1-\prod_j(1-t/s_j))/t$,
+by interpolation. Thus $J'(d)=-2\sum_j 1/s_j<0$.
+At $\delta_*$ the value is $J_*$ by~\eqref{gram}, and at
+zero the left side of~\eqref{atomcap} vanishes. By
+Theorem~\ref{escape} every admissible graph has $\delta\ge d$.
+
+Write $\nu^0$ for this Gaussian rule plus mass $d$ at zero.
+Its largest node is
+\begin{equation}\label{comparisonnode}
+ Z=\max_{v\ne0}\frac{v^{\mathsf T}K_1 v}
+                            {v^{\mathsf T}H(d)v}.
+\end{equation}
+For every admissible graph, the top of the support of
+$\nu_k$ is at least $Z$. Take the polynomial represented by
+a maximizing $v$ and integrate its square off zero. Increasing
+the zero atom only lowers the denominator. For identical sites
+$\nu_k$ is the common normalized local rule, by~\eqref{uniform},
+so $X\ge Z$. Taking $\nu^0$ at every site attains $Z$.
+The $m+1$ positive nodes require at least that many off-ring
+states per site in an optimal identical-site construction.
+Strictness and positive definiteness of $H(d)$ give this count,
+since $\delta>d$ would strictly increase~\eqref{comparisonnode}.
+Indeed the maximizing polynomial vanishes at all the other
+positive nodes and has nonzero value at zero.
+
+For a positive measure $\rho$ put $U_\rho(s)=\int
+(s-t)^{-1}\rho(\dd t)$ above its support. Abbreviate $U_{\nu_k}$
+to $U$, $U_{\nu^0}$ to $U_0$, and write $U_*$ for the reference
+rule. If $P$ is the monic polynomial with roots $t_1,\ldots,t_m$
+of that rule, we have
+\begin{equation}\label{twoest}
+ U_0(s)\le U(s)= U_*(s)+
+   \frac{1}{sP(s)^2}\int\frac{tP(t)^2}{s-t}\,\nu_k(\dd t),
+          \qquad \int tP(t)^2\,\nu_k(\dd t)=e .
+\end{equation}
+For the inequality let $D$ be the monic polynomial with all
+$m+1$ positive roots of the Gaussian rule. Subtract the
+polynomial $(D(s)^2-D(t)^2)/((s-t)D(s)^2)$ from the
+integrand. Its integral is fixed. The remaining term is
+nonnegative and the zero atom contributes at least as much
+as for $\nu^0$, proving the comparison. The identity uses
+the same subtraction with $tP(t)^2$ in place of $D(t)^2$.
+The last moment differs from the reference by $e$.
+
+For $s>X$, put $A_i(s)=-D_i(-1/s)$, $A(s)=\sum_i A_i(s)$.
+This use of $A(s)$ denotes a transform, with $A$ without an
+argument still the affinity. In terms of~\eqref{sites} the sum
+is the Cauchy transform of the probability measure formed by
+the root and leaf masses. Define the polynomial $V_k$ by
+$-\G_1(B)=V_k(-\G_k(B))$. For example~\eqref{uniform} gives
+\[
+      V_k(x)=x-\beta x^2+O(x^3).
+\]
+It increases from $0$ to $\ell$ on
+$[0,k\tanh(\alpha/(2k))]$, by taking $B$ from $0$ to $-\alpha$.
+If $A(s)<\ell$, then $s$ lies above the support of $\nu_k$ and
+\begin{equation}\label{barecomp}
+          V_k(U_0(s))\le V_k(U(s))\le A(s)\le U(s).
+\end{equation}
+To see this, at the chosen point replace the graph by a
+bare ring with the same $q_i$ and site probabilities
+$A_i(s)/A(s)$, evaluated at $z=-A(s)$. The transfer matrices
+are identical. For that ring the counting density and the
+measure in~\eqref{measure} are supported in $[0,\la]$ by
+Lemma~\ref{height} and the proof of Theorem~\ref{slow}.
+Thus its discriminant is greater than one at the chosen
+point. The same holds at every larger $s$ by repeating the
+argument, proving the support bound and fixing the increasing
+branch of $V_k$. Its transform at this point is
+$\int A(s)/(1-A(s)t)\,\nu_{\rm bare}(\dd t)\ge A(s)$.
+For the middle inequality in~\eqref{barecomp} expand
+\eqref{pair} at $D_i=-A_i(s)$. The sums of absolute terms
+decrease with subset size. Inserting an extra site splits an
+arc of ratio $uv$ and gives the factor
+$(1-u)(1-v)/(1-uv)\le1$, besides its $A_i(s)$.
+Hence the sum for size $j+1$ is at most $A(s)/(j+1)$ times
+the sum for size $j$. Alternation gives the bound.
+
+Suppose $X\le Z$, as suffices for a possible improvement.
+The moments through $p$ of the local mass sum are bounded
+uniformly over all competitors. In fact in degree $j+1$
+of~\eqref{pair} the singleton terms give, up to sign, the
+$j$th moment. Every other term involves only lower moments
+and coefficients at most one. Induct from total mass one,
+using nonnegativity to bound each site. With bounds $b_j$
+on those moments,
+\begin{equation}\label{shortsupport}
+     A(s)\le\sum_{j=0}^{p-1}\frac{b_j}{s^{j+1}}
+                    +\frac{b_p}{s^p(s-X)}\qquad(s>X).
+\end{equation}
+In particular for any fixed $C>b_p/\ell$ and all large $Z$,
+$Z+C/Z^p$ is an upper bound for the support of $\nu_k$.
+
+Choose $r>s>Z+C/Z^p$ with~\eqref{shortsupport} below $\ell$.
+The function $s(s-X)(A(s)-1/s)$ is nondecreasing because
+each summand uses $t(s-X)/(s-t)$ with $0\le t\le X$.
+Combining the bounds at the two points now gives
+\begin{equation}\label{resolventbound}
+ (s-X)\big[sV_k(U_0(s))-1\big]\ \le\
+ (r-X)\left[rU_*(r)-1+
+        \frac{e}{P(r)^2(r-Z-C/Z^p)}\right].
+\end{equation}
+The inequality is valid at finite $Z$ whenever the support and
+smallness conditions just used hold.
+
+\subsection{Upper bound on the possible gain}
+Let $w$ be the weight of the node $Z$ in $\nu^0$. As
+$R\downarrow\Gamma_k$, $d\uparrow\delta_*$ and $Z\to\infty$.
+The other positive nodes converge to $t_j$, by~\eqref{gram}
+with excess $e$ in place of $ke$. Their weights converge to
+$w_j$, by the lower moments. Consequently $wZ^p\to e$.
+
+Put $s=Z+a/Z^p$, $r=Z+b/Z^p$ with $C<a<b$.
+Then $U_0(s)\to e/a$. Let $g=Z^p(Z-X)\ge0$.
+After division of the two bracketed expressions in
+\eqref{resolventbound} by $Z$, their limits are
+$V_k(e/a)$ and $e/(b-C)$. Take $a$ sufficiently large and
+then $b$ large enough to make the first limit strictly larger.
+It follows that $g$ stays bounded. Each limit point $g_0$
+satisfies
+\[
+      (a+g_0)V_k(e/a)\ \le\ (b+g_0)e/(b-C).
+\]
+Send $b$ to infinity first. Expanding in $1/a$ then gives
+$g_0\le\beta e$. These comparisons are uniform in the
+number of off-ring states.
+
+\paragraph{Where the slow weight must be.}
+The comparison gives a necessary condition for equality to
+leading order. Suppose a sequence achieves $g\to\beta e$.
+For every fixed $h>0$, let
+\[
+       w_i(h)=Z^p\sum_{j:\,X-h/Z^p\le x_{ij}\le X}h_{ij}
+\]
+using the local masses of~\eqref{sites}. Then
+\begin{equation}\label{localgain}
+             \sum_i w_i(h)\to e,\qquad \max_i w_i(h)\to e .
+\end{equation}
+Thus one ring site carries asymptotically all the weight on
+this time scale. The statement concerns spectral weights,
+allowing multiple branches at that site.
+
+To prove this, send the masses $Z^p h_{ij}$ with $x_{ij}>X/2$
+to $y=Z^p(X-x_{ij})$. They have bounded total mass by the
+$p$th moment bound. Along any subsequence take weak limits
+on $[0,\infty]$ and call their restrictions to finite $y$
+$\rho_i$. Also take limits of the $q_i$. Every limiting
+$C_{ij}$ is strictly positive since $q_i\ge Q$ and
+$1-q_i\ge1/R$ by~\eqref{rates}. At $s=Z+a/Z^p$ the limits
+of $A_i(s)$ are
+\[
+    F_i(a)=\int\frac{\rho_i(\dd y)}{a+\beta e+y}.
+\]
+Indeed the remaining terms are $O(1/X)$.
+In~\eqref{resolventbound} we could have retained
+$(s-X)(sA(s)-1)$ on the left. Sending $b$ to infinity and
+using~\eqref{barecomp} now gives
+\[
+   e-O(a^{-2})=(a+\beta e)V_k(e/a)
+       \le (a+\beta e)\sum_i F_i(a)\le e .
+\]
+The total finite mass is $e$. The deficit from $e$ in the
+middle is the integral of $y/(a+\beta e+y)$. It can be
+$O(a^{-2})$ only if all finite mass is at zero. Finally,
+by~\eqref{pair} the deficit between the middle expression
+and $(a+\beta e)V_k(U(s))$ in the limit is
+\[
+       a^{-1}\sum_{i<j} C_{ij}\rho_i(\{0\})\rho_j(\{0\})
+                                                   +O(a^{-2}).
+\]
+It too is $O(a^{-2})$, so at most one site has positive
+finite mass. The interval $[0,h]$ is a continuity set for
+each limiting measure. This proves~\eqref{localgain}. The index of the site can
+vary along the sequence.
+
+\subsection{Attaining the coefficient with one slow leaf}
+We now vary just the last moment $y=\mu_p$ near its target
+$y_0$. In this paragraph $e=y-\widehat\mu_p$ varies with it.
+The uniform time $Z=Z(R,y)$ has the expansions
+\begin{equation}\label{derivativegain}
+ Z=\frac{c_0 e}{R-\Gamma_k}+O(1),\qquad
+ \partial_y Z=\frac{c_0}{R-\Gamma_k}+O(1),\qquad
+ c_0=([t^m]P_*)^2\frac{\Gamma_k+2S_*}{\delta_*}.
+\end{equation}
+Here $P_*$ is normalized at zero as in Section~\ref{sec:rates}.
+Indeed $J(\delta_*)=J_*$ and $J'(\delta_*)=-2S_*$
+independently of $y$. Equation~\eqref{atomcap} gives
+$\delta_*-d=(R-\Gamma_k)\delta_*/(\Gamma_k+2S_*)+
+O((R-\Gamma_k)^2)$. The simple eigenvalue calculation after
+\eqref{sharpdelay}, with $e$ in place of $ke$, gives
+\eqref{derivativegain}. The expansions can be differentiated
+in $y$ since the implicit root and the simple reciprocal
+eigenvalue are analytic jointly, and $e$ stays positive.
+
+Denote the bounded Gaussian nodes by $s_1,\ldots,s_m$.
+On $\{0,s_1,\ldots,s_m,Z\}$ take a signed measure $\eta$
+with mass one at $Z$ satisfying
+\begin{equation}\label{redistribution}
+  \int t^j\,\dd\eta=0\quad(0\le j<m),\qquad
+  R\eta(\{0\})=\int_{t>0}\frac{\eta(\dd t)}{t}.
+\end{equation}
+The coefficient matrix on the bounded nodes is invertible.
+For $m>0$ a signed rule there annihilating powers through
+$m-1$ integrates $(1-\prod_j(1-t/s_j))/t$ to zero. Thus
+the last homogeneous equation would give
+$(R+\sum_j 1/s_j)\eta(\{0\})=0$. The remaining entries
+vanish by interpolation. The inverse remains bounded in the
+limit. Hence the bounded-node entries are $O(Z^{m-1})$.
+For $m=0$ the only other entry is $1/(RZ)$.
+In either case $\tau=\int t^m\,\dd\eta\sim Z^m$.
+
+Start from $\nu^0$ for the nearby $y$. At $k-1$ sites use
+$\nu^0-w\eta$ and at the remaining site use
+$\nu^0+(k-1)w\eta$. Divide all masses by $k$ for~\eqref{sites}.
+These rules are positive on their retained nodes for large
+$Z$, since $wZ^p\to e$. Their sum after division is a
+probability measure, even when the site masses change at
+$m=0$. Equation~\eqref{redistribution} keeps every ring exit
+equal to $R$.
+
+What happens to the observations? The local changes start
+at degree $m+1$. All terms linear in the changes cancel by
+cyclic symmetry and their zero sum. Through degree $2m+2$
+only the quadratic terms in~\eqref{pair} contribute further,
+and only at that last degree. Write $v=(-1,\ldots,-1,k-1)$.
+Their change is
+\[
+ \frac{w^2\tau^2}{k^2}\sum_{i<j}C_{ij}v_i v_j
+       =-\beta w^2\tau^2 .
+\]
+Indeed $\sum_{i<j} C_{ij}/k^2=\beta$ by uniform transfer,
+and the row sums are constant. The last moment recovered
+from the new graph is therefore exactly $y+\beta w^2\tau^2$,
+since the singleton coefficient is one and $p$ is odd.
+
+For fixed $R$ sufficiently close to $\Gamma_k$, choose $y$
+to make this moment $y_0$. Continuity gives such a choice
+between $y_0$ and any fixed slightly smaller admissible value.
+The convergence above is uniform on this short interval,
+so $y\to y_0$ and
+\[
+ y_0-y\sim\beta e^2 Z^{-(p+1)},\qquad
+ Z(R,y_0)-Z(R,y)\sim\beta e\,Z(R,y_0)^{-p}.
+\]
+The last relation follows from~\eqref{derivativegain} and the
+mean value theorem. Use leaves for all positive nodes. Only one
+slow leaf survives, with time $Z(R,y)$. The size lower bound
+follows from Theorem~\ref{escape}. The bounded leaf rates
+converge to $1/t_j$ in both constructions, proving the assertion
+for a ceiling on all vertices and completing
+Theorem~\ref{concentration}.
+
+\subsection{A finite comparison on the seven-state example}
+Return to Section~\ref{sec:cap}. Write $m_1=m$, $m_2=s$,
+$m_3=h$ for the three moments there, so the exponent $p$ is
+three. The cap is $R=11000$, the only possible period is three,
+and $e=h-s^2/m$. The uniform optimum uses nine states. The
+following intervals distinguish two practically indistinguishable
+times at the given cap.
+\begin{align*}
+ 210433.82785314219463941308748
+        &< Z <210433.82785314219463941308749,\\
+ 210433.82785314219463925792810
+        &< X_7 <210433.82785314219463925792811.
+\end{align*}
+Here $X_7$ is the longest mean return in a second rational
+seven-state example. More informatively, the scaled gain obeys
+\begin{equation}\label{numericgain}
+     1.44585 < Z^3(Z-X_7)
+       \le Z^3(Z-X_{\rm opt}) < 1.458 .
+\end{equation}
+Thus the absolute difference between this feasible time and
+the true optimum is below $1.4\cdot10^{-18}$. This statement
+concerns exact input data. It is not a resolution claim for
+an experiment.
+
+For reproducibility, $d$ solves~\eqref{atomcap} with
+\[
+ J(d)=\frac{h(1-d)^2-2ms(1-d)+m^3}{mh-s^2}.
+\]
+The two positive nodes $a,Z$ have sum and product
+\[
+  a+Z=\frac{(1-d)h-ms}{(1-d)s-m^2},\qquad
+  aZ=\frac{mh-s^2}{(1-d)s-m^2}.
+\]
+The slow mass is $w=(s-am)/(Z(Z-a))$. For~\eqref{shortsupport}
+take $b_1=b_2=2$, $b_3=14$. Indeed~\eqref{pair} first gives
+the bounds $-a_0+\ell/2$ and $b_0+\ell b_1'$ on the first
+two local moments, where $a_0,b_0,d_0$ now denote the three
+coefficients in~\eqref{coeff} and $b_1'$ is the first bound.
+A third bound is $-d_0+\ell b_2'+\ell(b_1')^2/2$, with $b_2'$
+the second bound. Use $\ell<3/5$ in these estimates.
+Consequently $C=40$ works, since the right side
+of~\eqref{shortsupport} at $Z+40/Z^3$ is below $.36<\ell$.
+Use $s'=Z+300/Z^3$ and $r'=Z+4000000/Z^3$ in
+\eqref{resolventbound}, with
+\[
+    V_3(x)=x-\beta x^2+\frac{(1-Q^{1/3})^3}{27(1-Q)}x^3,
+           \qquad P(t)=t-s/m.
+\]
+The ratio of the right bracket to the left bracket is
+positive and less than one. Solving the resulting linear
+inequality in $Z^3(Z-X)$ proves the upper bound
+in~\eqref{numericgain}.
+
+For the smaller graph take the first two equal flux ratios,
+the low time and the zero mass at each of the first two sites
+to be, respectively,
+\begin{align*}
+ u'&=.48074984234663999169156955440962,\\
+ a'&=1.02560381065649387262184936435987,\\
+ d'&=.00086630134398628495413875309471 .
+\end{align*}
+Use $Q/(u')^2$ for the final edge ratio and assign total mass
+$1/3$ to each site. Set the first two normalized local rules
+to masses $d',1-d'$ at $0,a'$. Solve~\eqref{pair} successively
+through degrees two, three and four for the three unknown
+moments of the last rule. Each step is linear. The two times
+at this site are $a'$ and the value $b'$ from
+Section~\ref{sec:cap} with the new last-site moments.
+The exact rates are in \texttt{data/shorter-return.csv}.
+The script \texttt{delay.py} verifies the intervals by outward
+rational arithmetic and checks the rates, cap, affinity and
+all four cumulants independently from the full generator.
+
+\newpage\thispagestyle{opening}
+\section{Computations and scope}
+Unless otherwise indicated all rates are positive and finite
+with no fixed bounds. Section~\ref{sec:speed} imposes a cap on
+the total exit rate at every state. Lower bounds on individual
+edge rates would require additional constraints. The companion
+study~\cite{sampling} treats finite observation windows under
+a known bound on mean return times.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify.py} in the study directory with the
+pinned dependencies. The option \texttt{--all} adds further
+checks and rebuilds the figures. The modules
+\texttt{drive.py} and \texttt{finite.py} implement the length
+tests, the construction and the finite search. The search can
+stop with an interval of possible counts. The special cases
+use \texttt{two.py}, \texttt{rank\_law.py}, \texttt{gaps.py},
+\texttt{skellam.py} and \texttt{ladder.py}. The two-site
+classification uses algebraic signs. For the even weak-side
+example the recovered rates are numerical approximations to a
+contact of the two moment matrices. Existence at that contact
+follows from Section~\ref{sec:poisson}.
+
+The program \texttt{windows.py} generates pairs of lists with
+sharp totals. If $f_n>1/n$ is specified rationally, the program
+uses $Q=((nf_n-1)/(nf_n+1))^n$. It takes rational approximations
+to~\eqref{equal}, doubling $d$ until the finite test succeeds.
+For the right side of~\eqref{certificate} it uses rational lower
+bounds on $[Q(1-2\delta)]^{1/h}$, where $h=n-1/(2m)$, and
+$1-2\delta<e^{-2\delta}$. The limiting argument proves
+termination. Each output is checked by the finite inequality.
+
+The module \texttt{rational\_plan.py} constructs rates over
+the input field for rational data. The program \texttt{kinetics.py}
+evaluates the bounds on rates, finds the optimum period for
+the staircase and tests a supplied rate cap. Run
+\texttt{rate\_check.py} to verify the rate comparisons, the
+seven-state example in Section~\ref{sec:cap} and the
+convergence tests at even orders. The tests in
+\texttt{concentrate.py} compare the new graphs to the optimal
+uniform times through order ten. They check exact equality and
+strict improvement by rational Schur complements.
+
+\paragraph{Remaining questions.}
+A short test for the exact total at arbitrary length and four
+observations would avoid the largest real feasibility systems.
+The staircase and the two-site classification cover distinct
+parts of this question. The exact minimum on the weaker side
+of~\eqref{poisson} at lengths beyond two also remains open here.
+
+\paragraph{Status.}
+Unsigned working manuscript. OpenAI Codex contributed to the
+derivations, writing, figures and software. Independent human
+review and formal verification remain open. No priority claim
+is made.
+
+\newpage\thispagestyle{opening}
+\begin{thebibliography}{99}\setlength{\itemsep}{6pt}
+\bibitem{bs} A. C. Barato and U. Seifert,
+\href{https://doi.org/10.1021/acs.jpcb.5b01918}
+{Universal bound on the Fano factor in enzyme kinetics},
+J. Phys. Chem. B \textbf{119}, 6555 (2015).
+\bibitem{pbs} P. Pietzonka, A. C. Barato and U. Seifert,
+\href{https://doi.org/10.1088/1751-8113/49/34/34LT01}
+{Affinity- and topology-dependent bound on current fluctuations},
+J. Phys. A \textbf{49}, 34LT01 (2016).
+\bibitem{pt} K. Ptaszy\'nski,
+\href{https://doi.org/10.1103/PhysRevE.106.024119}
+{Bounds on skewness and kurtosis of steady-state currents},
+Phys. Rev. E \textbf{106}, 024119 (2022). See Section III.5 of
+\href{https://arxiv.org/html/2204.08421v4}{arXiv:2204.08421v4}.
+\bibitem{region}
+\href{https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/boundary/output/pdf/region.pdf}
+{The exact region of winding-current cumulants on a Markov ring}.
+Unsigned companion working manuscript, v0.2 (2026).
+\bibitem{ics} M. Bruderer et al.,
+\href{https://doi.org/10.1088/1367-2630/16/3/033030}
+{Inverse counting statistics for stochastic and open quantum systems:
+the characteristic polynomial approach}, New J. Phys.
+\textbf{16}, 033030 (2014).
+\bibitem{trees}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.1/output/pdf/synthesis.pdf}
+{Current cumulants on a cycle with trees: exact inference of ring
+length and affinity}. Unsigned working manuscript, v0.1 (2026).
+\bibitem{free}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.2/minimum/output/pdf/minimum.pdf}
+{Counting hidden states from a winding current}.
+Unsigned working manuscript, v0.2 (2026).
+\bibitem{record}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/output/pdf/invisible.pdf}
+{How many states does a single cycle cost? Identical transition
+records and different minimum network sizes}. Unsigned companion
+working manuscript, v0.3 (2026).
+\bibitem{ssv} R. L. Schilling, R. Song and Z. Vondra\v cek,
+\href{https://doi.org/10.1515/9783110269338}
+{Bernstein Functions: Theory and Applications}, second edition,
+De Gruyter (2012), Chapter 6.
+\bibitem{br} G. Bordes and B. Roehner,
+\href{https://doi.org/10.2307/1426617}
+{Application of Stieltjes theory for S-fractions to birth and death
+processes}, Adv. Appl. Probab. \textbf{15}, 507--530 (1983).
+\bibitem{cf} R. E. Curto and L. A. Fialkow,
+\href{https://hjm.math.uzh.ch/v017n4/0603CURTO.pdf}
+{Recursiveness, positivity, and truncated moment problems},
+Houston J. Math. \textbf{17} (1991).
+\bibitem{basu} S. Basu,
+\href{https://arxiv.org/abs/1409.1534}
+{Algorithms in real algebraic geometry: a survey},
+arXiv:1409.1534 (2014).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/4.36.E3}{Hyperbolic functions, Eq.~4.36.3}.
+\bibitem{sampling}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/output/pdf/sampling.pdf}
+{How long must a winding current be observed?}
+Unsigned companion working manuscript, v0.3 (2026).
+\end{thebibliography}
+\end{document}

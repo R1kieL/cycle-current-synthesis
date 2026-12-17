@@ -1,22 +1,25 @@
 cff-version: 1.2.0
 type: software
-title: "Current cumulants on a cycle with trees: Ring length, affinity and minimum total size (verification code)"
+title: "Current cumulants on a cycle with trees: Network size, affinity and observation time (verification code)"
 message: >-
   Cite this record for the software maintained by R1kieL.
   Use CITATION.bib for title-first references to the unsigned research.
 authors:
   - name: R1kieL
     website: "https://github.com/R1kieL"
-version: "0.2"
-date-released: "2026-12-17"
+version: "0.3"
+date-released: "2026-12-18"
 repository-code: "https://github.com/R1kieL/cycle-current-synthesis"
-url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.2"
+url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.3"
 license: MIT
 keywords:
   - "winding currents"
   - "inverse counting statistics"
   - "stochastic thermodynamics"
   - "cumulants"
+  - "first-passage times"
+  - "hidden Markov networks"
 abstract: >-
   AI-assisted verification and figure-generation software for research
-  on Markov cycles. R1kieL maintains the repository.
+  on Markov cycles, exact marked records, minimum network size,
+  escape rates and observation time. R1kieL maintains the repository.

@@ -1,13 +1,46 @@
 # Current cumulants on a cycle with trees
 
-[Release v0.2](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.2) · [Complete source and PDFs](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/cycle-current-synthesis.zip) · [Checksums](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/SHA256SUMS) · [![Reproduce papers](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml?query=branch%3Amain)
+[Release v0.3](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.3) · [Complete source and PDFs](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/cycle-current-synthesis.zip) · [Checksums](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/SHA256SUMS) · [![Reproduce papers](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-How much of a hidden network can be inferred from a current measured on one edge? The answer depends on whether the goal is the shortest ring, the fewest attachment sites or the smallest complete network.
+What can the signed crossings of one edge tell us about a hidden Markov network? The answer depends on what is known about the graph, which observations are available and how long the detector runs.
+
+## Three new studies in v0.3
+
+| Given | Question | Working manuscript |
+| --- | --- | --- |
+| The stationary law of all marked event times and signs | How much does a single-cycle restriction cost? | [How many states does a single cycle cost?](fixed/output/pdf/invisible.pdf) · 35 pages · [Download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/invisible.pdf) |
+| Exact current cumulants and a prescribed drive | How do escape rates and return times constrain the minimum size? | [Counting states at fixed cycle affinity](fixed/output/pdf/fixed.pdf) · 41 pages · [Download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/fixed.pdf) |
+| One finite signed record | When can the observer distinguish competing sizes or estimate a cumulant? | [How long must a winding current be observed?](fixed/output/pdf/sampling.pdf) · 25 pages · [Download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/sampling.pdf) |
+
+**Identical records.** Two networks give the same probability law on every stationary observation window. The minimum is six states with unrestricted topology and seven on a single ring with trees. A family gives exact minima $6d$ and $7d$ for each positive integer $d$. The first pair uses affinity $\log 49$. [Exact channels and waiting laws](fixed/data/marked-pair.json)
+
+**A speed limit changes the answer.** Set the mean current to one and write $Q=e^{-A}$ for cycle affinity $A$. At $Q=1/9-10^{-8}$, the observations $(F,S,K)=(3,49/4,100)$ require five states. Limiting the total escape rate at **every** state to 11000 raises the minimum to seven. In any such capped realization some off-ring state needs more than 210433 time units on average to return to the ring. [Seven-state rates](fixed/data/shorter-return.csv)
+
+**Observation time depends on what “six states” means.** Now use $Q=1/9$ exactly, $F=3$, $S=49/4$ and the same escape ceiling. Let $T$ bound the mean return time from each off-ring state. Against the separated alternative $K=100$, the required duration at fixed small error grows as $T^2$ for a null of at most six actual states. It grows as $T^4$ if the null only requires a six-state explanation of the four cumulants. Allowing uncertainty in $S$ can also cause this change. The transition half-width is near $28.97/T$. [Exact comparison pairs](fixed/data/observation-pairs.csv) · [Proof checks, corrections and scope](fixed/REVIEW.md)
+
+These three examples use different drives. Only the first pair has identical laws on every time window. The [study guide](fixed/README.md) gives assumptions, limits, examples, source files and reproduction commands.
+
+### Reproduce the new results
+
+Use Python 3.12.5 in a fresh virtual environment. The first two checks below run on the standard library alone. The full check also runs the original derivations and rebuilds eleven figures.
+
+~~~shell
+cd fixed
+python -I -S -B sampling_replay.py
+python -I -S -B stationary_replay.py
+python -m pip install -r requirements.txt
+python -B verify.py --all
+cd ..
+~~~
+
+The [reproduction workflow](.github/workflows/reproduce.yml) builds all five manuscripts in three jobs. It checks the source manifest, the extracted PDF text and every rendered page. In the release downloads the checksum file covers the five papers and the ZIP. Inside the ZIP, `SHA256SUMS` covers the repository files other than itself.
+
+## Earlier studies included unchanged
 
 | Working manuscript | Main question | Reproduction |
 | --- | --- | --- |
-| [Counting hidden states from a winding current](minimum/output/pdf/minimum.pdf) · 44 pages | How many states in total are required when the positive affinity is free? | [Examples and checks](minimum/README.md) · [PDF download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/minimum.pdf) |
-| [Current cumulants on a cycle with trees](output/pdf/synthesis.pdf) · 33 pages | Which cumulants are attainable at a prescribed ring length and affinity? | [Original v0.1](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.1) · [PDF download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/synthesis.pdf) |
+| [Counting hidden states from a winding current](minimum/output/pdf/minimum.pdf) · 44 pages | How many states in total are required when the positive affinity is free? | [Examples and checks](minimum/README.md) · [Original v0.2](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.2) · [Download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/minimum.pdf) |
+| [Current cumulants on a cycle with trees](output/pdf/synthesis.pdf) · 33 pages | Which cumulants are attainable at a prescribed ring length and affinity? | [Original v0.1](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.1) · [Download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3/synthesis.pdf) |
 
 ## Counting all states
 
@@ -144,12 +177,12 @@ Use Python 3.12.5 and Tectonic 0.17.0 to match the reference build. The default 
 
 ## Scope and status
 
-The paper assumes exact stationary long-time ratios. A deterministic tolerance box is included on page 15. Finite-time bias and sampling uncertainty would have to be handled separately. The construction does not describe networks with multiple driven cycles or prove that a marked current identifies the hidden graph.
+The original inverse tests assume exact stationary long-time ratios, with a deterministic tolerance box on page 15. The [finite-record study](fixed/paper/sampling.tex) analyzes sampling uncertainty for a stationary single cycle with a return-time bound and exact detection of signed events. Its lower bounds allow observation of all visited labels and jumps without a list of unvisited states. Only the [topology study](fixed/paper/invisible.tex) also compares general graphs with a single cycle.
 
 For the second-order context see [Barato and Seifert (2015)](https://doi.org/10.1021/acs.jpcb.5b01918) and [Pietzonka, Barato and Seifert (2016)](https://doi.org/10.1088/1751-8113/49/34/34LT01). The bare-ring problem is discussed by [Ptaszyński (2022)](https://doi.org/10.1103/PhysRevE.106.024119). The manuscript gives the full references and distinguishes these settings.
 
-Both working manuscripts are unsigned. AI assistance covered the derivation, writing, code and checks. Independent human peer review and formal proof verification remain outstanding. No global priority claim is made. See the [companion bare-ring manuscript](https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/boundary/output/pdf/region.pdf) for the exact region without side branches.
+All five working manuscripts are unsigned. OpenAI Codex contributed to the derivations, writing, figures, code and checks. Independent human peer review and formal proof verification remain outstanding. No global priority claim is made. See the [companion bare-ring manuscript](https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/boundary/output/pdf/region.pdf) for the exact region without side branches.
 
 ## Citation and licensing
 
-Use the [title-first paper citations](CITATION.bib) for the manuscripts and the [software citation](CITATION.cff) for the code. The manuscripts, LaTeX sources, original figures and documentation use CC BY 4.0 with attribution to R1kieL. The Python code and workflow use MIT. [Full terms](LICENSE) · [Research portfolio](https://github.com/R1kieL)
+Use the [title-first paper citations](CITATION.bib) for the manuscripts and the [software citation](CITATION.cff) for the code. The manuscripts, LaTeX sources, original figures, example data and documentation use CC BY 4.0 with attribution to R1kieL. The Python code, verification subdivisions and workflow use MIT. [Full terms](LICENSE) · [Research portfolio](https://github.com/R1kieL)

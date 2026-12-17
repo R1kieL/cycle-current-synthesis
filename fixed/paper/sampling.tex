@@ -1,0 +1,1697 @@
+\input{style.tex}
+\newcommand{\shorttitle}{Observation time for winding currents}
+\hypersetup{pdftitle={How long must a winding current be observed?}}
+\newcommand{\lam}{\Lambda}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\me}{\mathrm e}
+\newcommand{\Nobs}{N_{\rm obs}}
+\newcommand{\Ntrue}{N_{\rm true}}
+
+\begin{document}
+\heading{How long must a winding current be observed?}{Rare excursions, state counts and estimation from one channel}
+
+\begin{abstract}
+A detector records the times and signs of crossings of one edge
+on a Markov ring with reversible trees. Suppose the mean time
+to reach the ring from every hidden state is at most $T$, in
+units of one net winding. For a range of fourth cumulants,
+distinguishing a six-state network from data requiring seven
+takes time of order $T^2$. If the first possibility only
+requires a six-state \emph{explanation}, the time rises to
+order $T^4$. The two lower bounds hold even for observation
+of all realized jumps, with the affinity and first three
+cumulants given. We determine the transition between the two
+powers as the uncertainty of the third cumulant increases
+through a threshold near $28.97/T$. More generally the minimax squared error for
+a cumulant of order $L$ on a regular bounded range is of
+order $\min(1,T^L/H)$ for duration $H$. We also characterize
+the slow excursions near a sharp rate bound. In the regime
+of shortest returns the empirical passage moment has a
+compound Poisson limit, with a deterministic shift that can
+mask the entire last cumulant excess.
+\end{abstract}
+
+\plotblock{duration}{1}{\textbf{Two observation problems with the same
+driving force.} At each point there is a pair of networks for
+which the average error with equal prior probabilities is at
+least $45\%$ at the indicated duration. The points are computed
+from path probabilities, without simulating the rare visits.
+The slopes give the sharp powers of $T$. The constants are
+lower bounds.}
+
+\section{What is known about the network?}
+Two experimenters observe the same kind of signed current. One
+knows that a proposed six-state explanation, if valid, is the
+actual system. The other allows the system to have extra states.
+Even knowing the exact mean, noise and third cumulant need not
+make these experiments equally informative.
+
+\newpage
+\subsection{The statistical experiments}
+Use a finite, irreducible, time-homogeneous continuous-time
+Markov chain. Removing the attached trees leaves a single
+cycle of $k\ge2$ sites. All edges have finite, strictly positive
+rates in both directions. A two-site ring has two distinguishable
+channels. At stationarity, observe every crossing of a specified
+ring edge, with its time and sign. Write $J_t$ for the accumulated
+signed count since the start. The time unit and orientation
+are chosen so that the first long-time cumulant is one. Use
+\[
+ C_j=\lim_{t\to\infty}t^{-1}\kappa_j(J_t),\qquad
+ C_1=1,\quad F=C_2,\quad S=C_3,\quad K=C_4/C_2.
+\]
+Let $A>0$ be the logarithm of the ratio of the forward and reverse
+rate products around the ring. Set
+\[
+     Q=\exp(-A),\qquad \alpha=A/2,\qquad
+     c=\coth\alpha,\qquad \lam=\coth(\alpha/2).
+\]
+All observations are passive. The duration $H$ is fixed in
+advance. An upper bound $T\ge1$ applies to the mean first
+hitting time of the ring from every off-ring state. It
+imposes no deterministic cutoff on a random waiting time.
+A ceiling on the escape rate means an upper bound on the sum
+of all outgoing rates at each state.
+
+Write $\Ntrue$ for the actual number of states, $\Nobs$ for the
+least total reproducing $C_1,F,S,K$ at the specified $A$. For the
+comparison below include the escape ceiling in this minimum.
+Only the data-generating graph must meet the return bound $T$.
+In the examples the smaller explanation also meets it.
+
+\begin{theorem}[Two time scales for one count test]\label{count}
+Fix
+\[
+         Q=1/9,\quad C_1=1,\quad F=3,\quad S=49/4,
+                   \qquad\text{escape ceiling }11000 .
+\]
+The alternative is $K=100$, which forces $\Nobs=7$.
+Let $H_\varepsilon(T)$ be the least duration, in the sense
+of an infimum, for which some test has both worst-case errors
+at most $\varepsilon$. For all large enough $T$ and
+$0<\varepsilon\le1/8$ the following orders hold, with constants
+independent of $T,\varepsilon$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Null hypothesis & $H_\varepsilon(T)$\\\midrule
+$\Ntrue\le6$ & $\Theta(T^2\log(1/\varepsilon))$\\
+$\Nobs\le6$ & $\Theta(T^4\log(1/\varepsilon))$\\\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds use at most seven states on each side.
+They continue to hold if all visited states, holding times
+and jump labels are observed, without giving the observer
+a roster of unvisited states.
+\end{theorem}
+
+The theorem concerns separated hypotheses. It makes no
+assertion about testing across an arbitrarily close boundary.
+For the first row one may require the alternative itself to
+have exactly seven states. Both members of the lower-bound
+pair in the second row have seven states. The proof is in
+Section~\ref{sec:count}. Section~\ref{sec:calibration} allows
+uncertainty in the third cumulant.
+
+\subsection{Context}
+Exact inference from a population counting law and estimation
+from one record are different tasks. Inverse counting statistics
+uses a characteristic polynomial to constrain the hidden state
+space \cite{ics}. Current fluctuations can bound kinetic complexity
+and dissipation \cite{bs,pbs}. The single-cycle state counts
+used below follow from \cite{trees,fixed}. A separate companion
+\cite{complete} asks how topology changes the minimum when
+the complete stationary distribution of the record is given.
+
+For inference from data, waiting times between observed
+transitions are useful even if many intervening jumps are
+hidden \cite{wait}. We use first passages to new net-count
+levels. The relation between current fluctuations and first
+passages is established in \cite{gh,pt,neri}. Path relative
+entropy is a standard way to measure sensitivity of stationary
+jump processes \cite{pk}. We use those tools to obtain uniform
+upper and lower bounds over graphs with a prescribed drive
+and a controlled return time. The upper bounds use a single
+observed channel. For the lower bounds we construct competing
+generators with exactly matching lower cumulants, allowing
+the stated variation of $S$ in the calibration experiment.
+
+\section{Sampling at successive records}\label{sec:passage}
+Let $D_j=\inf\{t:J_t=j\}$, $j\ge1$. The variables
+$D_{j+1}-D_j$ are independent and identically distributed.
+After a new positive record the chain is at the same ring
+site, called $0$, and the strong Markov property applies.
+Use $W$ for their common law, or for a random variable with
+that law.
+
+\plotblock{passages}{2}{\textbf{Sampling rule.}
+The first passage after starting the detector is omitted.
+A forward crossing after a backward one may merely restore
+a previous level. Only a new maximum starts the next interval.}
+
+\subsection{Passage moments}
+Write $\lambda(\theta)$ for the simple eigenvalue through zero
+of the row generator with marked rates multiplied by
+$e^{\pm\theta}$, leaving the diagonals unchanged. Its Taylor
+coefficients are $C_j/j!$. Let $B$ be its local inverse.
+The renewal identity is
+\begin{equation}\label{laplace}
+         \E e^{-zW}=e^{-B(z)}.
+\end{equation}
+For completeness, start at site zero, take small $\theta>0$
+and a positive right eigenvector $v$. Stop
+$e^{\theta J_t-\lambda(\theta)t}v(X_t)/v(0)$ at the first
+positive level. This martingale is bounded before the stop,
+the stop is almost surely finite by positive drift, and
+the terminal eigenvector ratio is one. This proves
+\eqref{laplace} for small positive $z=\lambda(\theta)$.
+Differentiation from the right gives finite moments of all
+orders by monotone convergence.
+
+We recall the spectral representation from \cite{trees,fixed}.
+Write $X$ for the largest reciprocal eigenvalue of the negative
+generator killed on hitting the ring from the forest, or zero
+for no forest. The killed block is diagonally similar to a
+positive definite symmetric matrix. Its inverse before this
+similarity is nonnegative with row sums equal to mean return
+times, so $X\le T$. For a probability density $\psi$,
+\begin{equation}\label{Brep}
+      B(z)=\int\frac{z}{1+zt}\psi(t)\,\dd t,\qquad
+            \supp\psi\subset[0,X+\lam].
+\end{equation}
+One proof balances the tilted generator at
+$\theta=-\alpha+\mathrm i\phi$. With a minus sign it is
+similar to a positive Hermitian matrix. Subtract the count
+of forest reciprocal eigenvalues above $t$ from the full
+count and average over $\phi$ uniformly in $[0,\pi]$.
+Interlacing gives nonnegativity. Integration of this count
+gives the averaged log determinant difference, which is
+$B$ by the two winding terms in the determinant. The sum of
+the reciprocal displacements at a phase, including the
+remaining ring terms, is
+$\sinh\alpha/(\cosh\alpha-\cos\phi)\le\lam$.
+This gives the support bound. The normalization is $B'(0)=1$.
+By real analytic continuation along $z>0$, \eqref{laplace}
+holds there with $B$ given by~\eqref{Brep}.
+
+With $M_j=\int t^j\psi(t)\,\dd t$,
+\begin{equation}\label{bell}
+   \kappa_j(W)=j!M_{j-1},\qquad
+   \E W^j=\sum_{i=1}^j\binom{j-1}{i-1}i!M_{i-1}\E W^{j-i}.
+\end{equation}
+In particular $\E W=1$, $\Var W=F$. The first $L$ moments
+of $W$ and the first $L$ current cumulants determine each
+other. With the lower cumulants fixed,
+\begin{equation}\label{affine}
+                \E W^L=b_L+(-1)^L C_L ,
+\end{equation}
+where $b_L$ is known. This follows by inversion in
+\eqref{laplace}, since $C_1=1$. For Theorem~\ref{count},
+\[
+        \E W^3=99/4,\qquad \E W^4=285/2+3K.
+\]
+The fourth \emph{raw} moment here differs from the fourth
+cumulant of either process.
+
+\subsection{From a fixed number of passages to a time window}
+Put $U=T+\lam$. For $h=1/(2U)$, summing~\eqref{bell} or
+using~\eqref{Brep} gives
+\[
+           \log\E e^{hW}\le h/(1-hU)=2h.
+\]
+The power series of the moment generating function has
+nonnegative coefficients and converges at this point.
+The time to the ring from a tree has $j$th moment at most
+$j!T^j$ by the killed inverse and its row sums. Thus its
+exponential moment at $h$ is at most two.
+
+Start instead at an arbitrary ring site. Its time to first
+reach net level $+1$ is stochastically bounded by $W$.
+Indeed, lift the ring to the integer line with branches,
+numbering the sites from $0$ to $k-1$ after the marked edge.
+A passage from $0$ to $k$ must first visit that site. Use
+the strong Markov property there. Combining the three bounds,
+for every deterministic $n$,
+\begin{equation}\label{short}
+     \Prb(D_{n+1}>H)
+        \le 2\exp\left(-\frac{H-2(n+1)}{2U}\right).
+\end{equation}
+We always choose $n$ before observing the path. On the event
+of too few completed waits the estimator can use a default
+answer. Charge this event its full possible loss. All other
+error probabilities are bounded using the first $n$ waits
+of the unbounded process, without conditioning on their
+completion before $H$.
+
+\section{Estimation at any order}\label{sec:estimation}
+We state the assumption on the range of cumulants in terms of
+a small positive network. Section~\ref{sec:lower} gives the
+construction and a moment test. Fix $L\ge2$, $A>0$ and the
+first $L-1$ ordinary cumulants. Let $C_L$ vary in a bounded
+closed interval $I$ of positive length. If an escape ceiling
+is imposed, assume throughout that the reference rates below
+lie strictly below it.
+
+For a fixed feasible period $k$, the auxiliary transform
+and its alternating coefficients are
+\begin{align}
+ G(z)&=\G_k(B(z))
+  =\frac{k}{\sinh(\alpha/k)}
+       \left[\cosh\big((\alpha+B(z))/k\big)-\cosh(\alpha/k)\right],
+       \label{aux}\\
+ \mu_j&=(-1)^j[z^{j+1}]G(z),\qquad f_k=\coth(\alpha/k)/k.
+ \nonumber
+\end{align}
+There is a probability measure $\nu$ with positive zero
+mass such that $G(z)=\int z/(1+zt)\,\nu(\dd t)$
+\cite{trees}. In particular $\mu_j$ are moments. The
+existence test for period $k$ asks for these truncated
+moments with positive mass at zero. The two Hankel blocks are
+\[
+   H_0=(\mu_{i+j})_{0\le i,j<\lceil L/2\rceil},\qquad
+   H_1=(\mu_{i+j+1})_{0\le i,j<\lfloor L/2\rfloor}.
+\]
+The list is strict if both blocks are positive definite.
+
+Put $p=L-1$, $m=\lfloor p/2\rfloor$. A regular point in $I$
+means an interior value with a period $k$ and a local rule
+\begin{equation}\label{regular}
+       \nu_{\rm b}=d\delta_0+\sum_{i=1}^m a_i\delta_{x_i}
+\end{equation}
+with positive masses, distinct positive $x_i$, matching
+$\mu_0,\ldots,\mu_{p-1}$ and having $p$th moment strictly
+less than $\mu_p$. For $m=0$ use unit mass at zero. The
+rates required to be below the optional ceiling are
+\[
+    \frac{k^2 f_k+\sum_i a_i/x_i}{d},\qquad
+                             1/x_i\quad(1\le i\le m).
+\]
+These are the ring and leaf exits when the local rule is
+repeated at every site. The requirement applies at this one
+reference point. No common bound on the number of states is
+needed for the upper bound.
+
+\begin{theorem}[Duration for a current cumulant]\label{risk}
+Suppose that $I$ contains a regular point. For all sufficiently
+large $T$ and all $H>0$,
+\begin{equation}\label{mse}
+    \inf_{\widehat C}\ \sup_{\rm graphs}
+       \E(\widehat C-C_L)^2
+        \ \asymp\ \min\{1,T^L/H\}.
+\end{equation}
+The constants can depend on the fixed data, $I$ and the
+ceiling. The same order holds for complete jump observations.
+The lower bound uses one fixed topology with
+$k(m+1)+\lceil(m+1)/2\rceil$ states. If no upper bound on
+mean return times is provided, there is no uniformly consistent
+estimator over the resulting union of models.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+All $M_0,\ldots,M_{L-1}$ are bounded. By~\eqref{Brep},
+$M_j\le M_{L-1}U^{j-L+1}$ for $j\ge L-1$. The positive
+recurrence~\eqref{bell} gives
+\[
+        \E W^j=O(U^{\max(0,j-L)})\qquad(1\le j\le2L).
+\]
+Indeed each product of cumulants of total order $j$ has
+at most this power of $U$. Use $n=\lfloor H/8\rfloor$ waits
+after the first record, for $H\ge8$. Estimate $\E W^L$ by
+their empirical mean of $W^L$, invert~\eqref{affine} and
+clip to $I$. Take the midpoint in case of insufficient data.
+The variance contribution is $O(U^L/H)$ and
+\eqref{short} adds at most $O(U/H)$ times a fixed constant.
+The constant estimator handles shorter windows. This proof
+also works when the lower cumulants are unknown in bounded
+ranges with $C_1=1$. Estimate the lower raw moments too,
+clip to fixed bounds, then use the polynomial inverse on
+that compact box.
+\end{proof}
+
+\subsection{Building difficult pairs}\label{sec:lower}
+First, a strict list at a given period supplies the rule
+in~\eqref{regular} if no rate ceiling intervenes. At even
+$L=2m+2$, remove the maximum mass
+$d=(e_0^{\mathsf T}H_0^{-1}e_0)^{-1}$ at zero. The remaining
+block has rank $m$. The positive $m$-node rule through
+degree $2m$ is the zero-node quadrature of \cite{fixed}.
+Its next moment is strictly lower by the positive last
+Schur complement of $H_1$. At odd $L=2m+1$ remove a slightly
+smaller positive mass. The ordinary and shifted blocks of
+size $m$ on the residual prefix are positive definite.
+Gaussian quadrature is exact through $2m-1$, and the next
+moment is strictly lower by the positive last Schur complement
+of $H_0-de_0e_0^{\mathsf T}$. The nodes converge to the
+reference positive nodes as $d$ increases to its maximum.
+The upper limit therefore gives a sufficient test with a
+strict rate margin. These quadratures follow from compression
+of multiplication by $t$ in the polynomial inner product
+\cite{cf,fixed}.
+
+Here is the network construction used in the proof. At site
+$i$ let the local probability measure have mass $d_i$ at zero
+and masses $a_{ij}$ at positive $x_{ij}$. The actual root and
+leaf probabilities are their masses divided by $k$.
+Write $u=Q^{1/k}$. The forward and reverse rates on edge
+$i\to i+1$ and the entry and return rates for a leaf are
+\begin{equation}\label{physical}
+    \frac{k}{(1-u)d_i},\qquad
+    \frac{ku}{(1-u)d_{i+1}},\qquad
+    \frac{a_{ij}}{d_i x_{ij}},\qquad \frac1{x_{ij}} .
+\end{equation}
+These rates give current one, the specified affinity and
+the stated stationary probabilities. Denote the unnormalized
+local response by
+\[
+ D_i(z)=\frac{z}{k}\left(d_i+\sum_j
+                     \frac{a_{ij}}{1+x_{ij}z}\right).
+\]
+The transfer identity of \cite{fixed} reads
+\begin{align}
+ \G_1(B)&=\frac{\tr(M_k\cdots M_1)-1-Q}{1-Q},
+  & M_i&=\begin{pmatrix}1+(1-u)D_i&1-u\\uD_i&u\end{pmatrix}.
+  \label{transfer}
+\end{align}
+It follows by eliminating the leaves from the tilted
+eigenvector equation, propagating the value and the scaled
+forward difference, and using multiplier $e^B$ around the
+ring. When all local measures agree, the trace of a power
+shows that $G=kD_i$. In general the polynomial in
+\eqref{transfer} has linear term $\sum_i D_i$. Consequently
+if all sites match the required moments through $p-1$, the
+$p$th moment of $G/z$ is just the average of their $p$th
+moments. Higher products cannot see a change of degree
+$p+1$ in one factor at that order.
+
+\paragraph{Slow nodes with matching moments.}
+Take the regular rule at all but the last site. Write $y$ for
+its $p$th moment and $E=k(\mu_p-y)>0$ at the selected point.
+At the last site, introduce
+\[
+       h=\left\lceil\frac{m+1}{2}\right\rceil
+       \quad\text{nodes } T v_j
+       \quad\text{of masses } b_j T^{-p},
+        \qquad 0<v_j<1 .
+\]
+Start with distinct $v_j$ and $b_j>0$ such that
+$\sum b_jv_j^p=E$. Vary the nodes and masses smoothly so that
+\begin{equation}\label{matched}
+  \sum b_j v_j^r \text{ stays fixed for }p-m\le r<p,
+       \qquad \sum b_jv_j^p=z
+\end{equation}
+for $z$ in a neighborhood of $E$. The Jacobian has full row
+rank. A linear dependence of its rows would give a polynomial
+$t^{p-m}P(t)$ with $\deg P\le m$ vanishing together with
+its derivative at the $h$ positive nodes. Since $2h>m$ it is
+zero. Fix unused variables and apply the inverse function
+theorem. The $b_j$, $v_j$, $1-v_j$ and pairwise separations
+of the $v_j$ stay uniformly positive on a small closed interval.
+
+\paragraph{The bounded part of the last rule.}
+Adjust its zero atom, bounded weights and bounded positive
+nodes to keep the moments of orders $0,\ldots,p-1$ exact.
+At $T^{-1}=0$ the reference values solve these equations.
+For $p=2m+1$ the derivatives of the moment map give evaluation
+at zero and value and derivative at each of the $m$ positive
+nodes, up to positive factors. They are independent on
+polynomials of degree at most $2m$. For $p=2m$ keep the
+zero mass fixed and omit evaluation at zero. Use polynomials
+of degree at most $2m-1$. The same argument applies.
+This includes $p=1$ with just the zero mass to adjust.
+
+The inverse function theorem therefore gives positive
+parameters for large $T$. Their perturbations are $O(T^{-1})$.
+More importantly, their derivatives in $z$ are
+$O(T^{-m-1})$, since the varying contributions to the lower
+moments have indices $r<p-m$ and factors $T^{r-p}$.
+The last site's $p$th moment is $y+z+O(T^{-1})$, with
+derivative $1+O(T^{-m-1})$. Averaging over the $k$ sites gives
+the graph coefficient $y+z/k+O(T^{-1})$, with derivative
+$(1+O(T^{-m-1}))/k$. The estimates are uniform on that
+interval. Since $y+E/k=\mu_p$, its image contains a fixed
+neighborhood of the selected $\mu_p$ for all large $T$.
+The resulting interval of $C_L$ has positive length
+independent of $T$, since the last coefficient in
+\eqref{aux} is affine in $C_L$ with absolute slope $1/L!$.
+All leaf times are at most $T$ and the rate margin persists.
+There are precisely $k(m+1)+h$ states.
+
+\subsection{A bound even for full observations}
+For two stationary graphs with the same labels let $p_i,q_i$
+be the initial probabilities and $r_{ij},s_{ij}$ the rates.
+Treat parallel channels separately. Assume the first support
+is contained in the second, padding with zero probabilities
+if necessary. For full trajectories of duration $H$,
+\begin{align}
+ \KL(P_H\,\Vert\,Q_H)
+ &=\KL(p\,\Vert\,q)
+ +H\sum_{i,j}p_i
+        \big[r_{ij}\log(r_{ij}/s_{ij})-r_{ij}+s_{ij}\big]\nonumber\\
+ &\le \sum_i\frac{(p_i-q_i)^2}{q_i}
+        +H\sum_{i,j}p_i\frac{(r_{ij}-s_{ij})^2}{s_{ij}} .
+ \label{entropy}
+\end{align}
+Sum over positive denominators. This follows from the jump
+likelihood ratio and the integrated difference of escape
+rates \cite{pk}, then $\log x\le x-1$. States of zero mass in
+the first model contribute no jumps. For equal prior
+probabilities the best average error satisfies
+\begin{equation}\label{testing}
+   \frac{1-\TV(P_H,Q_H)}2
+     \ \ge\ \frac14\exp(-\KL(P_H\,\Vert\,Q_H)).
+\end{equation}
+Indeed the integral of the geometric mean of the two densities
+is at least $\exp(-\KL/2)$ by Jensen's inequality, and its
+square is at most twice the overlap by Cauchy--Schwarz.
+We also use $\TV\le\sqrt{\KL/2}$, Pinsker's inequality.
+Observing only the signed jumps cannot decrease the error.
+
+\paragraph{A sharper finite comparison.}
+For a geometric-mean calculation as in \cite{kaz}, let $a_i(t)$
+be the integral of the geometric mean of the path densities
+ending at $i$, and write $A_t=\sum_i a_i(t)$. Initially
+$a_i(0)=\sqrt{p_iq_i}$. Multiplication of the two jump
+likelihoods under a square root gives off-diagonal rates
+$\sqrt{r_{ij}s_{ij}}$ per channel and diagonal terms equal
+to minus the average escape rate. Summing the forward
+equations gives
+\[
+ -2A'_t=\sum_i a_i(t)\sum_j(\sqrt{r_{ij}}-\sqrt{s_{ij}})^2 .
+\]
+By Cauchy--Schwarz and stationarity $a_i(t)\le\sqrt{p_iq_i}$.
+Applying Cauchy--Schwarz to the difference of the densities
+factored as a difference of squares gives
+$\TV^2\le1-A_H^2\le2(1-A_H)$. Thus
+\begin{equation}\label{hellinger}
+ \TV(P_H,Q_H)^2\le
+ \sum_i(\sqrt{p_i}-\sqrt{q_i})^2+
+ H\sum_{i,j}\sqrt{p_iq_i}\,(\sqrt{r_{ij}}-\sqrt{s_{ij}})^2.
+\end{equation}
+This includes absent channels by setting their rates to zero.
+
+\begin{proof}[Lower bound in Theorem~\ref{risk}]
+Choose two members of the constructed family at distance
+$\Delta$ in $C_L$. Their parameters $z$ differ by $O(\Delta)$.
+For bounded nodes and the ring, differences of probabilities
+and rates are $O(\Delta T^{-m-1})$, with positive lower bounds
+on all retained parameters. On slow leaves the probabilities,
+entry rates and return rates have orders $T^{-p},T^{-p-1}$
+and $T^{-1}$, respectively. Their relative changes are
+$O(\Delta)$. Since $2m+2\ge L$,~\eqref{entropy} gives
+\begin{equation}\label{klrisk}
+  \KL(P_H\,\Vert\,Q_H)\le C\Delta^2(T^{-p}+HT^{-L}).
+\end{equation}
+Take $\Delta$ a sufficiently small constant times
+$\min(1,\sqrt{T^L/H})$. The average testing error is bounded
+below by a positive constant. If the estimate picks the more
+distant value in a nearest-point test, the squared loss is
+at least $\Delta^2/4$. This proves~\eqref{mse}. Letting $T$
+grow arbitrarily at fixed $H$ gives the nonuniformity claim.
+\end{proof}
+
+\section{Six states versus seven}\label{sec:count}
+We now prove Theorem~\ref{count}. Two effects matter. An
+actual six-state fit has a uniformly bounded spectrum for
+its return times. A record admitting such a fit need not
+have this property when generated by a larger graph.
+
+\subsection{Structure of the null}
+For these data $\lam=2$, and the counting density has mean
+$3/2$, variance $5/24$ and third centered moment $(K-22)/8$
+by the first four terms of~\eqref{Brep}. The staircase theorem
+and the localization argument in \cite[Sections 7--8]{fixed}
+give the following statements before any escape ceiling.
+\begin{enumerate}
+\item The first three observations require at least three
+ring sites and three off-ring states.
+\item In a six-state fit all three forest reciprocal eigenvalues
+are in an interval of width two. The smallest is at most
+$3/2+\sqrt{5/24}$. Hence $X<4$.
+\end{enumerate}
+To recall why the second assertion follows, the density above
+$3/5$ is bounded by the number of forest reciprocals in
+$(t-2,t]$ at the evaluation point $t$. Its height must
+exceed two there. Otherwise the right-tail variance inequality
+of \cite{fixed} with mass $q=\int_{3/5}^\infty\psi<1$
+would give
+\[
+      5/24\ \ge\ (5/24)q^3+(1-q)(9/10)^2>5/24 .
+\]
+Here $Q=1/9$ puts the height-two variance constant exactly
+at $5/24$. There is positive mass between $3/5$ and
+$3/2+\sqrt{5/24}+\epsilon$ for every $\epsilon>0$ by the
+variance. This also bounds the smallest reciprocal.
+
+It follows that the counting density in a six-state graph
+is supported in $[0,6]$. Thus
+\[
+      (K-22)/8\le(6-3/2)\cdot5/24<5/4,\qquad K<32 .
+\]
+This last conclusion still holds for any graph whose first
+four cumulants \emph{admit} a six-state fit, since $K$ is
+shared. The support bound is only for the six-state graph.
+In particular $K=100$ requires at least seven states. We
+exhibit a fit respecting the escape ceiling below.
+
+\subsection{Two tests with explicit error bounds}
+Set $U=T+2$. For $D>0$ define $B_j(K,D)$ by the recurrence
+\eqref{bell} starting at $B_0=1$, using the bounds
+\[
+       M_0=1,\quad M_1=3/2,\quad M_2=59/24,\quad
+       M_3=(75/2+3K)/24,\qquad M_i\le M_3D^{i-3}\ (i>3).
+\]
+If the fourth ratio is at most $K$ and the counting density
+is supported in $[0,D]$, the recurrence gives upper bounds
+on the raw moments. Throughout, $\E W^4\le477/2$ under either
+null and $\E W^4=885/2$ under the alternative.
+
+\paragraph{A six-state explanation.}
+Use blocks of
+$n=\lceil8B_8(100,U)/100^2\rceil=O(T^4)$ waits.
+Vote for the alternative if the empirical fourth moment is
+above $340$. Both distances to the threshold exceed $100$,
+so Chebyshev's inequality gives block error at most $1/8$.
+
+\paragraph{Six actual states.}
+Now the null has bounded moments of every fixed order. Take
+\begin{equation}\label{testchoices}
+    A_6=B_6(32,6),\quad d=\frac{8100}{B_5(100,U)},\quad
+    b=\left\lceil(4B_{11}(32,6)/d)^{1/8}\right\rceil+1 .
+\end{equation}
+For $j=3,4,6$ average $W^j\one_{\{W\le b\}}$ over the
+whole block of $n$ waits, including the zeros. Call the
+averages $Z_j$. Vote for the alternative if any one of
+\begin{equation}\label{votes}
+     Z_6>2A_6,\qquad Z_4>300,\qquad Z_3<99/4-d/2
+\end{equation}
+holds. A sufficient block size is
+\begin{equation}\label{block}
+   n=\left\lceil24\max\left\{
+      \frac{3b^6}{A_6},\ \frac{3A_6 b^2}{50^2},\
+                     \frac{48A_6}{d^2}\right\}\right\rceil .
+\end{equation}
+Here $d$ has order $T^{-1}$ and $b$ has order $T^{1/8}$.
+Thus $n=O(T^2)$.
+
+Write $m_j=\E Z_j$. Under the null $m_6\le A_6$,
+$m_4\le477/2$ and $m_3\ge99/4-d/4$, the last by
+$B_{11}(32,6)/b^8\le d/4$. The single-wait variances for
+the three statistics in~\eqref{votes} are at most
+$b^6m_6,b^2m_6,m_6$, respectively. Chebyshev and the union
+bound give error at most $3/24$.
+
+Under the alternative, if $m_6\ge3A_6$, the probability that
+the first test misses is at most $3b^6/(n A_6)$.
+Otherwise, if $m_4\ge350$, the second test has miss probability
+at most $3b^2A_6/(50^2 n)$. In the remaining case the
+discarded fourth moment exceeds $90$. Cauchy--Schwarz gives
+\[
+       \E[W^3\one_{\{W>b\}}]\ge
+       \frac{\E[W^4\one_{\{W>b\}}]^2}{\E W^5}\ge d.
+\]
+The third test now has miss probability at most $12A_6/(nd^2)$.
+In all cases the required block bound holds. This is why
+a cubic statistic can detect the excess in a fourth moment.
+
+\paragraph{Amplification.}
+Take an odd number $g$ of blocks and vote by majority. Error
+on the unbounded sequence is at most $2^g8^{-g/2}=2^{-g/2}$.
+Use
+\[
+             H=2(ng+1)+2U(g+1).
+\]
+By~\eqref{short}, the chance of too few waits is at most
+$2e^{-g-1}\le 2^{-g}$. For example $g=2l+3$ gives total
+error at most $2^{-l}$ for every positive integer $l$.
+This proves the two duration upper bounds.
+
+\subsection{Four rational graphs}
+For the matching lower bounds use ring sites $0,1,2$ and
+mark $2\to0$ as positive. Let
+\[
+       q_1=q_2=u,\qquad q_3=Q/u^2
+\]
+be the ratios of reverse to forward stationary fluxes on
+edges in that order, starting at site $0$. Keep the total
+probability of each site, including its leaves, at $1/3$.
+Use~\eqref{physical} with the individual edge ratio $q_i$
+in place of $u$ on that edge, and the corresponding local
+probabilities. The matrices in~\eqref{transfer} also take
+their respective edge ratios.
+
+With all $D_i=Y/3$, the right side of~\eqref{transfer} is
+a polynomial $R_u(Y)$ with unit linear coefficient.
+Through degree four solve
+\[
+       R_u(Y)=\G_1(B),\qquad
+            Y=z-m z^2+s z^3-h z^4+O(z^5).
+\]
+For fixed $F,S$ only $h$ varies with $K$, with slope $1/8$.
+Use $x=s/m$. The reference rule with mass $m/x$ at $x$ and
+the rest at zero has last moment $s^2/m$. Repeat it on the
+three sites. This gives two six-state examples.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Graph & $u$ & Fourth ratio & Peak escape rate\\\midrule
+A6 & $12/25$ & $22.74183<K_a<22.74184$ & $(10483,10484)$\\
+B6 & $49/100$ & $22.74200<K_b<22.74201$ & $(10904,10905)$\\\bottomrule
+\end{tabular}
+\end{center}
+The ratios are defined exactly by the displayed construction.
+For instance if $h$ is computed at $100$, each ratio is
+$100-8(h-s^2/m)$. All interval tests are rational.
+
+Use A6 as the base of two seven-state graphs. All local rules retain the moments
+$1,m,s$. Only at site $2$ replace the single positive node
+by two. With $D=3(100-K_a)/8$ put
+\begin{align}
+     a&=x-\frac{D}{m(T-x)},&
+     b&=x+\frac{K-K_a}{100-K_a}(T-x),\label{slowtwo}\\
+     w_a&=\frac{mb-s}{a(b-a)},&
+     w_b&=\frac{s-ma}{b(b-a)}.\label{weights}
+\end{align}
+Use the remaining mass at zero. Graph A7 has $K=100$ and
+$b=T$. Graph B7 has $K=K_b$. Its fourth cumulant can be
+explained by B6. In both cases the weights are strictly
+positive for large $T$, the escape rates satisfy the ceiling
+and all leaf times are at most $T$. The third local moment
+is $(a+b)s-abm=s^2/m+3(K-K_a)/8$. By the linear terms
+of~\eqref{transfer}, the change in this one moment produces
+exactly the indicated fourth ratio. This proves the remaining
+upper count in Theorem~\ref{count}.
+
+\paragraph{Why the two powers differ.}
+Compare A6 to A7 in~\eqref{entropy}. The seven-state
+graph has a new branch with stationary mass $O(T^{-3})$
+and entry rate $O(T^{-4})$. The changes of the bounded
+parameters are $O(T^{-1})$. With A6 first the divergence
+is $O((1+H)T^{-2})$.
+
+Now compare A7 to B7. The two graphs have the same $a$,
+and
+\[
+       w_a=\frac{m}{a}-\frac{s-ma}{a(b-a)} .
+\]
+Only the second term varies, by $O(T^{-2})$. Probabilities
+and rates within the common six-state part thus differ by
+$O(T^{-2})$.
+Each slow mass, entry rate and return rate has order
+$T^{-3},T^{-4},T^{-1}$, respectively. The divergence is
+$O(T^{-3}+HT^{-4})$. In each comparison~\eqref{testing}
+gives the matching duration lower bound. For example, both
+errors at most $\varepsilon$ require divergence at least
+$\log(1/(4\varepsilon))$. This proves Theorem~\ref{count}.
+
+\paragraph{Checks at a fixed duration.}
+Take $T=10^{12}$. The file \texttt{data/observation-pairs.csv}
+contains the exact rates. The first two bounds below are
+from~\eqref{entropy}, the last from~\eqref{hellinger}.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Order & Initial term & Rate term & $H$ & $\TV$ below\\\midrule
+A6 to A7 & $2.79\cdot10^{-19}$ & $2.92\cdot10^{-15}$ & $10^{10}$ & $.00270$\\
+A7 to B7 & $1.91\cdot10^{-24}$ & $6.06\cdot10^{-28}$ & $10^{22}$ & $.001234$\\\bottomrule
+\end{tabular}
+\end{center}
+The rate term is per unit time. All roots are bounded using
+integer square roots on a grid of spacing $2^{-400}$.
+Even in the second window, much longer than $T$, the average
+chance of a correct decision with equal priors is below
+$50.062\%$ for that pair. Figure~1 instead solves for the time
+when the exact rational divergence bound reaches $.02$.
+The resulting total variation bound is $.1$.
+All computations use positive rates. Some are extremely small.
+
+\section{How accurately must the third cumulant be known?}\label{sec:calibration}
+
+The faster test in Theorem~\ref{count} uses the known third
+cumulant to detect a missing part of a moment. We now allow
+a calibration error with no distributional assumption.
+Keep $Q=1/9$, $C_1=1$, $F=3$, the ceiling $11000$, and
+the actual six-state null. On both sides allow
+\[
+       S=49/4+\sigma,\qquad |\sigma|\le r,\qquad
+                            0\le r\le10^{-5}.
+\]
+The two candidates can have different $\sigma$. The
+alternative still requires $K=100$. Define $K_+$ to be the
+maximum of $K$ on the six-state null at $\sigma=0$. The
+return bound is redundant there for $T\ge4$.
+
+\begin{theorem}[A calibration threshold]\label{crossover}
+Put
+\begin{equation}\label{width}
+      a_*=\frac38(100-K_+),\qquad
+      g=(a_*/T-r)_+,\qquad 28.97098<a_*<28.97165 .
+\end{equation}
+Uniformly in $r$, for all sufficiently large $T$ and
+$0<\varepsilon\le1/8$,
+\begin{equation}\label{crossrate}
+       H_\varepsilon(T,r)\ \asymp\
+           \frac{\log(1/\varepsilon)}{g^2+T^{-4}} .
+\end{equation}
+The same orders hold with complete observation of the
+realized path. The coefficient $a_*$ is algebraic and can
+be specified by a fixed finite-dimensional optimization.
+\end{theorem}
+
+At fixed error probability, a half-width $28/T$ preserves
+the quadratic time. A half-width $29/T$ gives quartic time,
+as does equality $r=a_*/T$. At $r=a_*/T-T^{-3/2}$ the time
+is cubic. This dependence on calibration already occurs
+for a six-state null versus a seven-state alternative.
+The two constants in~\eqref{width} are certified bounds,
+not rounded estimates of the optimizer.
+
+\subsection{Geometry of the null}
+The support bound of Section~\ref{sec:count} persists in this
+interval. To see this use the counting density with
+$V=5/24-\sigma/6$, still below the height-one variance
+constant $c^2/4-1/6$. The local argument of
+\cite[Section 8.2]{fixed} still bounds the height above
+$3/5$ by the number of forest reciprocals in $(t-2,t]$.
+The height is also at most the number of attachment sites
+there, or one if there are none. If the height were at most
+two above $3/5$, with tail mass $q$, then
+\[
+ V\ge(5/24)q^3+(1-q)(9/10)^2
+       \ge 5/24+\frac{(9/10)^2-3(5/24)}{11000}.
+\]
+Indeed all phase eigenvalues are at most $2\cdot11000$ by
+the edge quadratic form. The counting density equals the
+period, at least two, up to the reciprocal of this bound.
+Thus $1-q\ge1/11000$. The last display is impossible.
+
+It follows that a null graph has exactly three ring sites
+and one leaf per site. The three leaf times lie within two
+of one another with minimum at most $3/2+\sqrt V$, giving
+$X<4$. The centered third moment of the counting density
+is $(K-22-4\sigma)/8$, hence $K<32$. Under the alternative
+at least seven states are needed. Seven suffice throughout
+the specified interval for large $T$. In~\eqref{slowtwo}
+use $u=12/25$, the corresponding $m,s,h$ at the chosen $S$
+and $K=100$, $D=3(h-s^2/m)$ and a fixed high time $10^8$.
+The positive weights and rate margin over this interval
+are verified in \texttt{calibration.py}.
+
+The six-state parameter set is compact in positive rates.
+Indeed if $q_i$ are the edge flux ratios and $\delta_i$
+the root probabilities, then $q_i\ge Q$, $1-q_i\ge1/11000$
+and $\delta_i\ge1/11000$ by the unit current. Leaf times lie
+in $[1/11000,4]$. If a sequence of leaf masses vanished,
+the limiting graph after removing the unused leaves would
+have the limiting observations with at most five states.
+The transfer formula gives continuity even at zero leaf
+mass. This contradicts the height bound. The parameter
+description is semialgebraic over the rationals, since
+every required Taylor coefficient of the transfer is
+rational in these variables. This proves the assertion
+about algebraicity by real quantifier elimination \cite{basu}.
+
+We will need the following local fact. Its proof, including
+the finite check of possible stationary points, is in
+Appendix~\ref{app:regular}.
+\begin{lemma}[Local adjustment]\label{adjust}
+At every six-state null point with $\sigma=0$ one can
+increase or decrease $\sigma$ with a nonzero derivative
+along a smooth one-sided curve respecting all other null
+constraints. This holds with locally uniform derivative
+bounds. Consequently the maximum at $\sigma$ is
+$K_++O(|\sigma|)$ as $\sigma\to0$. From a maximizing point
+at zero one can follow a Lipschitz family of null graphs
+with any sufficiently small positive $\sigma$.
+\end{lemma}
+
+\paragraph{Bounds on the coefficient.}
+For the lower witness for $K_+$ set the successive edge
+ratios to $u,Q/u^2,u$ with $u=.484486$. Take the first
+site probability $.356067$, root mass $.00029335$ and
+leaf time $1.024765$. Make the other two site probabilities
+equal and give them identical local rules. Match $F,S$
+successively by solving for the common first and second
+local moments. These are linear steps in~\eqref{transfer}.
+The full graph has peak escape below $11000$ and
+$22.7422836<K<22.7422837$.
+
+For the upper bound let $m=\mu_1,s=\mu_2$ in~\eqref{aux}
+at $k=3$, and $a=s/m$. Use $d=\nu(\{0\})$,
+$d_*=1-m^2/s$. The rate identity of
+\cite[Section 10]{fixed} and Cauchy--Schwarz give
+\[
+  11000d\ \ge\ 9 f_3+(1-d_*)^2/m,\qquad
+  \mu_3-s^2/m=\int_{t>0}t(t-a)^2\,\nu(\dd t)
+                           \le6a^2(d_*-d).
+\]
+Here $\nu$ is supported in $[0,6]$, by the same upper support
+bound as in Section~\ref{sec:limit} below. Substituting
+$\mu_3=225/16+1/12-775 f_3/216+(K-100)/8$ gives
+$K_+<22.74404$. The two estimates give~\eqref{width}.
+
+\subsection{A tail estimate that preserves the constant}
+For a threshold $b\ge1$ let $m_j$ and $R_j$ be the
+contributions of $W\le b$ and $W>b$ to $\E W^j$.
+As before $U=T+2$. We claim
+\begin{equation}\label{sharp-tail}
+          R_4\ \le\ 4U R_3+O(R_3+U m_6/b^3),
+\end{equation}
+with uniform constants. Retaining the factor four matters
+for the transition.
+
+Differentiate~\eqref{laplace} and use~\eqref{Brep}.
+The law of $W$ biased by its length is that of $W+Y$,
+where $Y$ is independent. To generate $Y$, draw $t$
+with density $\psi$, then use density $y e^{-y/t}/t^2$
+for $y>0$. Indeed $B'(z)=\int(1+zt)^{-2}\psi(t)\,\dd t$.
+Set $D=W+Y$. We have
+\[
+ R_4=\E[D^3\one_{\{D>b\}}],\quad
+ R_3=\E[D^2\one_{\{D>b\}}],\quad
+ m_6=\E[D^5\one_{\{D\le b\}}].
+\]
+
+In $D^3=WD^2+YD^2$ first bound the $Y$ term.
+Conditional on $W=w$ and $t$, integrate
+$y^2(w+y)^2e^{-y/t}/t^2$ by parts from $v=(b-w)_+$.
+The integral term is at most $4t$ times the conditional
+contribution to $R_3$. The boundary term is
+$v^2 b^2 e^{-v/t}/t$, at most $(8/3)tb^2$ times the
+conditional probability of $v/2\le Y\le v$. When $v>0$
+this event has $b/2\le D\le b$, giving an unconditional
+bound $O(U m_6/b^3)$.
+
+For the $W$ term put $L_b=\E[W^3\one_{\{W>b/2\}}]$,
+which is at most $R_3+8m_6/b^3$. Since $Y\le D$ we have
+$\E[Y^2\one_{\{Y>b/2\}}]\le L_b$. The third moment of $W$
+and second moment of $Y$ are bounded uniformly. Use
+$WD^2\le2W^3+2WY^2$ and split according to $W>b/2$ or
+$Y>b/2$. Independence bounds the contribution by $O(L_b)$.
+This proves~\eqref{sharp-tail}.
+
+\subsection{Proof of the duration upper bound}
+The ordinary fourth-moment test still takes $O(T^4)$ waits
+per block, since
+\[
+     \E W^3=99/4-\sigma,\qquad
+     \E W^4=285/2+3K-34\sigma.
+\]
+It covers $g\le C_0 T^{-2}$ for any fixed large $C_0$.
+Otherwise $r=O(T^{-1})$. Use the threshold
+$b=(B/g)^{1/3}$ with a large fixed $B$ and consider
+\begin{equation}\label{combined-test}
+           V_b=99/4-m_3+(m_4-285/2)/(4U).
+\end{equation}
+Under the null $m_6$ is bounded above by a fixed $A_6'$
+and $R_3\le A_6'/b^3$. By Lemma~\ref{adjust},
+\[
+  V_b\le r+3K_+/(4T)+O(T^{-2})+O(g/B).
+\]
+Under the alternative with $m_6\le3A_6'$ we have
+\[
+  V_b\ge -r+75/T-O(T^{-2})-O(g/B).
+\]
+Indeed $R_3>200/T$ suffices directly since $m_4\ge0$.
+For $R_3\le200/T$ use~\eqref{sharp-tail} to bound
+$R_3-R_4/(4U)$ from below. The two leading thresholds
+differ by $2g$. All constants in the remainders are
+independent of $B,C_0$. Choose $B,C_0$ large enough to leave
+a gap of at least $g$ around the midpoint of those thresholds.
+
+As in Section~\ref{sec:count} first reject if the truncated
+sixth empirical moment exceeds $2A_6'$. With $n$ waits
+this costs error $O(b^6/n)$ under the null, and bounds
+the miss probability by the same order when $m_6>3A_6'$.
+Otherwise the single-wait variance in~\eqref{combined-test}
+is $O(1+b^2/U^2)=O(1)$ since $m_6$ is bounded and
+$b=O(T^{2/3})$. A sufficiently large constant times $g^{-2}$
+waits therefore gives block error below $1/8$. Amplification
+and~\eqref{short} prove the upper bound.
+
+\subsection{Matching graphs at every width}
+Let $\eta=\min(r,a_*/T)$. Use Lemma~\ref{adjust} to take a
+null graph at $\sigma=\eta$ on a smooth family through a
+maximizer of $K$. Start the alternative at a possibly
+different point $\sigma=s$ on this family. Denote its fourth
+ratio by $K(s)$. Choose one site with leaf time $x$ and
+actual leaf probability $w_0$. Use the pair coefficients
+$C_{ij}$ of the transfer in the local responses, and put
+$Y_i=\sum_{j\ne i} C_{ij}p_j$ with $p_j$ the site
+probabilities. At the chosen site $i$ set
+\begin{equation}\label{tilt-leaf}
+      D=\frac{100-K(s)}{8(T+x-Y_i-25/4)},\qquad
+      w=\frac{D}{T(T-x)} .
+\end{equation}
+Add a leaf of time $T$ and probability $w$. Decrease the
+mass of the leaf at $x$ by $wT/x$, putting the remaining
+mass at the root, with the site probability unchanged.
+The first local moment stays fixed. The second and third
+increase by $D$ and $(T+x)D$, respectively. In the transfer
+series the cubic and quartic coefficients therefore change
+by $D$ and $-(T+x-Y_i)D$. Expanding $\G_1(B)$ for the
+given $F,Q$ gives exactly
+\[
+           S_{\rm new}=49/4+s-6D,\qquad K_{\rm new}=100 .
+\]
+Only the chosen root has changed outgoing rates among old
+states. Its probability increases while the sum of the leaf
+weights divided by their times decreases, so its escape
+rate decreases. The new leaf escapes at $1/T$.
+
+Uniformly for $0\le s\le 3a_*/T$ we have
+$6D=2a_*/T+O(T^{-2})$. Thus continuity allows a choice
+$s=2a_*/T-\eta+O(T^{-2})$ for which $s-6D=-\eta$ exactly.
+The change along the original family compared to the null
+at $\eta$ is $O(g+T^{-2})$. The extra adjustments at old
+states are $O(T^{-2})$. The added probability and entry rate
+are $O(T^{-3})$ and $O(T^{-4})$. The divergence from the
+six-state null to this seven-state alternative is bounded by
+\[
+       C\left[g^2+T^{-3}+H(g^2+T^{-4})\right].
+\]
+Now~\eqref{testing} proves the lower bound of
+Theorem~\ref{crossover}, including equality at the threshold.
+
+\section{What a long record misses near a rate bound}\label{sec:limit}
+There is also a regime in which we can describe the waits
+themselves. Fix a period $k$, affinity $A$ and a strict list
+of even order $L=2m+2$. All cumulants through $L$ now stay
+fixed. The largest allowed ring-site escape rate $R$ decreases
+toward its infimum. The graph may vary and grow without a size
+bound. We impose no fixed return bound $T$ in this section.
+The network changes with the rate ceiling.
+
+Let the zero-node rule matching the prefix be
+\[
+ \nu_*=d_*\delta_0+\sum_{j=1}^m a_j\delta_{x_j},\quad
+ P(t)=\prod_{j=1}^m(t-x_j),\quad p=L-1,\quad
+ E=\mu_p-\sum_j a_jx_j^p>0 .
+\]
+Write $J_*=\sum_j a_j/x_j$, $S_*=\sum_j1/x_j$. Empty sums
+are zero and empty products one. Define
+\begin{equation}\label{speed}
+  \Gamma=\frac{k^2 f_k+J_*}{d_*},\qquad
+  Z=\frac{E(\Gamma+2S_*)}{P(0)^2 d_*(R-\Gamma)} .
+\end{equation}
+Here $Z$ denotes a leading time scale. It is asymptotic to
+the exact uniform optimum in \cite[Section 12]{fixed}.
+Every graph satisfies $X\ge Z-O(1)$, and $X/Z\to1$ is
+possible. We call this last condition the shortest-return
+regime. The paper \cite{fixed} determines a much smaller
+difference between optimal and uniform return times than
+is needed here.
+
+For a duration $b>0$ let $I(b)$ be the stationary mean number
+per unit time of entries into trees whose ensuing excursion
+lasts longer than $b$. The excursion ends at the first return
+to the ring. These events can be hidden from the detector.
+The detector can measure the passage length $W$.
+
+\begin{theorem}[All possible slow limits]\label{rare}
+Along any sequence with $R\downarrow\Gamma$, there is a
+subsequence and a probability measure $\pi$ on $[0,\infty)$
+with $\int u\,\pi(\dd u)\le1$ such that for every $b>0$,
+\begin{equation}\label{law}
+  \lim Z^L\Prb(W>bZ)=\lim Z^L I(bZ)
+             =E\int u^L e^{-bu}\,\pi(\dd u).
+\end{equation}
+Every such $\pi$ occurs. In the shortest-return regime the
+whole sequence has the unique law $\pi=\delta_1$.
+These conclusions use a ceiling on ring exits. They also
+apply to a ceiling on every exit if each reference leaf
+rate $1/x_j$ is strictly below $\Gamma$.
+\end{theorem}
+
+The first consequence is a sharp envelope. At each $b>0$ the
+largest possible limiting value in~\eqref{law}, divided by $E$,
+is
+\begin{equation}\label{envelope}
+ \begin{cases}
+ \big((L-1)/(\me b)\big)^{L-1},&0<b\le L-1,\\
+ e^{-b},& L-1\le b\le L,\\
+ \big(L/(\me b)\big)^L,& b\ge L.
+ \end{cases}
+\end{equation}
+In the first range maximize $u^{L-1}e^{-bu}$ and use the
+mean bound. A mixture at zero and $(L-1)/b$ attains it.
+In the third range use a single atom at $L/b$.
+For the middle range, replace $u^L e^{-bu}$ to the left of
+$(L-1)/b$ by its tangent from zero and to the right of $L/b$
+by its maximum. The result is concave and nondecreasing.
+Indeed the second derivative on the retained interval has
+the sign of $(bu-L)^2-L$. Jensen's inequality and the atom
+at one prove the middle line.
+
+\plotblock{rare}{3}{\textbf{Thresholds and durations at order four.}
+(a) The upper curve is~\eqref{envelope}. The dashed curve
+is the limiting rate divided by $E$ at shortest returns.
+(b) In this regime, with scaled duration $\theta=H/Z^4$,
+the probability of no passage longer than $Z$ tends to
+$\exp(-\theta E/\mathrm e)$. The dot corresponds to one
+such passage in expectation.}
+
+\subsection{Spectral concentration and possible limits}
+We give details of the rate estimates needed for
+Theorem~\ref{rare}. Let $d=\nu(\{0\})$ and
+$J=\int_{t>0}t^{-1}\nu(\dd t)$ using~\eqref{aux}.
+The high-frequency identity in \cite[Section 10]{fixed}
+is $d\bar r=k^2 f_k+J$, where $\bar r$ is the arithmetic
+mean of ring exits. It follows by comparing the first two
+terms of the ratio of full and forest determinants at
+infinity. The forest trace cancels. Integrating
+$(1-P(t)^2/P(0)^2)/t$ and using its value $2S_*$ at zero gives
+\begin{align}
+ J-J_*&=2S_*(d_*-d)+\int_{t>0}\frac{P(t)^2}{tP(0)^2}\,\nu(\dd t),
+       \label{J}\\
+ 0<d_*-d&\le \frac{d_*(R-\Gamma)}{R+2S_*} .\label{d}
+\end{align}
+For strict even lists equality $d=d_*$ is impossible because
+it would force all positive mass onto the reference nodes.
+Two further identities use only the known moments,
+\begin{equation}\label{weighted}
+  \int_{t>0}P(t)^2\,\nu(\dd t)=P(0)^2(d_*-d),
+               \qquad \int tP(t)^2\,\nu(\dd t)=E .
+\end{equation}
+The second subtracts the reference integral, which is zero.
+The support of $\nu$ lies below $X+\lam$, since the transform
+of $B$ in~\eqref{aux} is entire in $B$ and~\eqref{Brep}
+is real analytic beyond that endpoint in reciprocal coordinates.
+This proves $X+\lam\ge Z$.
+
+Push the probability measure $tP(t)^2\nu(\dd t)/E$ forward by
+$u=Z/t$, obtaining $\pi_Z$. Its mean is at most
+$(\Gamma+2S_*)/(R+2S_*)$ by~\eqref{d}--\eqref{weighted}.
+Hence the family is tight and its weak limits have mean at
+most one. If $X/Z\to1$ then every limit is supported on
+$[1,\infty)$, forcing unit mass at one.
+Also $\nu$ converges weakly to $\nu_*$. Indeed the vanishing
+first integral in~\eqref{weighted} confines all positive mass
+to the roots in the limit. For $m\ge1$ the bounded moment
+of degree $2m$ gives tightness and convergence of all lower
+moments. These fix the weights. For $m=0$ use $d\to1$.
+
+\paragraph{Realizing the candidate laws.}
+First take $\pi$ with finitely many positive support points
+$u_i$, weights $p_i$, and mean $\bar u<1$. Add nodes
+$Z/u_i$ with weights $a p_i(u_i/Z)^p$ to the reference rule.
+For large $Z$ we can adjust the bounded nodes, their weights,
+the zero mass and $a$ to match all prescribed moments exactly,
+with $a=E+O(1/Z)$. To see this, use $1/Z$ as the parameter.
+At zero the last new column is one in degree $p$ and zero
+earlier. The remaining square block is the invertible
+value and derivative evaluation matrix of
+Section~\ref{sec:lower}. All bounded parameters move by
+$O(1/Z)$. This also covers $m=0$.
+
+Repeat the resulting rule at all $k$ sites. Then
+\[
+       d_*-d=\frac{E\bar u}{P(0)^2 Z}+O(Z^{-2}),
+       \qquad J-J_*=2S_*(d_*-d)+O(Z^{-2}).
+\]
+The bounded positive nodes contribute quadratically because
+$P$ vanishes at the reference nodes. The new ring exit
+is $\Gamma+\bar u(R-\Gamma)+O((R-\Gamma)^2)$, strictly
+below $R$ eventually. Thus $\pi_Z\to\pi$ is achievable.
+General measures of mean at most one follow by approximation
+by finitely supported positive laws with strict mean bound
+and a diagonal choice of $Z\to\infty$. To obtain $X/Z\to1$,
+use single atoms tending to one from below. The bounded leaf
+rates converge to the reference rates.
+
+\subsection{From spectral weights to observed waits}
+For $s>0$ use the $L$th derivative of~\eqref{laplace} at
+$z=s/Z$. The function $e^{-B}$ is analytic in $G$ near zero,
+with derivative $-1$ there. The neighborhood is uniform since
+$\G_k$ depends only on $k,A$ and $0\le G(z)\le z$ for $z>0$.
+Derivatives of $G$ up to order
+$L$ are bounded on the positive axis by $j!\mu_{j-1}$ for
+$j\ge1$. At $s/Z$ all derivatives below $L$ differ from
+their values at zero by $O(1/Z)$. Thus only the term with
+the highest derivative can give a finite change, and
+\begin{align}
+ \E[W^L(e^{-sW/Z}-1)] &=
+ L!\int t^p\big[(1+st/Z)^{-L-1}-1\big]\,\nu(\dd t)+o(1)
+ \nonumber\\
+ &= L! E\int\big[(u/(u+s))^{L+1}-1\big]\,\pi_Z(\dd u)+o(1).
+ \label{Laplimit}
+\end{align}
+In the second line replace $t^p$ by $tP(t)^2$. The difference
+has degree at most $p-1$, so the resulting error is $O(1/Z)$
+by the moment bound of degree $p$.
+
+Let $M_*=\E W^L-L!E$, the $L$th raw passage moment for the
+reference. On any subsequence with $\pi_Z\Rightarrow\pi$,
+the finite measures $\rho_Z(\dd x)=\E[W^L\one_{\{W/Z\in\dd x\}}]$
+converge weakly on the compactified half-line $[0,\infty]$ to
+\begin{equation}\label{tilted}
+  M_*\delta_0+
+  E x^L\int_{u>0}u^{L+1}e^{-ux}\,\pi(\dd u)\,\dd x
+                   +L!E\pi(\{0\})\delta_\infty .
+\end{equation}
+Indeed~\eqref{Laplimit} gives every positive Laplace argument,
+and the total masses agree. Equivalently, integer arguments
+give all polynomial moments after $x\mapsto e^{-x}$.
+Integrating $x^{-L}\one_{\{x>b\}}$, with value zero at
+infinity, proves the first limit in~\eqref{law}.
+
+For the excursion statement, use the local representation
+for a general graph, with \emph{actual} stationary masses,
+\[
+       D_i(z)=z\left(\delta_i+\sum_j
+                      \frac{h_{ij}}{1+x_{ij}z}\right).
+\]
+At each root it is obtained by killing the forest at the
+ring and resolving the negative killed generator into
+eigenspaces \cite{fixed}. The stationary intensity measure
+of excursion durations is
+\begin{equation}\label{excursion}
+       \mathcal I(\dd v)=\sum_{i,j}
+          h_{ij} x_{ij}^{-2} e^{-v/x_{ij}}\,\dd v .
+\end{equation}
+In fact if $-M$ is the killed block and $a$ the row of
+entry rates at a site, the survival intensity is
+$\delta_i a e^{-vM}\one$. Its Laplace transform in $v$
+is $D_i(z)/z-\delta_i$. This gives~\eqref{excursion}
+even for a tree with more than one level.
+
+The same differentiation as in~\eqref{Laplimit} applies to
+$e^{-B}$ as a function of all $D_i$. The linear term is
+$-\sum_i D_i$ by~\eqref{transfer}, with individual flux
+ratios in place of $u$. All polynomial coefficients of the
+transfer are uniformly bounded at the fixed $k,Q$.
+The local moments through $p$ are bounded independently of
+the number of states. Indeed in degree $j+1$ the linear terms
+give the sum of the local moments of degree $j$ up to sign,
+and the remaining terms involve only lower moments. Induct
+using positivity. Consequently
+\[
+  \int v^L(e^{-sv/Z}-1)\,\mathcal I(\dd v)
+           =\E[W^L(e^{-sW/Z}-1)]+o(1).
+\]
+The tilted measures have bounded masses. Passing to convergent
+subsequences, the only possible difference from~\eqref{tilted}
+is a mass at zero, by polynomial approximation after the same
+exponential substitution. Integrating the same tail function
+gives the second limit of~\eqref{law}.
+This completes Theorem~\ref{rare}.
+
+\subsection{The empirical moment at three durations}
+Let $\widehat M_n=n^{-1}\sum_{i=1}^n W_i^L$ be the empirical
+moment after the initial discarded passage. Consider $n\to\infty$
+in the shortest-return regime $X/Z\to1$. Let $Y_j$ be
+independent exponential variables of mean one.
+\begin{theorem}[A transition in the empirical moment]\label{transition}
+The following limits hold as the rate ceiling decreases.
+\begin{align}
+ n/Z^L\to0:\quad&
+        \widehat M_n\ \xrightarrow{\Prb}\ M_* ,\label{subcritical}\\
+ n/Z^L\to\theta\in(0,\infty):\quad&
+        \widehat M_n\ \Rightarrow\
+           M_*+\frac1\theta\sum_{j=1}^{N}Y_j^L,
+     \quad N\sim\Poi(\theta E),\label{transitionlaw}\\
+ n/Z^L\to\infty:\quad&
+   \sqrt{n/Z^L}\,(\widehat M_n-\E W^L)
+          \ \Rightarrow\ \mathcal N(0,(2L)!E) .
+          \label{supercritical}
+\end{align}
+In~\eqref{transitionlaw} $N$ is independent of the $Y_j$.
+At a fixed duration $H\sim\theta Z^L$, the number of completed
+passages longer than $bZ$ after the initial record converges
+to $\Poi(\theta E e^{-b})$.
+\end{theorem}
+
+\begin{proof}
+For $\theta_n=n/Z^L$ and fixed $s>0$,
+\[
+ n\E[1-e^{-sW^L/n}]=
+      \int \frac{\theta_n(1-e^{-sx^L/\theta_n})}{x^L}
+                                                   \,\rho_Z(\dd x).
+\]
+The integrand takes value $s$ at zero and zero at infinity.
+At positive finite limiting $\theta$ it converges uniformly.
+Use~\eqref{tilted} with $\pi=\delta_1$ and take the $n$th
+power of the single-sample Laplace transform. This gives
+exactly~\eqref{transitionlaw}. If $\theta_n\to0$ the integrand
+is bounded by $s$ and vanishes uniformly away from zero.
+The upper limit of the integral is at most $s M_*$.
+For the lower bound restrict to bounded $W$. The ordinary
+law converges to the reference law by weak convergence of
+$\nu$ and~\eqref{laplace}. Increasing the bound at continuity
+points gives $s M_*$, proving~\eqref{subcritical}.
+
+When $X/Z\to1$, the moment bounds from~\eqref{Brep} give
+$\E W^{3L}=O(Z^{2L})$. Thus the $L$th power of $x$ is
+uniformly integrable for~\eqref{tilted}, implying
+$\E W^{2L}/Z^L\to(2L)!E$. The third absolute centered moment
+of $W^L$ is $O(Z^{2L})$. The Lyapunov ratio is
+$O(\sqrt{Z^L/n})$, proving~\eqref{supercritical}.
+
+For the count in a fixed window, the time to the first record
+has bounded expectation at stationarity. The initial time to
+reach the ring has mean $\sum h_{ij}x_{ij}$ by integrating
+the residual excursion law, or by using the killed inverse
+twice. This is bounded by the local first moment argument
+above. From the ring the additional mean is at most one.
+The number of further records divided by $H$ tends to one
+in probability by $\E W=1$ and bounded variance. At either
+deterministic count $\lfloor(1\pm\epsilon)H\rfloor$ the
+number of long waits is binomial and has a Poisson limit by
+\eqref{law}. Squeeze and let $\epsilon\downarrow0$.
+\end{proof}
+
+\paragraph{The size of the missing term.}
+For a different drive, take the capped example of
+\cite[Sections 11--12]{fixed}. Here
+$Q=1/9-10^{-8}$, $k=3$, $F=3$, $S=49/4$, $K=100$.
+There is a positive last excess $E=\mu_3-\mu_2^2/\mu_1$
+between $9.65727$ and $9.65728$. If the rate bound approaches
+$\Gamma$ in the shortest-return regime and $n\to\infty$
+with $n/Z^4\to0$, the estimate of $K$ obtained by inverting
+\eqref{affine} converges in probability to
+\[
+              100-8E\ \simeq\ 22.74183 .
+\]
+This concerns the empirical passage estimator along a
+sequence of graphs. For any one fixed graph the law of
+large numbers gives the true value $100$.
+
+\paragraph{An example at order two.}
+The atom at infinity in~\eqref{tilted} is needed even on a
+two-site ring. Set $Q=1/9$ and $F=3$. Then $f_2=1$,
+$\mu_1=E=1$, $\Gamma=4$ and $R=4+4/Z$. At each site
+use two leaf times $x_1=Z$, $x_2=Z^2$ with local masses
+$1/(2x_j)$ and the remaining mass $d$ at zero. The first
+local moment is one. Formula~\eqref{physical} gives ring exit
+$(4+\sum_j 1/(2x_j^2))/d=4+2/Z+O(Z^{-2})$, within the
+ceiling for all large $Z$. The tilted spectral measure
+$\pi_Z$ assigns half its mass to each of $1,1/Z$.
+For every fixed $s>0$, \eqref{tilted} gives
+\[
+   \lim \E[W^2 e^{-sW/Z}]=2+(1+s)^{-3},
+                   \qquad \E W^2=4 .
+\]
+The missing unit as $s\downarrow0$ is carried by the longer
+scale. Here $X/Z=Z$, so the shortest-return assumption of
+Theorem~\ref{transition} does not hold.
+
+\newpage\thispagestyle{opening}
+\section{A finite check and reproduction}
+At the finite ceiling $11000$ use the seven-state graph in
+\texttt{data/shorter-return.csv} from the same example. Its
+slowest leaf has mean return time between $210433$ and
+$210434$. Its stationary probability is between $1.0363$
+and $1.0364$ times $10^{-15}$. The intensity of entries to
+this leaf lies between $4.9248$ and $4.9250$ times $10^{-21}$.
+Thus the mean spacing between entries, computed as the reciprocal
+stationary intensity, exceeds $2.03\cdot10^{20}$. In a stationary
+window of length $10^{12}$ the probability of starting there
+or entering it is below $4.926\cdot10^{-9}$, by the first
+moment bound. No independence assumption on the entries is
+needed.
+
+There is also a bound for every realization of these fixed
+observations at the given drive and ceiling. Only period
+three is possible and $\sum h_{ij}x_{ij}^3<14$ by
+\cite[Sections 11--12]{fixed}. For any $v>0$,
+\[
+        I(v)=\sum_{i,j}\frac{h_{ij}}{x_{ij}}e^{-v/x_{ij}}
+               \le 14\left(\frac{4}{\me v}\right)^4 .
+\]
+At $v=210433$ this is below $3.35\cdot10^{-20}$. It bounds
+the rate of starting a tree excursion of that duration.
+The distinction between the two statistics in~\eqref{law}
+matters at finite $Z$.
+
+\subsection{The same duration in three experiments}
+Return to $Q=1/9$. To compare the assumptions without
+changing the clock, set
+\[
+          T=10^{17},\qquad H=10^{43},\qquad F=3,\qquad
+          \text{escape ceiling }11000 .
+\]
+The alternative has $K=100$. In all three rows the instrument
+can observe just the signed crossings in the stated time.
+The probabilities refer to correct decisions.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+Information on the null & Calibration & Probability bound\\\midrule
+Actual six states & $S=49/4$ & at least $96.875\%$\\
+Six suffice for the data & $S=49/4$ & below $50.195\%$\\
+Actual six states & $|S-49/4|\le29/T$ & below $50.0000005\%$\\\bottomrule
+\end{tabular}
+\end{center}
+The first row is a uniform guarantee on both hypotheses.
+The last two are impossibility bounds for specific pairs
+with equal prior probabilities. They even allow the full
+visited path. Thus no procedure can match the first guarantee
+uniformly under either weaker assumption.
+
+For the first row, $b=7108$ and thirteen blocks of
+\eqref{block} give error at most $1/32$ in a prefix
+shorter than $2.37\cdot10^{42}$.
+For the second, A7 and B7 at this new $T$ give divergence
+below $6.06\cdot10^{-5}$ over the whole window. For the third,
+use the rational six-state construction of
+Section~\ref{sec:calibration} with the target changed to
+$\sigma=29/T$. Add the leaf in~\eqref{tilt-leaf} at the last
+site. Then $57.943<6DT<57.944$, so the new graph is still
+inside the calibration interval. The divergence is below
+$3.41\cdot10^{-16}$. For the table use~\eqref{hellinger},
+which gives total variation below $.00390$ and $10^{-8}$,
+respectively. The divergence checks in
+\texttt{calibration.py} give separate bounds by Pinsker's
+inequality. These large time
+scales were chosen to separate the rigorous finite bounds,
+without an assumption that a laboratory can access them.
+
+\newpage
+\subsection{Reproducing the comparisons}
+Run the following Python programs in the study directory with
+the pinned dependencies. They can be run separately.
+\begin{itemize}
+ \item \texttt{sampling.py} checks all four rational graphs
+ in Section~\ref{sec:count}, their stationary distributions,
+ tilted generators, and the rational bounds on both terms
+ of~\eqref{entropy}.
+ \item \texttt{passage.py} inverts the counting series and
+ independently solves the killed generator on two lifted
+ periods. If $H_\pm(z)$ are the two transforms for first
+ reaching position $\pm k$, the transform for a forward
+ record solves $f=H_++H_- f^2$. A negative exit requires
+ two further positive passages. The two methods are
+ compared through order eight on seven networks.
+ \item \texttt{size\_test.py} implements the block tests and
+ gives sufficient durations. The constants in these tests
+ are conservative. The code takes a time bound as input.
+ \item \texttt{calibration.py} checks the coefficient bounds
+ and two-sided examples at half-width $29/T$.
+ \texttt{regularity.py} verifies the appendix, including
+ the symbolic gradients and the rational subdivision.
+ \item \texttt{rare.py} checks the finite intensities and
+ three choices of limiting measures in Theorem~\ref{rare}.
+ The latter share $(\mu_0,\ldots,\mu_3)=(1,1/2,1/2,3/2)$
+ with $k=3$, $Q=1/27$
+ and $\Gamma=13$. It tests the corresponding scaled moments
+ through order eight.
+ \item \texttt{sampling\_replay.py} starts from channel rates,
+ uses full determinants and checks~\eqref{hellinger}.
+ \texttt{stationary\_replay.py} repeats the exclusion with
+ the exact dual and a different subdivision. Both run with
+ the Python standard library. See \texttt{REVIEW.md}.
+\end{itemize}
+For the full replay and figures use
+\texttt{python -B verify.py --all}. Rational examples check
+finite statements and the implementation. They do not replace
+the proofs of the asymptotic results.
+
+\paragraph{Checks against false positives.}
+The determinant replay recovers the unknown return times
+from the stored local moments. It also fits the calibrated
+pair directly, by interpolation of full generator coefficients.
+The tests require exact agreement with the transfer construction.
+Changing one increment or adding $10^{-100}$ to one rate
+in the stored graph must fail. The second subdivision keeps
+a known stationary point when the target is changed to its
+value at equal flux ratios and equal site masses.
+
+\paragraph{Scope and status.}
+The time bounds concern a stationary, time-homogeneous model
+with complete timing and sign information on the observed
+channel. No bound is given for a detector that misses crossings,
+or for inference of the upper time scale from the same data.
+The constants in the minimax orders need not be close.
+This is an unsigned working manuscript. OpenAI Codex
+contributed to the derivations, writing, figures and software.
+Independent human review and formal verification remain open.
+No priority claim is made.
+
+\newpage\thispagestyle{opening}
+\appendix
+\section{Regularity of the six-state null}\label{app:regular}
+We prove Lemma~\ref{adjust}. This is the only part of the
+argument requiring a finite subdivision. All bounds
+and the entire subdivision are reproduced by
+\texttt{regularity.py} with rational arithmetic.
+
+Label the edge \emph{opposite} site $i$ by its stationary
+flux ratio $q_i$. Let $p_i$ be the site probability including
+the leaf, $w_i$ its leaf probability and $x_i$ its leaf mean
+time. Put $m_i=w_ix_i$, $\epsilon=1/11000$. In the formulae
+below $(i,j,l)$ runs over cyclic permutations of $(0,1,2)$.
+Define
+\begin{align*}
+ s_i&=\frac{1+q_i}{1-q_i},\qquad c_i=\frac{s_j+s_l}{2},
+ & a&=\frac{\prod_i(1-q_i)}{1-Q},\\
+ C_i&=\frac{(1-q_i)(1-Q/q_i)}{1-Q}=a c_i,
+ & Y_i&=C_jp_l+C_lp_j .
+\end{align*}
+Thus $C_i$ is the coefficient of the pair $j,l$ in the
+transfer. Fix $\sum p_i=1$ and $\prod q_i=Q=1/9$.
+Since the two outgoing ring fluxes at site $i$ sum to $c_i$,
+the ceiling is equivalent to
+\begin{equation}\label{escapebox}
+       p_i\ge w_i+\epsilon(c_i+w_i/x_i),\qquad
+                                      x_i\ge\epsilon.
+\end{equation}
+Expansion of~\eqref{transfer} gives the conditions for $F,S$,
+\begin{align}
+       \sum_i m_i&=7/8+\sum_i C_i p_jp_l,\label{moment-one}\\
+       b=3/4-\sigma/6&=\sum_i(m_i x_i-Y_i m_i)+a p_0p_1p_2 .
+       \label{moment-two}
+\end{align}
+
+Some $x_i\ge7/8$ by~\eqref{moment-one}. Increasing it at fixed
+$m_i$ increases $b$ and respects both inequalities. To
+decrease $b$, if some $x_i=\epsilon$, increase its $m_i$
+at fixed $w_i$, taking this amount of first moment from
+a site with $x_j\ge7/8$. The derivative of its contribution
+at the small site is $2\epsilon-Y_i$. At the large site keep
+$w_j$ fixed if its root has slack. Otherwise stay at equality in the first part of~\eqref{escapebox}. The corresponding slopes
+are $2x_j-Y_j$ and $2x_j-\epsilon x_j/(x_j+2\epsilon)-Y_j$.
+Both exceed the small-site slope since $0\le Y_i\le1/2$.
+If all leaf inequalities are strict and some root has slack,
+increase $w_i$ there at fixed $m_i$.
+
+It remains to examine points with all roots at equality
+and all leaf times strictly above $\epsilon$. Here $q,p,m$
+are smooth coordinates subject to~\eqref{moment-one} and
+the two normalizations. We show that $b=3/4$ cannot be
+stationary on this manifold.
+
+\subsection{Range and reduction of variables}
+We first bound the flux coordinates. In~\eqref{moment-two}
+complete the square using the random variable which at site
+$i$ takes value $-Y_i/2$ on the root and $x_i-Y_i/2$ on
+the leaf. Its mean is $7/8$. Its variance is at least
+$(7/8)^2\sum_i(p_i-w_i)$. The remaining part of $b$ at fixed
+$q,p$ is exactly the limit obtained by sending the root
+masses to zero and choosing all shifted leaf values equal
+to $7/8$ in the limit. One can enforce~\eqref{moment-one}
+along this limit by taking $m_i=p_i(7/8+Y_i/2)$.
+The fixed-period test \cite{fixed} bounds the corresponding
+limiting counting variance below by $f_3^2/4-1/54$.
+At fixed $F$ changes in this variance equal changes in $b$.
+Consequently at $\sigma=0$
+\[
+   (7/8)^2\epsilon\sum_i s_i\le
+       5/24-f_3^2/4+1/54,\qquad \sum_i s_i<14 .
+\]
+Since $s_i\ge5/4$, each $q_i\le.84$ and hence
+$q_i\ge Q/.84^2>.15$.
+
+At a stationary point the $m_i$ slopes agree. To compute
+them write $P_i=p_i-\epsilon c_i>0$ and
+$v=m_i/P_i=x_i^2/(x_i+\epsilon)$. Put $g(v)=vx_i$.
+With a multiplier $\lambda$ for~\eqref{moment-one},
+\[
+        z_i=\lambda+Y_i=g'(v)=2x_i-\frac{\epsilon x_i}{x_i+2\epsilon}.
+\]
+Since some $x_i\ge7/8$ and $0\le Y_i\le1/2$, all $x_i>0.6$.
+Use $\ell=\lambda-\epsilon$ in the remainder of the appendix.
+The local stationary value of $vz_i-g(v)$ is
+\begin{align*}
+ \mathcal H(z_i)&=\frac{x_i^3}{x_i+2\epsilon}
+      =\frac{(z_i-\epsilon)^2}{4}+\epsilon^2+\rho_i,\\
+ \rho_i&=-\frac{\epsilon^3(5\epsilon+2x_i)}
+                             {(x_i+2\epsilon)^2},\qquad
+ \rho_i'=\frac{\epsilon^3}{(x_i+\epsilon)(x_i+2\epsilon)}.
+\end{align*}
+The prime denotes a derivative in $z_i$. In particular
+$|\rho_i|<4\epsilon^3$, $|\rho_i'|<3\epsilon^3$.
+Since $m_i=P_i\mathcal H'(z_i)$,~\eqref{moment-one} gives
+\begin{equation}\label{multiplier}
+ \left|\ell-\frac{7/4+\epsilon\sum_i c_iY_i}
+                    {1-\epsilon\sum_i c_i}\right|<10^{-9}.
+\end{equation}
+
+The reduced stationary value of $b$ is
+$\lambda(7/8+\sum C_i p_jp_l)+a p_0p_1p_2-\sum P_i\mathcal H(z_i)$.
+Its derivatives at fixed $\lambda$ vanish along both normalized
+$p$ and $q$ directions by stationarity. Use
+\[
+     \sum_i p_iY_i^2=\sum_i C_i^2p_jp_l+(4a-a^2)p_0p_1p_2 ,
+\]
+which follows on expanding and using $\prod q_i=Q$. Put
+$A_i=C_i(C_i-4\epsilon)$ and
+\begin{align}
+ D={}&(7/2)(\ell+\epsilon)-\ell^2
+       -\sum_i A_i p_jp_l+a^2p_0p_1p_2 \nonumber\\
+     &+\epsilon\sum_i c_i(\ell+Y_i)^2
+          -4\epsilon^2(1-\epsilon\sum_i c_i).\label{reduced}
+\end{align}
+Then $4b=D-4\sum P_i\rho_i$. The value of the omitted term
+and its derivatives in every pairwise probability difference
+direction and pairwise log-flux difference direction have
+absolute values below $10^{-9}$. Indeed
+$|\partial_{\log q_i}C_i|=|(Q/q_i-q_i)/(1-Q)|<1$ with $Q$
+held fixed, and $q_i/(1-q_i)^2<33$. Together with
+$\sum P_i\le1$ and the preceding bounds on $\rho_i,\rho_i'$
+these estimates give the stated tolerance. Thus at a critical
+point $|D-3|\le10^{-9}$, and both sets of projected
+derivatives of $D$ are within this same tolerance of zero.
+
+\subsection{Replaying the exclusion}
+By permutation symmetry order $q_0\le q_1\le q_2$.
+Start with the rectangle
+$[.15,.481]\times[.48,.84]$ for $(q_0,q_2)$, and enclose
+$q_1=Q/(q_0q_2)$ using the order. Use~\eqref{multiplier}
+to enclose $\ell$. All arithmetic below is interval arithmetic
+with rational endpoints.
+
+For completeness the mass contraction is as follows.
+Start with $p_i\in[0,1]$. For $j=1,2$ let $l$ be the other
+nonzero index. Write $U_i$ for the derivative of
+$\epsilon\sum c_i(\ell+Y_i)^2$ with respect to $p_i$,
+using independent $p$ coordinates before projection.
+The $j,0$ derivative constraint gives
+\[
+ 2p_j+\left(1-\frac{A_0-A_j}{A_l-a^2p_l}\right)p_l
+       =1+\frac{U_0-U_j+[-10^{-9},10^{-9}]}{A_l-a^2p_l}.
+\]
+Use both $A_0-A_j$ and its expression
+$a(s_j-s_0)(C_0+C_j-4\epsilon)/2$ to enclose the difference,
+which lies in $[0,1]$. Solve the two equations by the
+two-by-two inverse, intersect with the old mass intervals
+and round endpoints out to multiples of $10^{-14}$. Skip
+any solve whose denominators are not certified positive.
+Use at most five passes.
+
+Finally check the projected derivatives by differentiating
+\eqref{reduced}. To enclose the value more tightly use the
+center in $(q_0,q_2,p_1,p_2,\ell)$, reconstruct the dependent
+coordinates, and require they lie in the same intervals.
+Join it to a candidate linearly in $\log q,p,\ell$. The
+segment remains in the coordinate intervals. Bound the
+change of $D$ by the interval gradients times the coordinate
+distances, using $|\Delta\log q_i|\le|\Delta q_i|/\min q_i$.
+Bisect the longer side of any undecided rectangle, splitting
+the second on a tie. The final 1220 rectangles exclude
+stationarity as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Test & Order & $\sum s_i$ & Log-flux gradient & Value\\\midrule
+Rectangles & 77 & 10 & 1020 & 113\\\bottomrule
+\end{tabular}
+\end{center}
+Maximum depth is 18. The software separately differentiates
+the unsubstituted quadratic approximation symbolically on
+the two normalized coordinate surfaces and checks the
+projected formulas by rational identities.
+
+This proves the required nonzero direction whenever all
+three roots are saturated. The same directions persist with
+uniform derivative bounds nearby. In the saturated calculation
+one can hold each individual slack in~\eqref{escapebox}
+fixed at its current value, replacing $P_i$ by $P_i$ minus
+that slack. In the other cases the explicit directions
+above still work locally. Compactness gives a finite cover.
+It applies also to all null points with $|\sigma|$ small
+enough, by compactness again. Correcting $\sigma$ to zero
+on these local curves changes the rates, hence $K$, by
+$O(|\sigma|)$. A curve from a maximizer gives the reverse
+bound and the asserted family. This proves Lemma~\ref{adjust}.
+
+\paragraph{A second exclusion using the exact dual.}
+For a check independent of the remainder tolerance, eliminate
+$x$ by
+\[
+    x=\frac{z-3\epsilon+\sqrt{(z+\epsilon)(z+9\epsilon)}}4 .
+\]
+Use $\mathcal H'(z)=x^2/(x+\epsilon)$ directly. Since
+$0\le z-2\mathcal H'(z)\le\epsilon$, the difference
+$\mathcal H(z_i)-\mathcal H(z_j)$ is $(Y_i-Y_j)$ times an
+element of $(z_i+z_j)/4-[0,\epsilon/2]$. This gives a new
+mass contraction, now relative to the middle flux ratio.
+Evaluating the unexpanded dual and its projected derivatives
+on a dyadic grid excludes the target on 48058 terminal
+rectangles, with maximum quadtree depth 11.
+The derivation and replay instructions are in
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/REVIEW.md}
+{the accompanying review notes}.
+
+\newpage\thispagestyle{opening}
+\begin{thebibliography}{99}\setlength{\itemsep}{5pt}
+\bibitem{ics} M. Bruderer et al.,
+\href{https://doi.org/10.1088/1367-2630/16/3/033030}
+{Inverse counting statistics for stochastic and open quantum
+systems: the characteristic polynomial approach},
+New J. Phys. \textbf{16}, 033030 (2014).
+\bibitem{bs} A. C. Barato and U. Seifert,
+\href{https://doi.org/10.1021/acs.jpcb.5b01918}
+{Universal bound on the Fano factor in enzyme kinetics},
+J. Phys. Chem. B \textbf{119}, 6555 (2015).
+\bibitem{pbs} P. Pietzonka, A. C. Barato and U. Seifert,
+\href{https://doi.org/10.1088/1751-8113/49/34/34LT01}
+{Affinity- and topology-dependent bound on current fluctuations},
+J. Phys. A \textbf{49}, 34LT01 (2016).
+\bibitem{trees}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.1/output/pdf/synthesis.pdf}
+{Current cumulants on a cycle with trees: exact inference of ring
+length and affinity}. Unsigned working manuscript, v0.1 (2026).
+\bibitem{fixed}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/output/pdf/fixed.pdf}
+{Counting states at fixed cycle affinity}.
+Unsigned companion working manuscript, v0.3 (2026).
+\bibitem{complete}
+\href{https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3/fixed/output/pdf/invisible.pdf}
+{How many states does a single cycle cost?}
+Unsigned companion working manuscript, v0.3 (2026).
+\bibitem{wait} J. van der Meer, B. Ertel and U. Seifert,
+\href{https://doi.org/10.1103/PhysRevX.12.031025}
+{Thermodynamic inference in partially accessible Markov networks:
+A unifying perspective from transition-based waiting time distributions},
+Phys. Rev. X \textbf{12}, 031025 (2022).
+\bibitem{gh} T. R. Gingrich and J. M. Horowitz,
+\href{https://doi.org/10.1103/PhysRevLett.119.170601}
+{Fundamental bounds on first passage time fluctuations for currents},
+Phys. Rev. Lett. \textbf{119}, 170601 (2017).
+\bibitem{pt} K. Ptaszy\'nski,
+\href{https://doi.org/10.1103/PhysRevE.97.012127}
+{First-passage times in renewal and nonrenewal systems},
+Phys. Rev. E \textbf{97}, 012127 (2018).
+\bibitem{neri} I. Neri,
+\href{https://doi.org/10.1088/1751-8121/adbfe2}
+{Martingale approach for first-passage problems of time-additive
+observables in Markov processes}, J. Phys. A \textbf{58},
+145002 (2025).
+\bibitem{pk} Y. Pantazis and M. A. Katsoulakis,
+\href{https://arxiv.org/abs/1210.7264}
+{A relative entropy rate method for path space sensitivity
+analysis of stationary complex stochastic dynamics},
+arXiv:1210.7264 (2012).
+\bibitem{kaz} D. Kazakos,
+\href{https://doi.org/10.1109/TIT.1978.1055967}
+{The Bhattacharyya distance and detection between Markov chains},
+IEEE Trans. Inf. Theory \textbf{24}, 747--754 (1978).
+\bibitem{cf} R. E. Curto and L. A. Fialkow,
+\href{https://hjm.math.uzh.ch/v017n4/0603CURTO.pdf}
+{Recursiveness, positivity, and truncated moment problems},
+Houston J. Math. \textbf{17} (1991).
+\bibitem{basu} S. Basu,
+\href{https://arxiv.org/abs/1409.1534}
+{Algorithms in real algebraic geometry: a survey},
+arXiv:1409.1534 (2014).
+\end{thebibliography}
+\end{document}
