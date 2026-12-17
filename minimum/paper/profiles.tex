@@ -1,0 +1,267 @@
+\thispagestyle{firstpage}\section{A univariate test for attachment sites}\label{sec:onevar}
+The three-variable reduction already gives a finite algorithm.
+Here we sharpen the part that computes $\gam$. The idea is to
+minimize the fourth observation with the other three fixed
+\emph{including} the contribution of the designated sites.
+Two degeneracies require care.
+
+Put $P_j=jM_{j-1}$ for $1\le j\le4$ as above, so $P_1=1$.
+A list of weights and positions $(W_i,y_i)$ will be said to pass
+the power test if
+\begin{equation}\label{powers}
+   \sum_i W_i y_i^j=P_j\quad(1\le j\le3),\qquad
+   \sum_i W_i y_i^4<P_4 .
+\end{equation}
+Negative weights occur only in auxiliary calculations.
+For integers $1\le g\le n$ write $k=n-g$.
+
+\begin{theorem}[Univariate test]\label{univariate}
+Assume $F>1/n$. The attachment test of Theorem~\ref{gate}
+at order four succeeds if and only if at least one of the
+following lists passes~\eqref{powers}.
+\begin{enumerate}
+\item $n$ unit weights at nonnegative positions. If $g=1$,
+at least two \emph{distinct positive} positions are required.
+\item The three weights $(n-t,-g,g+t)$ at positions $0<a<b<c$,
+for some integer $0\le t\le k$.
+\item The two weights $(j-g,g+t)$ at positions $0<b<c$,
+for integers $1\le j<g$, $t\ge0$, $j+t\le k$.
+\end{enumerate}
+All three alternatives together require at most $O(n^2)$
+patterns. Each uses only univariate polynomials of degree at
+most six and sign tests.
+\end{theorem}
+
+The first alternative has a forward bare profile matching three
+observations with a strict surplus in the fourth. In the second,
+each designated site contributes a low interval $[0,a]$ and
+a high interval $[b,c]$. The other sites contribute $k-t$
+intervals $[0,a]$ and $t$ intervals $[0,c]$. In the third case
+the low interval has collapsed to zero and $j$ plain intervals
+extend just to $b$.
+
+\subsection{Coordinates for the lower three observations}
+Use $x_i\ge0$ for the $k$ plain lengths in~\eqref{erase}.
+The first three strict tests in~\eqref{blocks4} are equivalent
+to the existence of $0<a<b<c$ satisfying
+\begin{equation}\label{profile}
+  \sum_i x_i^j+g(a^j-b^j+c^j)=P_j,\qquad 1\le j\le3.
+\end{equation}
+To see this, write the local rule of~\eqref{quad} for $m=1$ as
+\[
+ 1+z\left(\delta+\frac{w}{1+bz}\right)
+      =\frac{(1+az)(1+cz)}{1+bz},
+ \quad b=v_2/v_1,\quad w=v_1^2/v_2,\quad \delta=v_0-w.
+\]
+The numerator at $z=-1/b$ is negative. This gives the claimed
+ordering, and conversely this ordering gives positive $\delta,w$.
+Taking logarithms proves~\eqref{profile}. The least fourth value
+of this rule corresponds to $v_3=v_2^2/v_1$, so the last strict
+test is precisely
+\begin{equation}\label{obj}
+   \mathcal F(x)=\sum_i x_i^4+g(a^4-b^4+c^4)<P_4 .
+\end{equation}
+The second alternative of Theorem~\ref{univariate} is now
+sufficient.
+
+Even at $a=0<b<c$ the three equations solve locally for
+$a,b,c$ as smooth functions of $x$. The determinant is a
+nonzero multiple of a Vandermonde determinant. Differentiating
+and eliminating the endpoint velocities gives
+\begin{align}
+ \frac{\partial\mathcal F}{\partial x_i}
+       &=4(x_i-a)(x_i-b)(x_i-c),\label{costdiff}\\
+ \frac{\partial a}{\partial x_i}
+       &=-\frac{(x_i-b)(x_i-c)}{g(a-b)(a-c)} .\label{adiff}
+\end{align}
+For the first identity subtract the quadratic interpolating
+$4t^3$ at $a,b,c$ in the differentiated equations. For the
+second use the polynomial $(t-b)(t-c)$.
+
+In the third alternative take $a=0$, $j$ plain lengths $b$,
+$t$ lengths $c$ and zeros elsewhere. Vary one copy $x_i=b$.
+The velocities of $a,b,c$ are $0,1/g,0$, respectively. Thus
+$\partial_i^2a=(c-b)(1-1/g)/(gbc)>0$. A small change makes
+$a>0$ and keeps the strict surplus in~\eqref{obj}. This proves
+sufficiency also in the third case.
+
+\subsection{When the profile becomes bare}
+Suppose the first alternative holds. For $g\ge2$ the positions
+cannot all coincide since $F>1/n$. Choose $g$ positions $y_i$
+including two different ones. The other $k$ become plain
+lengths. The function
+\[
+     z^{-1}\left[\prod_{i=1}^g(1+y_i z)^{1/g}-1\right]
+\]
+has the representation~\eqref{stieltjes} by the same angle
+argument, allowing some $y_i=0$. Its measure has infinite
+support because between consecutive distinct branch points,
+or beyond the last if some positions vanish, the upper boundary
+value has a nonreal interval. The positive surplus in $P_4$
+only increases $v_3$.
+
+For $g=1$ designate a positive position $l$ and vary a different
+positive plain length $x\ne l$ by $\tau$. Initially
+$v_0=l$, $v_1=v_2=0$, $v_3>0$. Through cubic order the
+local transform is $(1+lz)(1+xz)/(1+(x+\tau)z)$. Thus
+$v_1'(0)=l-x$ and $v_2'(0)=x(l-x)$. Choosing the sign of
+$\tau$ so that $(l-x)\tau>0$ gives all four strict tests.
+
+\begin{lemma}[The reciprocal exception]\label{recip}
+If $P_2=1/d$, $P_3=1/d^2$ for a positive integer $d$,
+the strict test with $g=1$ is impossible, at any period.
+\end{lemma}
+\begin{proof}
+For given plain lengths let $l=1-\sum x_i>0$,
+$p=F-\sum x_i^2>l^2$, $b=(p/l-l)/2$, $c=b+l$.
+The third strict test in~\eqref{blocks4} requires
+\[
+  P_3>\sum x_i^3+c^3-b^3
+       =\sum x_i^3+(l^3+3p^2/l)/4.
+\]
+Minimize the right side in the sense of an infimum. In a bounded
+minimizing sequence the $x_i$ have a convergent subsequence.
+If $b\to0$ or $c-b\to0$ with bounded endpoints, the limiting
+first two powers come from plain nonnegative lengths, possibly
+including $c$. The third power sum is at least $F^2$ by
+Cauchy--Schwarz. If $c\to\infty$ then bounded $c^3-b^3$ forces
+$c^j-b^j\to0$ for $j=1,2$, with the same lower bound.
+
+
+In the remaining case $0<b<c<\infty$. At a minimizing point
+each positive $x_i$ must equal $b$ or $c$ since the derivative
+is $3(x_i-b)(x_i-c)$. A copy of $b$ cancels the negative
+term and again gives a bare list. Otherwise, with $t$ copies
+of $c$, we have
+\[
+   (t+1)c-b=1,\qquad F=(1+2b-t b^2)/(t+1).
+\]
+For $t=0$ this exceeds one. For $t>0$, $0<b<1/t$ gives
+$1/(t+1)<F<1/t$. Both contradict the reciprocal hypothesis.
+This proves the lemma.
+\end{proof}
+
+\subsection{Exhaustion of the minimizing profiles}
+Assume strict feasibility and take a minimizing sequence
+for~\eqref{obj} subject to~\eqref{profile}, with $0<a<b<c$.
+The objective is nonnegative and its infimum is strictly below
+$P_4$. The $x_i$ and $a$ are bounded by the first equation.
+Take a convergent subsequence for those quantities.
+
+If $c$ diverges, bounded $c^4-b^4$ forces the differences
+$c^j-b^j$ through degree three to vanish. The limiting lengths
+$x_i$ together with $g$ copies of $a$ give the first alternative.
+Likewise at finite endpoints $a=b$ or $b=c$ the cancellation
+leaves $g$ copies of $c$ or $a$. If $g=1$, a list whose positive
+entries are all equal is ruled out by Lemma~\ref{recip}.
+
+Now let $0<a<b<c$ at the limit. A plain zero can be increased
+to decrease the cost by~\eqref{costdiff}, so all plain lengths
+are positive. They must be roots $a,b,c$ of the derivative.
+For a copy of $b$ we have
+\[
+  \partial_i^2\mathcal F=4(b-a)(b-c)(1-1/g).
+\]
+This is negative if $g>1$. When $g=1$ such a copy cancels
+and gives a bare list with two distinct positive lengths.
+Thus all remaining cases are covered by the second alternative.
+
+Finally suppose $a=0<b<c$. For a positive $x_i$ different
+from $b,c$,~\eqref{adiff} allows a small change making $a>0$
+and lowering the cost since
+$\partial_i\mathcal F=-4gbc\,x_i\partial_i a$ there. Hence
+every positive plain length is $b$ or $c$.
+
+If no plain length equals $b$, the point cannot be approached
+from $a>0$. Indeed $\partial_i a=-1/g$ at every zero length.
+On the coordinates equal to $c$ the first derivatives vanish,
+and the second derivative in direction $v$ is
+\[
+  -\frac{c-b}{gbc}
+     \left(\sum_i v_i^2+\frac1g\left(\sum_i v_i\right)^2\right)
+\]
+by~\eqref{adiff} and $c'=-\sum_i v_i/g$. This gives a strict
+local maximum on the $c$ coordinates. Increasing any zero
+coordinate decreases $a$ throughout a neighborhood. With no
+plain lengths there is no variation at all. Thus some $j\ge1$
+plain lengths equal $b$. If $j\ge g$, cancellation gives a bare
+list padded by zeros. Lemma~\ref{recip} rules out equal positive
+entries when $g=1$. The remaining case $1\le j<g$ gives the third alternative.
+This proves necessity.
+
+\subsection{Isolating the roots}
+For a bare list minimize the fourth sum once more with the
+first three fixed. Lemma~\ref{patterns} applies to the $n$
+coordinates. In the case of three distinct positive values
+no zero can occur. Indeed increasing a zero while compensating
+at the three positive values gives a negative derivative, as
+in~\eqref{costdiff} with those values as roots. A minimizer
+with equal positive entries has $P_3=F^2$, so every competing
+bare list would also have equal positive entries by
+Cauchy--Schwarz. Thus the $g=1$ exception is preserved.
+Two distinct values allow all positive integer multiplicities
+summing to at most $n$.
+
+For three distinct positive positions with weights $A,B,C$ in
+order ($A,C>0$, $B\ne0$), use the middle position $x$ as variable.
+Put
+\begin{align*}
+ L&=A+C,\qquad p=1-Bx,\quad D=L(F-Bx^2)-p^2,\\
+ G&=L^2(P_3-Bx^3)-p^3-3pD.
+\end{align*}
+Solving the first two equations gives the two outer positions
+\[
+     \frac{p-\sqrt{CD/A}}{L},\qquad
+     \frac{p+\sqrt{AD/C}}{L}.
+\]
+Require $D>0$, strict ordering and positivity. Substitution in
+the third equation gives
+\begin{equation}\label{sextic}
+    AC\,G^2=(A-C)^2 D^3,\qquad
+    \operatorname{sgn}G=\operatorname{sgn}(A-C).
+\end{equation}
+
+For $A=C$ simply solve $G=0$. In all cases the remaining strict
+inequality is
+\begin{equation}\label{surplus}
+ L^3(P_4-Bx^4)>
+  p^4+6p^2D+4pG+\frac{A^2-AC+C^2}{AC}D^2 .
+\end{equation}
+All sign decisions at an isolated root use univariate polynomials
+after checking the signs before squaring. An identically zero
+equation cannot contribute an ordered triple. Otherwise a whole
+interval would pass the strict tests with the appropriate sign
+in~\eqref{sextic}, contradicting the nonsingular Jacobian of the
+three moment equations.
+
+For two weights $A,C$ with $C>0$, $A\ne0$ and $L=A+C>0$,
+use $B=0$ in these formulas, allowing negative $A$.
+The outer positions become
+\[
+   \frac{1-\sqrt{CD/A}}{L},\qquad
+   \frac{1+(A/C)\sqrt{CD/A}}{L}.
+\]
+Require $AD>0$ and $A(A-CD)>0$. They give distinct positive
+ordered positions. The squared equation in~\eqref{sextic}
+holds with sign condition $\operatorname{sgn}G=
+\operatorname{sgn}(A(A-C))$, and~\eqref{surplus} is unchanged.
+One distinct positive value is checked directly. This proves
+Theorem~\ref{univariate}.
+
+\paragraph{An example outside the separated regime.}
+For $(F,S,K)=(1/3,0,-1/10)$ the minimum period is seven.
+The test excludes one attachment site for periods seven and
+eight. Two suffice at period seven, with the second alternative
+and $t=0$. Thus $\gam=9$. The bare moment test excludes a
+bare cycle of size eight. A simple root in
+Section~\ref{sec:cross} supplies one leaf at each designated
+site on the seven-site cycle. The minimum total is nine.
+
+\paragraph{Cost of the reduction.}
+For each pair $(n,g)$ the first alternative can reuse the same
+bare calculation for all $g$. The second needs $k+1$ patterns,
+the third at most $kg$. The univariate tests determine $\gam$
+including cases with collapsed endpoints. The terminal test
+in~\eqref{terminal} still has a growing number of variables.
+No uniform running-time guarantee for that step follows from
+the univariate reduction.

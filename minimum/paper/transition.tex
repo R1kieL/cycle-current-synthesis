@@ -1,0 +1,656 @@
+\thispagestyle{firstpage}\section{When does a third hidden state become necessary?}\label{sec:jump}
+At the same shortest ring length and the same minimum number
+of attachment sites, the fourth cumulant can force a jump in the
+total size. We determine a threshold for this jump in a family
+with two attachment sites. Its proof must control finite reverse
+rates even though the extremal construction uses a forward limit.
+
+\subsection{A preliminary test at order three}
+Write $q=P_3$. At period $n$ with $1\le g\le n$ designated sites,
+suppose $F>1/n$. The following test is useful on its own and
+when ruling out a leaf with a slow return.
+
+\begin{proposition}[Third-order attachment test]\label{third}
+For $q>F^2$ the test always succeeds. Otherwise take the integers
+\[
+ 0\le t\le n-g,\qquad 1/(g+t)<F,\qquad tF<1 .
+\]
+Solve $1=(g+t)c-gb$, $F=(g+t)c^2-gb^2$ for $0<b<c$.
+The data are feasible exactly when at least one such $t$ gives
+\begin{equation}\label{thirdtest}
+                q>(g+t)c^3-gb^3.
+\end{equation}
+Only the integers on either side of the real minimum, clipped
+to the allowed interval, need to be tested.
+\end{proposition}
+\begin{proof}
+For plain lengths $x_i\ge0$ put $l=1-\sum x_i>0$ and
+$p=F-\sum x_i^2>l^2/g$. By the first three strict tests
+of~\eqref{blocks4}, the condition is
+\[
+ q>\sum x_i^3+\frac{l^3}{4g^2}+\frac{3p^2}{4l}
+    =\sum x_i^3+g(c^3-b^3),
+       \quad c-b=l/g,\quad c+b=p/l.
+\]
+Minimize the right side as in Lemma~\ref{recip}. At a collision,
+at $b=0$ or at infinity, a limiting bare list gives at least
+$F^2$. At an interior minimum each positive $x_i$ equals $b$ or
+$c$ by the derivative $3(x_i-b)(x_i-c)$. At $b$ the second
+derivative is $3(b-c)(1-1/g)$, negative for $g>1$. When
+$g=1$ a copy of $b$ gives a bare cancellation. Thus for
+$q\le F^2$ only $t$ copies of $c$ and zeros can give a strict
+test, proving~\eqref{thirdtest} in both directions.
+
+To see the assertion for $q>F^2$ it suffices to take $g=1$.
+If $1/F$ is nonintegral use $t=\lfloor1/F\rfloor$ plain
+lengths $c$ and zeros elsewhere. The signed two-position
+threshold is below $F^2$ since
+\[
+ [(1+t)c-b][(1+t)c^3-b^3]-[(1+t)c^2-b^2]^2
+     =-(1+t)bc(c-b)^2.
+\]
+If $1/F$ is an integer $d<n$, take $d-1$ plain copies of $F$
+and fill one of the remaining zeros with a small positive length.
+Then $p>l^2$ and the threshold approaches $F^2$.
+
+For the real minimization put $v=b/c$. Then
+\[
+  F=\frac{t+g(1-v^2)}{(t+g(1-v))^2}.
+\]
+This is increasing in $v\in(0,1)$ and decreasing in $t$.
+It proves the stated range and uniqueness. Holding $F$ fixed,
+the derivative of $(g+t)c^3-gb^3$ in $t$ is $c^2(3b-c)/2$
+by the first two constraints. Thus the sign changes from
+negative to positive at $v=1/3$, if reached. Compare
+$F(3t+2g)^2$ with $9t+8g$ to find this change by bisection.
+\end{proof}
+
+\subsection{A return-time bound}
+Assume a period-$n$ realization with $g\ge2$ sites carrying
+one leaf each. Suppose the lower data through order three
+fail the test with $g-1$ designated sites at that period.
+In particular $q\le F^2$.
+
+\begin{lemma}[Slow leaves]\label{slow}
+Every reciprocal leaf return rate is less than $2F$.
+It is less than $F$ if $g=n$ and $F\le1$, or if $g=2$
+and $(n-1)F=1$.
+\end{lemma}
+\begin{proof}
+Keep a chosen leaf of reciprocal return rate $b$ and delete
+the other $g-1$ attachment sites. Besides their isolated leaves,
+the principal submatrix contains $n-g+1$ ring sites and the
+chosen leaf. Two of its reciprocal eigenvalues satisfy $a<b<c$.
+Indeed the diagonal at the leaf is $1/b$ and the coupling to
+its parent is nonzero. Interlacing with the two-site principal
+block proves strict inequalities for the extremes.
+Write $t_i$ for the remaining $n-g$ reciprocals.
+
+Apply the principal-submatrix proof of Theorem~\ref{gate} with
+codimension $h=g-1$. The subtracted contribution consists of
+the plain $t_i$ and the factor $(1+az)(1+cz)/(1+bz)$.
+Write
+\[
+ l=a+c-b,\quad D=2(b-a)(c-b),\quad
+ L=1-l-\sum t_i,\quad C=F-l^2-\sum t_i^2 .
+\]
+The factor contributes $l$, $l^2+D$, $l^3+3D(l+b)/2$ to the
+first three powers, respectively. Thus $L>0$, $C-D>L^2/h$
+and
+\begin{equation}\label{local3}
+ q>\sum t_i^3+l^3+\frac32D(l+b)+\frac{L^3}{4h^2}
+                          +\frac{3(C-D)^2}{4L}.
+\end{equation}
+At $D=0$ the right side would have to be at least $q$, since
+that test uses one more plain length $l$ and only $h$ designated
+sites. Hence $v=C/L>l+b=:w$. When $g=n$ and $F\le1$,
+this already gives $b<(F-l)/(1-l)\le F$.
+
+For the general bound sum $x(x-F)^2\ge0$ over $l$ and all
+$t_i$. In~\eqref{local3} use $q\le F^2$ and minimize the
+quadratic in $D$ without constraints. This gives
+\[
+   2Fv-F^2>\tfrac32 wv-\tfrac34 w^2 .
+\]
+For $v>w\ge2F$ this is impossible since
+$3w^2/4-2Fw+F^2\ge0$. Thus $b<2F$.
+
+In the remaining special case $h=1$ and there are $1/F-1$
+plain lengths $t_i$. Suppose $b\ge F$. Replace $b$ by $F$
+in~\eqref{local3} and again minimize over $D$. Set
+\[
+ e=1-\sum t_i-F,\quad s=F-l,\quad B_j=\sum(F-t_i)^j .
+\]
+We have $es-B_2=C-L(l+F)>0$, and $e+s=L>0$, so $e,s>0$.
+Four times the difference of the minimized right side and $F^2$
+is
+\[
+       6B_2s-4B_3+e^3+3e^2s .
+\]
+It is strictly positive since $B_3\le B_2^{3/2}$ and
+$s>B_2/e$. Indeed divide by $e^3$ and put $x=\sqrt{B_2}/e$
+to obtain a lower bound $1+3x^2-4x^3+6x^4>0$. This contradicts
+$q\le F^2$ and proves the lemma.
+\end{proof}
+
+
+\subsection{Using the return bound to exclude a total}
+Write $Y_j=\xi_j(\phi)^{-1}$ for the full reciprocals,
+$x_i$ for the leaf return times and
+$\lambda_\phi=\sinh(A/2)/(\cosh(A/2)-\cos\phi)$.
+At each angle, let $p_j=\sum Y_i^j-\sum x_i^j$.
+Expanding the logarithm of~\eqref{disc} with~\eqref{levels}
+gives, writing $\lambda=\lambda_\phi$ locally,
+\begin{align}
+ p_1&=\lambda,\qquad p_2=\lambda^2-2A_2\lambda,\nonumber\\
+ p_3&=\lambda^3-3A_2\lambda^2+3A_3\lambda,\label{pangle}\\
+ p_4&=\lambda^4-4A_2\lambda^3+(2A_2^2+4A_3)\lambda^2
+                                     -4A_4\lambda .\nonumber
+\end{align}
+Their averages are $P_j$. If $x_i\le U$ then each $Y_j$
+is less than
+\[
+  B=\sqrt{gU^2+nF(nF-1+F)}
+\]
+by the bound on the sum of the squares, since
+$\lambda\le\coth(A/4)\le nF$ and $2A_2>1-F$.
+For every $t\ge0$, necessarily
+\begin{align}
+ D_t&=q-2tF+t^2+g\max\{4t^3/27,U(U-t)^2\}>0,\nonumber\\
+ P_4-2tq+t^2F&<B D_t .\label{screen}
+\end{align}
+Indeed $\langle\sum Y_i(Y_i-t)^2\rangle$ is strictly positive
+by the varying levels and at most $D_t$, by bounding $x(x-t)^2$
+on $[0,U]$. Multiply each summand by $Y_i<B$ and drop the
+subtracted nonnegative leaf terms.
+
+\subsection{Two leaves versus three}
+For the remainder of the section take
+\begin{equation}\label{recfamily}
+      m\in\{1,2,\ldots\},\qquad F=1/m,\quad S=F^2,\quad K\ge F^2 .
+\end{equation}
+Here $q=F^2$, $P_4=F^3+F(K-F^2)/6$. Necessarily $n>m$
+and at least two attachment sites are required by Lemma~\ref{recip}.
+At $n=m+1$ start with $m$ equal lengths $F$ and one zero.
+Designate the zero and one copy of $F$. The local transform
+$\sqrt{1+Fz}$ gives two strict blocks by the nonreal boundary
+argument, even at $K=F^2$. Increasing $K$ preserves strictness.
+
+It follows that $n_0=m+1$, $\gam=m+3$ and
+\begin{equation}\label{jumpcost}
+   \Nmin\in\{m+3,m+4\}.
+\end{equation}
+Only a ring of $m+1$ sites with two leaves at different sites
+can attain the smaller total. The following two ranges are
+effective for every $m\ge2$.
+\begin{proposition}\label{tworanges}
+For the data~\eqref{recfamily} with $m\ge2$,
+\begin{align*}
+  K\le F^2+\tfrac3{25}F^3&\quad\Longrightarrow\quad\Nmin=m+3,\\
+  K\ge F^2+\tfrac{32}9 F^3&\quad\Longrightarrow\quad\Nmin=m+4.
+\end{align*}
+\end{proposition}
+\begin{proof}
+For the lower range let $\delta=(K-F^2)/(24 F^3)\in[0,1/200]$.
+Use the five positive roots of
+\[
+  X(X-1)^2(X-1/4)(X-1/2)-\delta X-1/1000 .
+\]
+The signs at $0,1/8,1/4,1/2,3/4,1,2$ are $-,+,-,-,+,-,+$,
+so these roots are simple. Take the five roots and $m-2$ copies
+of one with weight $+1$, and two positions $1/4,1/2$ with
+weight $-1$. Multiply every position by $F$. Newton's identities
+give precisely $P_1,\ldots,P_4$ since only the fourth elementary
+symmetric function changes among the first four, by $-\delta$
+before scaling. Pair the two smallest roots with the third
+and fourth to straddle the two negative positions. Each such
+triple realizes one leaf by Section~\ref{sec:onevar}. The
+remaining $m-1$ positions are plain. Four distinct roots can
+vary independently with nonsingular power Jacobian, so a
+smooth local inverse gives positive reverse rates as before.
+
+For the upper range assume two leaves suffice. Lemma~\ref{slow}
+gives $x_i<F$. In fact every $Y_i<2F$. To see this, let
+$c=\coth(A/2)$. Since $\coth(A/(2n))\le nF=1+F$, one has
+\[
+ \lambda_\phi\le
+ 1+\frac{2}{(2m+1)^{(m+1)/2}-1}
+       \le1+\min\{F/2,2F^3\}.
+\]
+The last estimate is direct at $m=2,3,4$, and follows using
+exponent three for larger $m$. The lower endpoint is the
+reciprocal of the upper endpoint at fixed affinity.
+
+Now~\eqref{pangle} gives
+\begin{align*}
+ \sum_i Y_i(Y_i-F)^2-\sum_i x_i(x_i-F)^2
+    &=\lambda\left(\lambda^2-\frac{3c+F}{2}\lambda+
+                                            \frac{1+cF}{2}\right)\\
+    &\le\lambda(\lambda-1)(\lambda-(1+F)/2).
+\end{align*}
+This uses $3\lambda>F$ and $c\ge1$. Since
+$0<\lambda-(1+F)/2\le1/2$, the right side is at most
+$5F^3/4$. The two leaf terms contribute at most $8F^3/27$,
+so the full sum is less than $2F^3$. This proves $Y_i<2F$.
+Apply~\eqref{screen} with $B=2F$, $U=t=F$ and $g=2$.
+It gives $K<F^2+32F^3/9$.
+\end{proof}
+
+\paragraph{The two-channel case $m=1$.}
+Here $F=S=1$ and the minimum is four for
+$1\le K<1+3\sqrt2/8$, five from equality onward.
+For the first range use~\eqref{cross} at $n=2$, where
+$f_c=1/\sqrt2$. For necessity assume a two-site ring with
+two leaves. Write $s=x_1+x_2$, $p=x_1x_2$ for their return
+times, which are below one by Lemma~\ref{slow}. Put
+$a=(\coth(A/2)-1)/2$. The ceiling gives
+$\coth(A/4)<\sqrt2$ and hence $0<a<(3\sqrt2-4)/8$.
+Multiplying~\eqref{levels} by the leaf denominator gives
+strictly positive coefficients of degrees three and four,
+\[
+    p+a(s-1)>0,\qquad a(1-s+p)>(K-1)/24 .
+\]
+Indeed the result is a positive multiple of the full
+characteristic polynomial at zero field plus a quadratic.
+The nonzero generator eigenvalues have negative real part.
+Since $p\le s^2/4$, we have $s>2r$ for
+$r=\sqrt{a^2+a}-a$. Thus
+$(K-1)/24<a(1-r)^2=r^2(1-r)^2/(1-2r)$.
+This increases with $r\in(0,1/2)$ and hence with $a$.
+Substitution of the upper limit on $a$ gives the asserted
+strict bound.
+
+\subsection{The transition for all indices from three onward}
+Let $d_*,z_*>0$ solve
+\begin{equation}\label{limitroot}
+  2d_*^2-z_*^2=1,\qquad 2d_*^3+z_*^3=1 .
+\end{equation}
+There is a unique solution since $(2d^2-1)^{3/2}+2d^3$
+increases from below one to above one for $1/\sqrt2\le d\le1$.
+In particular $.77<d_*<.78$ and $.43<z_*<.45$.
+
+For $p$ close to one consider the three equations
+\begin{equation}\label{endpoint}
+     2p^j+m r^j+(-z)^j=1+2d^j,\qquad j=1,2,3.
+\end{equation}
+For $m\ge3$ we give explicit bounds ensuring this endpoint
+exists and is sharp. At $p=1$ use the variables
+\[
+   R=\frac{r}{1-r},\qquad b=\frac{d-r}{1-r},\qquad
+   y=\frac{z+r}{1-r},\qquad \sigma=1/m,\quad U=2b+y-1 .
+\]
+Centering all entries in~\eqref{endpoint} at $r$ and dividing
+by $1-r$ gives $R=\sigma U$ and
+\begin{align}
+ G_2&=2b^2-y^2-1+\sigma U^2=0,\label{centeredroot}\\
+ G_3&=2b^3+y^3-1-\sigma^2 U^3=0.\nonumber
+\end{align}
+We use the solution inside the following open intervals.
+Decimals in the proof are exact rationals.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $b$ & $y$ & $R$\\\midrule
+ $m=3$ & $(.731,.732)$ & $(.745,.7454)$ & $(.402,.404)$\\
+ $m=4$ & $(.741,.743)$ & $(.649,.650)$ & $(.282,.284)$\\
+ $m\ge5$ & $(.745,.775)$ & $(.43,.601)$ & $(0,.231)$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $r_m,d_m,z_m$ for the corresponding $r,d,z$ and put
+\begin{equation}\label{jumpthreshold}
+ D_m=1+m r_m^4+z_m^4-2d_m^4,\qquad
+ K_m=F^2+6D_m F^3 .
+\end{equation}
+In particular $D_m>0$ since $d_m<.83$.
+
+\begin{theorem}[A one-state transition]\label{transition}
+For every integer $m\ge3$ the exact answer in~\eqref{recfamily}
+is
+\begin{equation}\label{step}
+ \Nmin=
+    \begin{cases}
+       m+3,&F^2\le K<K_m,\\
+       m+4,&K\ge K_m.
+    \end{cases}
+\end{equation}
+In particular
+\[
+  K_m=F^2+\bigl(12(1-d_*^2)^2+O(F)\bigr)F^3,\qquad
+          12(1-d_*^2)^2=1.97028799516\ldots .
+\]
+\end{theorem}
+
+\paragraph{Endpoint isolation.}
+For $0\le\sigma\le1/5$ and $.43\le y\le.601$, the equation
+$G_3=0$ determines a unique $.72<b<.8$. The endpoint signs
+are opposite and $G_3$ increases in both $b,y$. Along this
+curve $G_2$ decreases with $y$ since its partial derivatives
+in $b,y$ are $4(b+R),-2(y-R)$. At $y=.43$ the root has
+$b>.77$ and $G_2>0$. At $y=.601$ it has $b<.748$ and
+$G_2<0$. For $m=4$ take $.649\le y\le.650$ instead.
+At the left end $b>.742$ gives $G_2>0$, and at the right
+$b<.7419$ gives $G_2<0$. For $m=3$ take $y=.745,.7454$
+at the two ends. Respectively $b>.7312$ and $b<.7311$ give
+the required signs. In each box $y>R$.
+
+Along the simultaneous solution,
+$12(b+R)(b+y)\,\dd b/\dd\sigma=(R-3y)U^2<0$ by implicit
+differentiation. At $\sigma=0$ one has $b<.775$, and at
+$\sigma=1/5$ one has $b>.745$ by substitution into $G_3$.
+This gives the stated boxes. At $\sigma=0$ the solution is
+$(b,y)=(d_*,z_*)$ with nonsingular Jacobian, proving the
+expansion since $1+z_*^4-2d_*^4=2(1-d_*^2)^2$.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=\linewidth]{figures/threshold.pdf}
+\figcap{4}{\textbf{A change of one state.}
+Panel (a) shows $6D_m$ at selected integers. The lower cost is attainable
+below the indicated threshold at every displayed index.
+Panel (b) uses $(K-F^2)/(K_m-F^2)$ on the horizontal axis
+and describes the exact transition for $m\ge3$.}
+\end{minipage}\par\smallskip
+
+\paragraph{Construction up to the threshold.}
+Fix any ordered solution $t=-z<r<d<1$ of~\eqref{endpoint}
+at $p=1$ with $D_m>0$. Continue the solution as $p$ decreases
+while $t<r<d<p$. The Jacobian in $t,r,d$ is a nonsingular
+weighted Vandermonde matrix. For
+$D(p)=2p^4+mr^4+t^4-1-2d^4$,
+\[
+        D'(p)=8(p-t)(p-r)(p-d)>0
+\]
+by the same interpolation as in~\eqref{costdiff}.
+
+The continued branch reaches $D=0$ before losing strict
+ordering. Indeed $1=2p+mr+t-2d<2p+(m-1)d$ bounds $p$
+from below by $1/(m+1)$ and bounds $d$ below. The first
+equation then bounds $r,t$ below as well. At a collision
+$d=p$ or $d=r$, cancel the two negative weights against
+positive entries. In the positions $1-h$, where
+$h\in\{p,r,t,d\}$, this leaves $m+1$ positive positions
+with first three power sums all $m$. Cauchy--Schwarz forces
+each to be one, impossible. If $r=t$, compare the two lists
+of $h$ values
+\[
+  (p,p,r,\ldots,r,t),\qquad (1,d,d,0,\ldots,0).
+\]
+Both have length $m+3$ and the same first three sums. Summing
+$(h-r)^2(h-p)^2$ over the two lists gives $D<0$ since $p<1$.
+By compactness and local continuation, no branch can terminate
+earlier while $D\ge0$.
+
+Use $F(1-h)$ as positions, with $h=p,r,t,d$ and weights
+$2,m,1,-2$. The three constraints imply the required lower
+powers and the fourth one gives
+$K=F^2+6D(p)F^3$. Pair each position at $p$ with one at
+$r$ across a negative position at $d$. This uses two distinct
+sites with one leaf each and leaves $m-1$ plain sites. The
+four distinct positions give a nonsingular Jacobian. As in
+Section~\ref{sec:construction}, finite positive rates realize
+the target for every $0\le D(p)<D_m$.
+
+For individual integers one can check the algebraic endpoint
+without an asymptotic assumption. At $p=1$ put
+$Q_j=-1-mr^j$, $V=(Q_1^2+Q_2)/2$ and
+$G=Q_1^3-6Q_1V-Q_3$. Then
+\[
+ G^2=36V^3,\qquad G>0,\quad V>0,\qquad
+ d=-Q_1-G/(6V),\quad t=-Q_1-G/(3V).
+\]
+Retain only ordered solutions and check the strict cost comparison.
+For example the positive coefficients $6D_m$ for $m=3,10$
+lie in $(1.020,1.021)$ and $(1.621,1.622)$. The same construction
+at $m=2$ has $6D_2$ between $.706$ and $.707$. Section~\ref{sec:two}
+shows why the latter can be improved at finite affinity.
+
+\subsection{A single Hermitian level excludes the endpoint}
+Suppose $m\ge3$ and a two-leaf competitor realizes $K\ge K_m$.
+Write $c=\coth(A/2)$, $\Lambda=\coth(A/4)$ and retain $R,b,y$
+from~\eqref{centeredroot}. We will evaluate the full spectrum
+at just one angle. The tilt is close to the middle of the
+allowed levels. This choice makes three strict comparisons hold
+at once, even at arbitrarily large finite affinity.
+
+\paragraph{The angle.}
+The fixed-affinity ceiling of~\cite{trees} requires
+$\coth(A/(2n))^2<1+(2F+F^2)/3$ since $n=m+1$. Thus
+$\rho=e^{-A/n}<(2F+F^2)/12$. For $m\ge4$ this is at
+most $3F/16$. For $m=3$ the bound on $\coth(A/(2n))$
+directly gives $\rho<.0576$.
+Set
+\[
+       u=128(c-1)=\frac{256\rho^n}{1-\rho^n},\qquad
+       0<u<
+       \begin{cases}
+        .00282,&m=3,\\
+        257(3F/16)^5<.00006,&m\ge4.
+       \end{cases}
+\]
+There is an angle with $\lambda_\phi=1+u$, since
+$\Lambda=c+\sqrt{c^2-1}>1+u$ and the other endpoint is
+$1/\Lambda<1$.
+
+Let $M=m(1+R)$ and use the centered entries
+\[
+        H_i=1-MY_i,\qquad X_i=1-Mx_i\quad(i=1,2\text{ for }X_i).
+\]
+Every $H_i<1$, and $-R<X_i<1$ by Lemma~\ref{slow}. Centering
+the moments at the new scale gives
+\begin{align}
+ \sum H_i^j&=2+(-y)^j+\sum X_i^j-2b^j+\delta_j,
+                        &&j=2,3,\label{h23}\\
+ \sum H_i^4&\ge 2+y^4+\sum X_i^4-2b^4+\delta_4.\label{h4}
+\end{align}
+Here $\delta_j$ is the value at the chosen angle minus the mean
+of $\sum H_i^j$. The non-strict comparison in~\eqref{h4} follows
+from $K\ge K_m$ because the first three powers coincide with
+the reference and the fourth coefficient increases with $K$.
+The key strict inequalities are
+\begin{equation}\label{anglebounds}
+  0<\delta_2,\qquad
+  \delta_4>\tfrac32\delta_2,\qquad -\delta_3>\tfrac32\delta_2,
+  \quad\delta_2-\delta_3<
+  \begin{cases}.12,&m=3,\\ .01,&m\ge4.\end{cases}
+\end{equation}
+
+\paragraph{Verification of the angle inequalities.}
+Put $\alpha=1/128$, $w=Fr_m$ and $B_1=-1$. For $j=2,3,4$ set
+\[
+ B_j=u^{-1}\sum_{i=1}^j\binom ji F^{j-i}(-1)^i(p_i-P_i)
+\]
+using~\eqref{pangle}. The centered errors are
+\begin{align*}
+ \delta_2/(uM^2)&=B_2+2w,\\
+ -\delta_3/(uM^3)&=-B_3+3w B_2+3w^2,\\
+ \delta_4/(uM^4)&=B_4-4w B_3+6w^2 B_2+4w^3 .
+\end{align*}
+Substitute $c=1+\alpha u$ and $\lambda=1+u$ to obtain
+\begin{align*}
+ B_2&=1-F-\alpha+(1-\alpha)u,\\
+ -B_3&\ge(1-F)(1-2F-3\alpha)/2,\\
+ B_4&\ge(1-F)\big[(1-2F)(1-3F)-\alpha(7-11F)\big]/6.
+\end{align*}
+In the last two lines the omitted terms are nonnegative on
+$0<F\le1/3$, $K\ge F^2$. More explicitly the extra terms in
+$-B_3$ are
+$[3(1-F)/2-\alpha(3-3F/2)]u+(1-3\alpha/2)u^2$.
+Those in $B_4$ are
+\begin{align*}
+ &\frac{F(K-F^2)}6+
+ \left[\frac{7-18F+11F^2}{6}
+    -\frac{\alpha(25-36F+11F^2)}6+\frac{\alpha^2}{2}\right]u\\
+ &\qquad +(2-2F-5\alpha+3\alpha F+\alpha^2)u^2
+ +(1-2\alpha+\alpha^2/2)u^3 .
+\end{align*}
+At $m=3$, $4.206<M<4.212$, $.0955<w<.096$,
+$.658<B_2<.662$, $.103<-B_3<.107$ and $B_4>-.003$.
+The displayed expressions give~\eqref{anglebounds} and
+$-\delta_3<1.7\delta_2$ by direct substitution. For $m\ge4$
+we have $B_2+2w<1$, $-B_3<.501$, $0<w<.056$ and
+$uM^3<.008$, giving the last bound in~\eqref{anglebounds}.
+
+For $m=4$ use $M>5.128$, $.054<w<.056$ and $.742<B_2<.743$
+in the displayed expressions. For $m\ge5$,
+$M>5.92$, $M^2w=(1+R)U>.92$, $2w/B_2<.10$ and
+$-B_3/B_2>.288$. Thus
+\[
+ \frac{-\delta_3}{\delta_2}>
+ \frac{5.92\cdot .288}{1.10},\qquad
+ \frac{\delta_4}{\delta_2}>
+ \frac{5.92^2(.24-7\alpha)/6+4\cdot .92\cdot .288}{1.10}.
+\]
+Both ratios exceed $3/2$.
+
+\subsection{Two incompatible moment bounds}\label{sec:incompatible}
+Write
+\[
+ s=X_1^2+X_2^2,\quad e=s-2b^2,\quad
+ v=\sum_{H_i<0} H_i^2,\quad v_0=y^2,\quad l=v-v_0.
+\]
+
+Write $V^2=\sum_{H_i<0} H_i^4$, with $V\ge0$. We need both
+the squared mass $v$ and the fourth sum of these entries.
+In particular $V\le v$. Their cost in $\sum H_i^2(1-H_i)$
+is at least $V+V^{3/2}$ by the monotonicity of the unnormalized
+sequence norms. Hence
+\begin{equation}\label{vraw}
+ V+V^{3/2}\le y^2+y^3-2b^2(1-b)
+              +\sum X_i^2(1-X_i)+\delta_2-\delta_3 .
+\end{equation}
+For $m=3$ the first three terms together are below $.686$,
+and $X_i^2(1-X_i)\le .404^2(1+.404)$. Thus $V<.7$.
+For $m\ge4$ use $X_i^2(1-X_i)\le4/27$ and
+$2b^2(1-b)>.27$ to get $V<v_0+.04$.
+
+On the nonnegative entries $H_i^4\le H_i^2$. Substituting
+\eqref{h23}--\eqref{h4} and $\sum X_i^4\ge s^2/2$ gives
+\begin{align}
+ 0<\delta_4-\delta_2
+    &\le -(2b^2-1)e-e^2/2+V^2-v_0^2-l,\label{second}\\
+ v&<v_0-v_0^2+V^2+(2b^2-1)^2/2<.75.\nonumber
+\end{align}
+Indeed for $m=3$ the last upper bound is at most
+$.25+.49+.003$. For $m\ge4$ it is below $v_0+.06$, which
+also gives $v+v_0<1$ in that case.
+
+Put $G(v)=v^{3/2}+v^2$ and let $g$ be its secant slope between
+$v$ and $v_0$ (the derivative for equality). Then
+$.61<y+y^2\le g<2.8$ by convexity and $v,v_0<.75$.
+For $H_i\ge0$ one has $H_i^4\le H_i^3$, and the negative
+entries contribute at most $G(v)$ to the difference of fourth
+and third sums. Hence~\eqref{h23}--\eqref{h4} imply
+\begin{equation}\label{linbound}
+  3\delta_2<\delta_4-\delta_3
+   \le P e+g l,\qquad P=3b/2-2b^2,\quad -.04<P<.028.
+\end{equation}
+Here we used
+$X^3-X^4\le b^3-b^4+P(X^2-b^2)$. The gap is
+$(X-b)^2[X^2+(2b-1)X+b^2-b/2]$, nonnegative for the
+range of $b$ above.
+
+
+\paragraph{First possibility, $e\ge0$.}
+The last three terms $V^2-v_0^2-l$ in~\eqref{second} are at
+most $-(1-v-v_0)l$. If $l<0$,~\eqref{linbound} implies
+$-l<.05e$, too small to offset $2b^2-1>.068$ in~\eqref{second}.
+For $l\ge0$ we are done when $v+v_0\le1$. Only $m=3$ with
+$l\ge0$ remains.
+
+In this case if either $X_i<0$, its square is at most $.404^2$
+and $s\ge2b^2$. The estimate $\sum X_i^4\ge s^2/2$ can then
+be improved by at least $(2b^2-2\cdot .404^2)^2/2>.25$.
+But $V^2\le v$ and $v_0-v_0^2\le.25$, giving a contradiction
+in~\eqref{second}. For two nonnegative $X_i$,
+\[
+ \sum X_i^2(1-X_i)\le s-s^{3/2}/\sqrt2\le 2b^2(1-b)
+\]
+by convexity and $s\ge2b^2>8/9$. If $V\le v_0$ then~\eqref{second}
+already fails. Otherwise~\eqref{vraw} gives
+$V-v_0\le(\delta_2-\delta_3)/2$ by differentiating $V+V^{3/2}$
+at $v_0$. Hence $V< v_0+.06$ and
+\[
+ V^2-v_0^2-l\le(V-v_0)(V+v_0-1)
+       <.18(\delta_2-\delta_3)/2<.5\delta_2.
+\]
+This contradicts~\eqref{anglebounds} and~\eqref{second}.
+
+\paragraph{Second possibility, $e<0$.}
+For numbers in $[0,1]$ with sum $A$ their squared sum is at
+most $1+(A-1)^2$. For $1<A<2$ move mass to an endpoint
+of each pair until at most one entry is interior. For other
+$A$ the bound follows from the sum itself. Apply this to the
+nonnegative entries squared, whose sum is $2+e-l+\delta_2$.
+Put $J=e-2(l-\delta_2)$. The resulting fourth-moment inequality
+after expansion is
+\[
+ 0<\delta_4-2v\delta_2+\delta_2^2
+  \le \tfrac12 J[J+2(1-v_0)]+(1-2b^2+v_0)e .
+\]
+The left side is positive since $\delta_4>1.5\delta_2$ and
+$v<.75$. Also $1-2b^2+v_0=\sigma U^2>0$.
+
+If $J\le-2(1-v_0)$, the nonnegative squared mass is at most
+$1+v_0+e/2$, so the corresponding fourth sum is bounded by
+$1+(v_0+e/2)^2$ (use one if the mass is below one).
+Using $V^2$ on the remaining entries gives
+\[
+ 0<\delta_4\le V^2-1-(2b^2-v_0)e-e^2/4 .
+\]
+For $m=3$ the right side is at most $.49-1+(2b^2-v_0)^2<0$.
+For $m\ge4$ it is maximized in $-2b^2\le e\le0$ at the left
+endpoint since $b^2>v_0$. The upper bound
+$(v_0+.04)^2-1+3b^4-2b^2v_0$ is negative even at $b=.775$,
+$v_0=.43^2$, where it is largest.
+Thus $J>0$, giving $l<e/2+\delta_2$. But then
+\[
+     P e+g l<(P+g/2)e+g\delta_2<2.8\delta_2 ,
+\]
+contradicting~\eqref{linbound}. This proves Theorem~\ref{transition}.
+
+\newpage\thispagestyle{firstpage}
+\subsection{A quartic and diminishing increments}\label{sec:concavity}
+The coefficient $6D_m$ in Figure 4(a) increases with $m\ge3$.
+Its successive increments strictly decrease. This statement
+concerns the coefficient of $F^3$ in~\eqref{jumpthreshold}.
+
+Indeed, let $m\ge3$ be real. With $r$ as in~\eqref{endpoint}
+at $p=1$, divide $G^2-36V^3$ above by $-m^2r^2/2$ to obtain
+\begin{align*}
+ 0={}&(m-2)(m-1)^2(m+1)r^4+6(m-2)(m^2-1)r^3\\
+     &+6(2m^2-5)r^2+36r-18.
+\end{align*}
+There is exactly one positive root. It lies below $1/2$ and
+depends smoothly on $m$. With $W=(m-1)r+2$, set
+\[
+ z=\frac{r(m-1)((m-2)r+3)}{3W},\qquad
+ d=\frac{(m^2-1)r^2+3mr+3}{3W}.
+\]
+These satisfy~\eqref{endpoint} by substitution. At each integer
+they recover the isolated endpoint by the formulas for $d,t=-z$
+above. Also $d-z-r=(1-r)/W>0$ and $z/r>(m-1)/3$.
+
+Write $D=1+mr^4+z^4-2d^4$. Differentiating the three
+constraints gives, for every quadratic or lower polynomial $P$,
+\[
+   m r'P(r)-z'P(-z)-2d'P(d)=-\int_0^r P(x)\,\dd x.
+\]
+Subtracting the interpolant of $4x^3$ at $r,-z,d$ gives
+\[
+ D'=4\int_0^r (x-r)(x+z)(x-d)\,\dd x>0 .
+\]
+Apply the same identity to the three quadratic products
+obtained by omitting one factor from this integrand. Thus
+\begin{align*}
+ D''/4={}&-m(r+z)(d-r)(r')^2+(r+z)(d+z)(z')^2\\
+         &-2(d-r)(d+z)(d')^2,\\
+ -mr'={}&\frac{rJ}{(r+z)(d-r)},\qquad
+ z'=\frac{r^2(d-r/3)}{2(r+z)(d+z)},\\
+ J={}&dz+(d-z)r/2-r^2/3.
+\end{align*}
+The first negative term outweighs the positive term. In fact
+\[
+ \frac{J}{d-r/3}> z+\frac r4 >
+ r\left(\frac{m-1}{3}+\frac14\right)>\frac{r\sqrt m}{2}.
+\]
+For the first step use $3d-z-2r>2d-r$ and $d>r$.
+For the last, $(4m-1)^2>36m$ for $m\ge3$. Hence $D''<0$,
+proving both assertions.

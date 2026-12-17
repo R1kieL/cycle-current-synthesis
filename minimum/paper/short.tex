@@ -1,0 +1,344 @@
+\newpage\thispagestyle{firstpage}\section{An exception for three ring sites}\label{sec:two}
+The index $m=2$ in~\eqref{recfamily} has a different
+mechanism. At $F=1/2,S=1/4$ the largest $K$ approached with
+two leaves is raised by allowing reverse motion. We find a
+critical affinity by making two different spectral levels
+simultaneously tangent. We need the full finite-rate constraint
+to prove that this gives the global threshold.
+
+\begin{theorem}[Exceptional threshold]\label{exc}
+Let $F=1/2$, $S=1/4$ and $K\ge1/4$. The minimum total is
+five for $K<K_{\rm e}$ and six for $K\ge K_{\rm e}$. The
+threshold is the unique root in $(1/4,7/20)$ of
+\begin{align*}
+ 4096K^6+7\,366\,656K^5&-1\,557\,057\,792K^4
+                         +10\,867\,450\,624K^3\\
+ &-165\,069\,540\,624K^2-80\,044\,676\,376K
+                         +46\,364\,182\,849=0.
+\end{align*}
+It lies strictly between $.34250225084898$ and $.34250225084899$.
+In particular $K=.34$ is attained with five states, although
+a strictly forward ring of three sites and two leaves cannot
+realize this value.
+\end{theorem}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=\linewidth]{figures/levels.pdf}
+\figcap{5}{\textbf{Finite driving increases the accessible range.}
+The two cubics in~\eqref{smallcubic} have distinct double roots
+at the endpoint. The open circles mark excluded upper limits for
+a three-site ring with two leaves. The point at $.34$ is attainable
+with both directions open.}
+\end{minipage}\par\smallskip
+
+\subsection{The two levels}
+By~\eqref{jumpcost} the smaller total requires three ring sites
+with two leaves at different sites. Write
+\[
+ t=\coth(A/4),\quad c=\coth(A/2),\quad h=c-1=\frac{(t-1)^2}{2t},
+ \quad a=\tfrac12+h,\quad D=(K-1/4)/6 .
+\]
+The third-ratio ceiling gives $e^{-A/3}<.087$, hence
+$1<t<1.053$. Use $Z=2Y$ for full spectral reciprocals and
+$x_1,x_2$ for twice the mean return times. Lemma~\ref{slow}
+gives $0<x_i<1$. Write $s=x_1+x_2$, $p=x_1 x_2$.
+
+The scaled discriminant $\Phi(z)=\sqrt{c^2-1}\,d(2z)$
+of~\eqref{disc} has the expansion
+\[
+ \Phi(z)=c+2\left[z+a z^2-h z^3+(5h/4-D)z^4\right]+O(z^5).
+\]
+Its product with $(1+x_1z)(1+x_2z)$ is a polynomial of
+degree five. The top two coefficients, in increasing order, are
+\[
+       2L=2[ap+h(5/4-s)-D]>0,\qquad 2\tau>0.
+\]
+Their positivity follows by expanding the characteristic
+polynomial of the irreducible generator at zero field. All
+nonzero eigenvalues have negative real part, so real factors
+and conjugate pairs give positive coefficients after the zero
+factor is removed.
+
+At the two Hermitian levels of~\eqref{disc} let $\lambda=t$
+for the plus level and $\lambda=1/t$ for the minus level.
+Substitute $z=-1/Z$ in the numerator of
+$\Phi(z)-c+1/\lambda$. The resulting monic polynomial,
+after clearing the powers of $Z$, is $2\lambda Z R_\lambda(Z)$,
+where
+\begin{align}
+ Q_\lambda(Z)&=a-Z+Z^2/(2\lambda),\nonumber\\
+ R_\lambda(Z)&=(Z^2-sZ+p)Q_\lambda(Z)
+        +h(Z-s+5/4)-D-\tau/Z .\label{twolevels}
+\end{align}
+All five roots are positive and real at each level.
+
+\paragraph{A reference pair of cubics.}
+For comparison set $x_1=x_2=r$, $\tau=L=0$, so
+$D=d_t(r):=ar^2+h(5/4-2r)$. Then $2\lambda R_\lambda(Z)/Z$
+is the cubic
+\begin{equation}\label{smallcubic}
+ P_\lambda(Z)= Z^3-2(r+\lambda)Z^2+
+     [r^2+2\lambda(2r+a)]Z-2\lambda(r^2+2ar-h).
+\end{equation}
+Let $r_*$ be the root in $(.1697091,.1697092)$ of
+\[
+ r^6-2r^5-r^4+40r^3-145r^2-6r+5=0.
+\]
+The signs at the endpoints and the negative derivative isolate
+the root. Set
+\begin{align*}
+ c_*&=\left.\frac{r^4-2r^3-12r^2+32r-17}
+                    {2(r^4-r^3-12r^2+20r-9)}\right|_{r=r_*},
+ \qquad t_*=c_*+\sqrt{c_*^2-1},\\
+ D_*&=d_{t_*}(r_*),\qquad K_{\rm e}=1/4+6D_* .
+\end{align*}
+Both cubic discriminants vanish here. To verify this, reduce
+the discriminant of $P_t$ modulo $t^2-2c_*t+1$, then reduce
+the numerators of both coefficients modulo the sextic in $r$.
+Both remainders are zero. The polynomial in Theorem~\ref{exc}
+is checked by the same substitution, with a single root in
+the indicated interval by Sturm counting.
+
+We have $1.04761<t_*<1.04762$ and $.0154170<D_*<.0154171$.
+The roots of the two cubics have the following enclosures.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Level & Double root & Simple root\\\midrule
+$t_*$ & $u_*\in(.5625,.5626)$ & $(1.309,1.31)$\\
+$1/t_*$ & $v_*\in(.8809,.8811)$ & $(.486,.487)$\\\bottomrule
+\end{tabular}
+\end{center}
+Use $(9C-AB)/(2(A^2-3B))$ for the repeated root of
+$Z^3+AZ^2+BZ+C$. The denominator is separated from zero.
+All the polynomial and interval checks in this section are
+included in \texttt{short\_check.py}.
+
+\subsection{Exclusion at and above the endpoint}
+Suppose $D\ge D_*$. For each $1\le t\le1.053$ take the
+positive solution $r=r(t)$ of $d_t(r)=D_*$. It satisfies
+\begin{equation}\label{rderiv}
+ .168<r<.176,\quad
+ r'=-\frac{h'(r^2-2r+5/4)}{2(ar-h)},\qquad -.29<r'\le0,\quad r''<0 .
+\end{equation}
+The interval follows by evaluating $d_t$ at the two endpoints.
+The derivative bound uses $h'=(1-t^{-2})/2$ and $h''=t^{-3}$.
+The second derivative sign follows by another differentiation,
+since the mixed derivative of $d_t$ is nonpositive here.
+Use $R_\lambda^0$ for~\eqref{twolevels} at $s=2r,p=r^2,D=D_*$
+and $\tau=0$. From $L>0$ and $s\ge2\sqrt p$ one has
+$p>r^2$ and $s>2r$.
+
+\paragraph{The plus level.}
+There must be a root $Z$ with $\max x_i<Z<1$ and $Q_t(Z)>0$.
+Indeed the second largest root is at least $\min x_i$ by
+interlacing with the two leaf sites. On $[1,\infty)$ there is
+exactly one root. From one to the larger zero of $Q_t$ the
+expression~\eqref{twolevels} is strictly negative, and beyond
+that zero it increases strictly to infinity. Here $Q_t(1)<0$,
+the larger zero is below $1.5$ and $h<.00134$.
+Between the poles the product term is nonpositive unless
+$Q_t<0$. In that case $Z>.7$, and the positive contribution is
+at most $.21\cdot .027$ since
+$|(Z-x_1)(Z-x_2)|\le Z(1-Z)$ and $Q_t>-.027$.
+Even adding $2.75h$ gives less than $D_*$. This proves the
+root assertion. At this root, by $p\le s^2/4$,
+\begin{equation}\label{buy}
+  R_t^0(Z)\ge
+   \big[(Z-r-\Delta s/4)Q_t(Z)+h\big]\Delta s+
+           \Delta D+\tau/Z>0 ,
+\end{equation}
+where $\Delta s=s-2r>0$, $\Delta D=D-D_*\ge0$ and
+$\Delta s\le2(Z-r)$.
+
+We claim this forces $t>t_*$. At $t=1$, $r=\sqrt{2D_*}>.175$,
+and $R_1^0(Z)\le (1-r)^4/32-D_*<0$ on $[r,1]$. At $t=t_*$
+the double root and the simple root above one give
+$R_{t_*}^0\le0$ there. For fixed $Z\in[r(t),1]$ the second
+$t$ derivative is strictly positive wherever $Q_t\ge0$.
+In fact differentiating $(Z-r)^2 Q_t+h(Z-2r+5/4)-D_*$
+twice and retaining only a positive term and the potentially
+negative one gives a lower bound
+\[
+   1.074/(1.053)^3-4\cdot .832\cdot .29/2>0 .
+\]
+At the auxiliary boundaries $Z=r(t)$ or $Q_t=0$ the cost
+difference is strictly negative. Convexity on each intervening
+interval proves the claim.
+
+For purely forward ring motion the five reciprocals come
+from the linear plain factor and two quadratic leaf numerators.
+Each leaf pole is straddled by its two numerator positions.
+The bound $x_i<1$ still holds. After removing the other leaf
+factor and the plain length the remaining leaf has a positive
+zero atom and one positive atom, giving the strict order-three
+tests in the proof of Lemma~\ref{slow}. At $t=1$ the same
+argument, now with $r=\sqrt{2D}$, requires for $D>0$
+\[
+ (1-\sqrt{2D})^4/32>D,\qquad
+ K<1/4+3(3-2\sqrt2)^2=.3383117545\ldots .
+\]
+Indeed $s\ge2\sqrt p>2r$ implies $r<1$. The endpoint is
+approached by the construction in Section~\ref{sec:jump} with
+$r_2=\sqrt2-1$, $d_2=2r_2$, $z_2=3-2\sqrt2$.
+
+
+\paragraph{The minus level uses the same poles.}
+For $t_*<t<1.053$ the positive value in~\eqref{buy} forces
+$.5<Z<.63$. Indeed the plus cubic in~\eqref{smallcubic}
+with $r=r(t)$ is negative at $.5$ and $.63$, with derivatives
+positive and negative, respectively. Its final increasing
+piece stays negative up to one. The endpoint signs follow
+from the preceding convexity comparison at $t_*$ and $1.053$.
+Throughout this short $t$ interval $.168<r<.17$. For
+$.5\le Z\le.63$ and $.75\le V\le1$ we use
+\begin{align}
+ \partial_t R_t^0(Z)&<.095,\quad
+          (Z-r-.01)Q_t(Z)+h>.026,\quad (Z-r)Q_t(Z)>.026,\label{plusbound}\\
+ \partial_t R_{1/t}^0(V)&>.18,\quad VQ_{1/t}(V)+h<.04.\label{minusbound}
+\end{align}
+The derivatives here include the variation of $r$. For a short
+rational verification use $1.0476\le t\le1.053$, the stated
+enclosure of $r$, and~\eqref{rderiv}. Split each $Z$ or $V$
+interval into pieces of length $.001$ and use ordinary interval
+operations in
+\[
+ \partial_t R_\lambda^0(Z)=(Z-r)^2\partial_t Q_\lambda(Z)
+    +h'(Z-2r+5/4)-2r'[(Z-r)Q_\lambda(Z)+h].
+\]
+There are 380 pieces in the two rows together.
+
+First use $\Delta s\le2(Z-r)$ in~\eqref{buy}. By~\eqref{plusbound}
+this gives $\Delta s<2\cdot .095(t-t_*)/.026<.04$. Reinsert
+this improvement to obtain
+\begin{equation}\label{payment}
+      .026\Delta s+\Delta D+\tau/Z<.095(t-t_*).
+\end{equation}
+At the minus level the largest root is greater than $.75$.
+The sum of squares divided by the sum gives the lower bound
+\[
+  \frac{2/t+2(t^{-2}-1)+s^2-2p}{s+2/t}>.75
+\]
+since $.336<s<.38$ and $s^2-2p\ge s^2/2$.
+But on $[.75,1]$ the reference $R_{1/t}^0(V)$ begins at a
+nonnegative value for $t=t_*$ by the minus cubic. Since
+$Q_{1/t}>0$ and $p>r^2$,~\eqref{minusbound} gives
+\begin{align*}
+ R_{1/t}(V)
+    &\ge R_{1/t}^0(V)-.04\Delta s-\Delta D-\tau/V\\
+    &>\bigl(.18-.095\cdot .04/.026\bigr)(t-t_*)>0 .
+\end{align*}
+Here~\eqref{payment} applies because $V>Z$. Above one the
+minus expression increases strictly. There can be no such
+largest root. This proves the exclusion.
+
+\subsection{Building the five-state network}
+We now realize the whole missing interval above the forward
+construction. Take $t_*-.01\le t<t_*$ and set
+\begin{equation}\label{pathshort}
+   r=r_*+(t-t_*)/2,\qquad D=d_t(r),\qquad K=1/4+6D .
+\end{equation}
+The cost $D$ increases strictly with $t$ and the resulting
+range of $K$ starts below $.336$, overlapping the first
+construction in Section~\ref{sec:jump}. Use $s=2r,p=r^2$
+and $L=\tau=0$. Along~\eqref{pathshort} the functions
+$R_t(u_*)$ and $R_{1/t}(v_*)$ have respectively negative
+and positive derivatives. Each vanishes at $t_*$.
+These signs follow by splitting the $t$ interval into ten
+equal parts and using $r'=1/2$ and
+$D'=h'(r^2-2r+5/4)+ar-h$ in~\eqref{twolevels}.
+Thus we have roots $r<u_+<u_*<v_*<u_-$ at the plus and
+minus levels. They can be chosen simple. The plus cubic is
+negative at $r$, positive at $u_*$ and negative at one.
+The minus cubic changes sign beyond $v_*$ and cannot have
+a triple root there since the average root is below $v_*$.
+
+\paragraph{An inverse construction with two equal leaves.}
+Use $\Phi(z)$ with the four prescribed nonconstant coefficients
+and denominator $(1+rz)^2$. The numerator has degree three
+because $L=0$. Put $\mathcal D=\Phi/\sqrt{c^2-1}$, so
+$\mathcal D(-1/u_\pm)=\pm1$. Choose $d_0,B>0$ by
+\[
+ d_0+B=1/(u_+-r),\qquad d_0-B=1/(u_--r),\qquad
+ D_g(z)=d_0+\frac{z}{1+rz}.
+\]
+Then for some $w,C>0$,
+\begin{equation}\label{shortinverse}
+ \frac{\mathcal D(z)+D_g(z)/B}{D_g(z)^2-B^2}
+                   =\frac{w+z}{2BC^2}.
+\end{equation}
+Indeed the proposed poles at $-1/u_\pm$ cancel, as does the
+denominator at the leaf pole after multiplying top and bottom
+by $(1+rz)^2$. The function is affine with positive value at
+zero and positive slope. The latter follows from $d_0>B$
+and the positive cubic coefficient $2(r^2+2ar-h)$ of the
+numerator of $\Phi$.
+
+Take a symmetric triangle with diagonal $D_g,D_g,w+z$,
+coupling $-B$ between the first two sites and $-C$ on both
+other edges. Give one edge conjugate phases $e^{\pm i\phi}$
+in its two entries. By~\eqref{shortinverse} the determinant
+is $2BC^2[\mathcal D(z)-\cos\phi]$. Each occurrence of
+$z/(1+rz)$ comes from a leaf of diagonal $1/r+z$, coupling
+$-1/r$, and the additional parent diagonal $1/r$. At this
+stage the two parents have zero coefficient of $z$.
+
+\paragraph{Restoring finite rates.}
+At fixed $c$ allow the four nonconstant coefficients of $\Phi$
+to vary near their target. The coefficient of $z^4$ in
+$(1+rz)^2\Phi$ fixes $r$ smoothly, with derivative
+$4(ar-h)>0$ in $r$ at the reference point.
+The chosen roots are simple, so the reconstruction through
+\eqref{shortinverse} is a smooth local right inverse. Add
+$\epsilon z$ to both parent diagonals. The implicit function
+theorem restores the same four coefficients for all small
+positive $\epsilon$. The constant remains fixed.
+
+After this perturbation write the full matrix as a pencil
+$H+zM$ with $M$ positive diagonal. Replace the conjugate
+phases by the real factors $e^{\pm A/2}$. The resulting
+matrix at zero has a null vector and its negative after row
+scaling by $M^{-1}$ has no positive real eigenvalue. Indeed
+the phase-zero symmetric matrix is positive definite at zero
+by $d_0>B$ and $\mathcal D(0)=\cosh(A/2)>1$. Its Schur
+complement on the triangle increases strictly with $z>0$,
+so the perturbed discriminant exceeds $\mathcal D(0)$ there.
+Perron--Frobenius gives a strictly positive null vector.
+Diagonal similarity by this vector turns $-M^{-1}H$ into
+a row generator with positive finite rates. Its inverse series
+agrees with $B_{\rm target}(2z)$ through the required order.
+Multiplying the rates by two restores unit mean. This completes
+Theorem~\ref{exc}.
+
+\newpage
+\subsection{An exact witness with moderate rates}\label{sec:moderate}
+For $K=17/50$ a second construction keeps every transition
+rate between $1/5$ and $600$ in the unit-current normalization.
+Use the parametrization of~\eqref{flux} with
+\[
+ (q_1,q_2,q_3)=(1/10,1/14,1/14),\qquad
+ (p_1,p_2,p_3)=(p,p,1-2p).
+\]
+Give the first two sites identical leaves of mass $h_0$ and
+return time $x$. In this calculation the unscaled coefficients
+of~\eqref{levels} and three constants of the transfer product are
+\begin{align*}
+ (A_2,A_3,A_4)&=(1963/7836,-1/3918,-5377/3134400),\\
+ (J,L,V)&=(585/653,1807/1959,507/653).
+\end{align*}
+Put $w=1-2p$. Matching orders two and three in~\eqref{terminal}
+fixes $H=h_0x$ and $x$,
+\[
+ H=(Jp^2+2Lpw-A_2)/2,\qquad
+ x=Jp+Lw+(A_3-Vp^2w)/(2H).
+\]
+Choose the unique $p\in(.31075,.31076)$ satisfying
+\[
+  2H\left[x(Vp^2w-A_3)+JH^2-2HVpw-A_4\right]=0 .
+\]
+The left side is a polynomial of degree six, positive and
+negative at the respective ends with one root by Sturm counting.
+Throughout this interval $.0869<x<.0873$ and
+$.303<h_0<.305$, so $p-h_0>.0059$. Equation~\eqref{flux}
+now gives the stated rate bounds. As a second check,
+\texttt{short\_check.py} reduces the entire five-state tilted
+determinant through order four modulo this polynomial.

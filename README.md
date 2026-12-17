@@ -1,8 +1,31 @@
 # Current cumulants on a cycle with trees
 
-*Exact inference of ring length and affinity*
+[Release v0.2](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.2) · [Complete source and PDFs](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/cycle-current-synthesis.zip) · [Checksums](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/SHA256SUMS) · [![Reproduce papers](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-[Download the paper](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.1/synthesis.pdf) · [Release and checksums](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.1) · [Tagged source](https://github.com/R1kieL/cycle-current-synthesis/tree/v0.1) · [![Reproduce paper](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/cycle-current-synthesis/actions/workflows/reproduce.yml?query=branch%3Amain)
+How much of a hidden network can be inferred from a current measured on one edge? The answer depends on whether the goal is the shortest ring, the fewest attachment sites or the smallest complete network.
+
+| Working manuscript | Main question | Reproduction |
+| --- | --- | --- |
+| [Counting hidden states from a winding current](minimum/output/pdf/minimum.pdf) · 44 pages | How many states in total are required when the positive affinity is free? | [Examples and checks](minimum/README.md) · [PDF download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/minimum.pdf) |
+| [Current cumulants on a cycle with trees](output/pdf/synthesis.pdf) · 33 pages | Which cumulants are attainable at a prescribed ring length and affinity? | [Original v0.1](https://github.com/R1kieL/cycle-current-synthesis/releases/tag/v0.1) · [PDF download](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.2/synthesis.pdf) |
+
+## Counting all states
+
+At $(F,S,K)=(1/4,1/100,-3/20)$ the shortest ring has 42 sites and needs at least 29 additional states. The smallest network has **58 states** with 46 on the ring and 12 leaves. For four cumulants, polynomial tests of degree at most six decide how many ring sites must allow excursions. Three consecutive candidate totals remain. The final tests may be expensive and a timeout returns bounds.
+
+The [second paper](minimum/paper/minimum.tex) also gives sharp worst-case counts at every finite order and an exact threshold for the cost of one further hidden state. For three ring sites, allowing finite reverse rates raises this threshold above the forward limit.
+
+~~~shell
+cd minimum
+python -m pip install -r requirements.txt
+python -B counts.py --periods 1/4 1/100 -3/20
+python -B verify.py --all
+cd ..
+~~~
+
+See the [full instructions](minimum/README.md) to rebuild the second manuscript. The remainder of this page covers the original paper and its examples. The first manuscript and its code are unchanged from v0.1.
+
+## Exact inference of ring length and affinity
 
 [Working paper, 33 pages](output/pdf/synthesis.pdf) · [LaTeX](paper/synthesis.tex) · [Inverse problem](cycle.py) · [State counts](budget.py) · [Checks](verify.py)
 
@@ -10,7 +33,7 @@ A finite, time-homogeneous Markov network has one ring of $n\ge2$ sites, with ar
 
 Here $C_j$ are long-time current cumulants per unit time. The data list starts with $F=C_2/C_1$, $S=C_3/C_1$, $K=C_4/C_2$ and continues with $C_5/C_1,C_6/C_2,\ldots$. The mean sets the time unit. These ratios differ from standardized moments.
 
-## Read the results
+### Guide to the first paper
 
 - **Pages 1–5.** A necessary and sufficient test for a finite list at fixed ring length and affinity. The inverse of the current generating function gives a truncated moment problem with a required mass at zero. Positive semidefiniteness alone can fail.
 - **Pages 6–12.** A phase bound from eigenvalue interlacing gives necessity. Identical side paths at the ring sites give sufficiency. At singular feasible data the ring rates and the local responses are fixed.
@@ -95,7 +118,7 @@ python -B rare.py
 
 The code constructs two 721-state networks with identical graph, ring rates, $C_1=1$, $F=1/4$ and $S=0$. The respective $K$ values are $-9/50$ and $1$. The implied minimum ring lengths at free affinity are 103 and five, even though the two actual ring lengths are both 103. Over $10^{12}$ time units the total variation distance between the stationary marked records is below $6\times10^{-10}$ by an exact coupling bound. Direct generator derivatives verify the population values. The construction uses very rare, very slow excursions. This is a worst-case example with unrestricted rates.
 
-## Reproduction
+## Reproduction of the first paper
 
 ~~~shell
 python -B verify.py
@@ -125,8 +148,8 @@ The paper assumes exact stationary long-time ratios. A deterministic tolerance b
 
 For the second-order context see [Barato and Seifert (2015)](https://doi.org/10.1021/acs.jpcb.5b01918) and [Pietzonka, Barato and Seifert (2016)](https://doi.org/10.1088/1751-8113/49/34/34LT01). The bare-ring problem is discussed by [Ptaszyński (2022)](https://doi.org/10.1103/PhysRevE.106.024119). The manuscript gives the full references and distinguishes these settings.
 
-Unsigned working manuscript. AI assistance covered the derivation, writing, code and checks. Independent human peer review and formal proof verification remain outstanding. No global priority claim is made. See the [companion bare-ring manuscript](https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/boundary/output/pdf/region.pdf) for the exact region without side branches.
+Both working manuscripts are unsigned. AI assistance covered the derivation, writing, code and checks. Independent human peer review and formal proof verification remain outstanding. No global priority claim is made. See the [companion bare-ring manuscript](https://github.com/R1kieL/ring-winding-cumulants/blob/v0.2/boundary/output/pdf/region.pdf) for the exact region without side branches.
 
 ## Citation and licensing
 
-Use the [title-first paper citation](CITATION.bib) for the manuscript and the [software citation](CITATION.cff) for the code. The manuscript, LaTeX source, original figures and documentation use CC BY 4.0 with attribution to R1kieL. The Python code and workflow use MIT. [Full terms](LICENSE) · [Research portfolio](https://github.com/R1kieL)
+Use the [title-first paper citations](CITATION.bib) for the manuscripts and the [software citation](CITATION.cff) for the code. The manuscripts, LaTeX sources, original figures and documentation use CC BY 4.0 with attribution to R1kieL. The Python code and workflow use MIT. [Full terms](LICENSE) · [Research portfolio](https://github.com/R1kieL)
