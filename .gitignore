@@ -1,0 +1,17 @@
+/tmp/
+/references/
+/RESEARCH_MEMORY.md
+/SESSION_NOTES.md
+/SESSION_ARCHIVE.md
+/.venv/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+/output/*.zip
