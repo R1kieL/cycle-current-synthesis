@@ -1,10 +1,10 @@
 # Can different networks look identical?
 
-[Illustrated guide, p. 4](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/topology.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
+[Interactive guide](https://r1kiel.github.io/cycle-current-synthesis/#4) · [PDF, p. 4](output/pdf/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.2/topology.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
 
 ![The two observed channels have the same stationary record law. A sample is shown between the two graphs.](networks.png)
 
-**Yes, even if the entire probability law of the record is given.** In these examples each jump has a positive reverse rate. Only the orange channel is visible. The two networks give the same statistics of crossing times and directions in every stationary window. The sample in the middle is illustrative. Two separate experiments can of course produce different individual traces.
+**Yes, even if the entire probability law of the record is given.** In these examples each jump has a positive reverse rate. Only the burgundy channel is visible. The two networks give the same statistics of crossing times and directions in every stationary window. The sample in the middle is illustrative. Two separate experiments can of course produce different individual traces.
 
 [Read the working paper](../fixed/output/pdf/invisible.pdf) · [Exact channel rates](../fixed/data/marked-pair.json) · [TeX source](../fixed/paper/invisible.tex)
 
@@ -17,6 +17,8 @@ python -I -S -B reading/demo.py topology
 ~~~
 
 The [calculation](demo.py) takes the rational rates directly from the two graphs. It reports agreement of **four waiting-time transforms at 13 exact arguments**.
+
+For example, given a forward click, the next one is forward with probability $1029/1390$. Given a backward click, the next one is backward with probability $21/1390$. These two conditional probabilities hold in **both** networks. To check the whole law we also need the timing information.
 
 ### Why 13 points suffice
 
@@ -50,6 +52,6 @@ The first program reports the minimum pairs (6, 7), (12, 14) and (18, 21). The e
 tectonic --untrusted --outdir fixed/output/pdf fixed/paper/invisible.tex
 ~~~
 
-For a pair whose laws are merely hard to tell apart over a finite time, see [observation time](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.1/reading/time.md). The two experiments have different parameters.
+For a pair whose laws are merely hard to tell apart over a finite time, see [observation time](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.2/reading/time.md). The two experiments have different parameters.
 
 Unsigned working manuscript developed with OpenAI Codex. Independent human review remains open. [Citations](../CITATION.bib) · [License](../LICENSE)

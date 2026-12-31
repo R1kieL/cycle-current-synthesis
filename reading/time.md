@@ -1,6 +1,6 @@
 # How long must we watch?
 
-[Illustrated guide, pp. 6-7](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/time.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
+[Interactive guide](https://r1kiel.github.io/cycle-current-synthesis/#7) · [PDF, pp. 6-7](output/pdf/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.2/time.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
 
 **Start on [page 20 of the observation paper](../fixed/output/pdf/sampling.pdf).** A motor can visit an important branch so rarely that even a long record misses it. What can a detector of exact crossing times and directions guarantee from a single stationary observation window?
 
@@ -16,7 +16,7 @@ The [demo](demo.py) checks two distinct examples from [channel rates](../fixed/d
 
 ### Example 1 · The meaning of six states
 
-Let $T$ bound the **mean** time back to the ring from each off-ring state. A single wait can exceed $T$. Set $Q=\exp(-A)=1/9$ for cycle affinity $A$. The signed current has long-time cumulant rates $C_j$. Here $C_1=1$, $F=C_2$, $S=C_3$ and $K=C_4/C_2$. The alternative has $K=100$.
+Let $T$ bound the **mean** time back to the ring from each off-ring state. A single wait can exceed $T$. Set $Q=\exp(-A)=1/9$ for cycle affinity $A$. The signed current has long-time cumulant rates $C_j$. Here $C_1=1$, $F=C_2$, $S=C_3$ and $K=C_4/C_2$. At $S=49/4$, a six-state fit implies $K<32$ (p. 9). The alternative has $K=100$.
 
 The test has two versions. With $S=49/4$ known exactly and fixed small error, the required duration grows as $T^2$ when the small candidate really has at most six states. It grows as $T^4$ when the first four cumulants merely admit a six-state explanation. In the second case an extra state can carry a very slow return.
 
@@ -34,7 +34,7 @@ The CSV stores $T=10^{12}$. For the longer horizon, the code reconstructs the lo
 
 ### Example 2 · How a long wait goes unseen
 
-Change the drive to $Q=1/9-10^{-8}$ and keep $S=49/4$ and $K=100$. In the seven-state example, returning from the slow leaf takes about 210,434 units on average. The mean gap between entries exceeds $2.03\times10^{20}$. In a stationary window of length $10^{12}$ the probability of ever visiting that leaf, including starting there, is below $4.926\times10^{-9}$. The [size study](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.1/reading/size.md) explains how the speed limit forces slow returns.
+Change the drive to $Q=1/9-10^{-8}$ and keep $S=49/4$ and $K=100$. In the seven-state example, returning from the slow leaf takes about 210,434 units on average. The mean gap between entries exceeds $2.03\times10^{20}$. In a stationary window of length $10^{12}$ the probability of ever visiting that leaf, including starting there, is below $4.926\times10^{-9}$. The [size study](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.2/reading/size.md) explains how the speed limit forces slow returns.
 
 ## Where to find the argument
 

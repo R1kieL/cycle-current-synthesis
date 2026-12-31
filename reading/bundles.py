@@ -108,6 +108,11 @@ def topic_files(files, topic):
         paths.add("reading/networks.png")
     subset = {k: files[k] for k in paths}
     subset["fixed/STUDY"] = (topic + "\n").encode()
+    # The cross-topic guide lives only in the full tree. Keep topic ZIPs small.
+    subset[readme] = subset[readme].replace(
+        b"](output/pdf/guide.pdf)",
+        b"](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.2/reading/output/pdf/guide.pdf)",
+    )
 
     def move(match):
         name = match[1]
@@ -115,7 +120,7 @@ def topic_files(files, topic):
             return match[0]
         return "](" + local_link("reading", name) + ")"
 
-    subset["README.md"] = re.sub(r"\]\(([^)]+)\)", move, files[readme].decode()).encode()
+    subset["README.md"] = re.sub(r"\]\(([^)]+)\)", move, subset[readme].decode()).encode()
     return subset
 
 
@@ -139,7 +144,7 @@ def archive(out, name, contents):
     target = out / (name + ".zip")
     with ZipFile(target, "w", compression=ZIP_DEFLATED, compresslevel=9) as z:
         for path, content in sorted(files.items()):
-            info = ZipInfo(f"{name}/{path}", (2026, 12, 18, 0, 0, 0))
+            info = ZipInfo(f"{name}/{path}", (2027, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, content, compress_type=ZIP_DEFLATED, compresslevel=9)
@@ -177,6 +182,8 @@ def build(out):
     for topic in TOPICS:
         targets.append(archive(out, topic, topic_files(files, topic)))
     entries = {target.name: target.read_bytes() for target in targets}
+    entries["guide.html"] = files["docs/index.html"]
+    (out / "guide.html").write_bytes(entries["guide.html"])
     for key, data in files.items():
         if "output/pdf/" in key and key.endswith(".pdf"):
             name = PurePosixPath(key).name

@@ -7,10 +7,10 @@ message: >-
 authors:
   - name: R1kieL
     website: "https://github.com/R1kieL"
-version: "0.3.1"
-date-released: "2026-12-18"
+version: "0.3.2"
+date-released: "2027-01-01"
 repository-code: "https://github.com/R1kieL/cycle-current-synthesis"
-url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.3.1"
+url: "https://github.com/R1kieL/cycle-current-synthesis/tree/v0.3.2"
 license: MIT
 keywords:
   - "winding currents"
@@ -20,6 +20,6 @@ keywords:
   - "first-passage times"
   - "hidden Markov networks"
 abstract: >-
-  AI-assisted verification and figure-generation software for research
+  Verification software and interactive illustrations developed with OpenAI Codex for research
   on Markov cycles, exact marked records, minimum network size,
   escape rates and observation time. R1kieL maintains the repository.

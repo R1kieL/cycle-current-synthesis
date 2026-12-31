@@ -120,7 +120,7 @@ Use Python 3.12.5 and Tectonic 0.17.0 to match the reference build. The default 
 
 ## Scope and status
 
-The inverse tests assume exact stationary long-time ratios. A deterministic tolerance box appears on page 15. See the [separate observation study](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.1/reading/time.md) for a finite record under a return-time bound.
+The inverse tests assume exact stationary long-time ratios. A deterministic tolerance box appears on page 15. See the [separate observation study](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.2/reading/time.md) for a finite record under a return-time bound.
 
 For second-order context see [Barato and Seifert (2015)](https://doi.org/10.1021/acs.jpcb.5b01918) and [Pietzonka, Barato and Seifert (2016)](https://doi.org/10.1088/1751-8113/49/34/34LT01). The bare-ring problem is discussed by [Ptaszyński (2022)](https://doi.org/10.1103/PhysRevE.106.024119). The manuscript gives the full references and distinguishes these settings.
 

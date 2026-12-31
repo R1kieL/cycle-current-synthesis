@@ -77,7 +77,9 @@ jobs:
         if: matrix.name == 'fixed'
         run: |
           python -B reading/guide.py
-          git diff --exit-code -- reading/output/pdf/guide.pdf
+          python -B reading/reader.py
+          node --check reading/web/reader.js
+          git diff --exit-code -- reading/output/pdf/guide.pdf docs/index.html
           python -B reading/bundles.py --check-demos --out "$RUNNER_TEMP/downloads"
 
       - name: Recompute results and figures from source
@@ -132,10 +134,11 @@ jobs:
           cp "$RUNNER_TEMP/verification.txt" output/pdf/*.log reproduction/
           if [[ "${{ matrix.name }}" == "fixed" ]]; then
             cp ../reading/output/pdf/guide.pdf reproduction/guide.pdf
+            cp ../docs/index.html reproduction/guide.html
           fi
           cd reproduction
           sha256sum output/pdf/*.pdf paper/figures/* > SHA256SUMS
-          if [[ -f guide.pdf ]]; then sha256sum guide.pdf >> SHA256SUMS; fi
+          if [[ -f guide.pdf ]]; then sha256sum guide.pdf guide.html >> SHA256SUMS; fi
           python -m pip freeze > python-packages.txt
           {
             git rev-parse HEAD

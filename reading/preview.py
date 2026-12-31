@@ -1,7 +1,7 @@
-"""Regenerate the README illustration from the two exact graphs.
+"""Rebuild the one-channel illustration for the repository and topology guide.
 
-Requires ReportLab and pdftoppm on PATH (or pass its path as the argument).
-The signed pulses illustrate one possible sample, not a pathwise coupling.
+Use python -B reading/preview.py with pdftoppm on PATH or pass its path.
+The pulses form one illustrative record. Individual sample paths may differ.
 """
 
 from pathlib import Path
@@ -9,71 +9,59 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from reportlab.pdfgen.canvas import Canvas
-
 from demo import compare_records
-from guide import BOLD, INK, SEA, ORANGE, GRAY, WHITE, REG, fonts
+from press import (
+    Page,
+    PAPER,
+    BRASS,
+    RED,
+    BLUE,
+    LINE,
+    INK,
+    ROMAN,
+    ITALIC,
+    MEDIUM,
+    EVENTS,
+    topology,
+)
 
 
 def preview(filename):
-    fonts()
     pair = compare_records()
-    c = Canvas(str(filename), pagesize=(960, 216), invariant=1)
-    c.setAuthor("")
-    c.setTitle("Two networks with the same stationary observation law")
-    c.setLineCap(1)
-    c.setFillColor("#F2F6F4")
-    c.rect(0, 0, 960, 216, stroke=0, fill=1)
+    p = Page(filename, 960, 278)
+    p.c.setTitle("Two networks with the same stationary observation law")
+    p.box(0, 0, p.w, p.h, PAPER)
+    for h in (17, 261):
+        for start, end in ((24, 467), (493, 936)):
+            p.rule(h, start, end, LINE, 0.9)
+        p.diamond(480, h, 3.6, BRASS)
+    for name, x, size, cycles in (
+        ("six", 157, "Six states", "Two independent cycles"),
+        ("seven", 803, "Seven states", "One cycle"),
+    ):
+        topology(p, pair, x, 95, name, 0.99)
+        p.text(x, 221, size, 27, ROMAN, INK, "mid")
+        p.text(x, 244, cycles, 17.5, MEDIUM, BLUE, "mid")
 
-    def label(x, y, s, col=INK, sz=17, face=BOLD):
-        c.setFillColor(col)
-        c.setFont(face, sz)
-        c.drawCentredString(x, y, s)
-
-    def line(x, y, b, v, col, width):
-        c.setStrokeColor(col)
-        c.setLineWidth(width)
-        c.line(x, y, b, v)
-
-    def dot(x, y, col, r):
-        c.setFillColor(col)
-        c.circle(x, y, r, stroke=0, fill=1)
-
-    for name, x, pts, title in [
-        (
-            "six",
-            142,
-            [(-68, 0), (68, 0), (0, -39), (107, -56), (0, -87), (0, -133)],
-            "6 states, two cycles",
-        ),
-        (
-            "seven",
-            818,
-            [(-59, 0), (59, 0), (0, -52), (-103, -54), (103, -54), (0, -93), (0, -133)],
-            "7 states, one cycle",
-        ),
-    ]:
-        coords = [(x + i, 164 + j) for i, j in pts]
-        label(x, 187, title)
-        for i, j, _, sign in pair[name]:
-            if i < j:
-                line(*coords[i], *coords[j], ORANGE if sign else GRAY, 5 if sign else 2.5)
-        for i, pt in enumerate(coords):
-            dot(*pt, INK if i < 2 else SEA, 10)
-            dot(*pt, WHITE, 2.6)
-    label(480, 170, "One observed channel", ORANGE, 20)
-    line(320, 107, 640, 107, GRAY, 1.5)
-    for t, h in ((1, 1), (2, -1), (3, 1), (5, 1), (8, 1)):
-        x = 310 + t * 39
-        line(x, 107, x, 107 + 26 * h, ORANGE, 2.7)
-        dot(x, 107 + 26 * h, ORANGE, 4)
-        label(x, 143 if h > 0 else 58, "+1" if h > 0 else "-1", ORANGE, 14)
-    label(480, 25, "Same law for crossing times and directions", INK, 16, REG)
-    c.showPage()
-    c.save()
+    p.small(480, 57, "ONE OBSERVED CHANNEL", RED, "mid", sz=16.4, gap=1.52)
+    p.trace(326, 124, 308, 28, RED, 2.45)
+    for t, sign in EVENTS:
+        p.text(
+            326 + 308 * t / 9,
+            82 if sign > 0 else 178,
+            "+1" if sign > 0 else "−1",
+            17,
+            MEDIUM,
+            RED,
+            "mid",
+        )
+    p.text(480, 216, "The same law for crossing", 26, ITALIC, INK, "mid")
+    p.text(480, 242, "times and directions", 26, ITALIC, INK, "mid")
+    p.c.showPage()
+    p.c.save()
 
 
-if __name__ == "__main__":
+def main():
     with TemporaryDirectory() as folder:
         temp = Path(folder) / "example.pdf"
         preview(temp)
@@ -90,3 +78,7 @@ if __name__ == "__main__":
             ],
             check=True,
         )
+
+
+if __name__ == "__main__":
+    main()

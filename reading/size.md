@@ -1,6 +1,6 @@
 # How many states does the current require?
 
-[Illustrated guide, pp. 2-3 and 5](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.1/size.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
+[Interactive guide](https://r1kiel.github.io/cycle-current-synthesis/#3) · [PDF, pp. 2-3 and 5](output/pdf/guide.pdf) · [Download this topic](https://github.com/R1kieL/cycle-current-synthesis/releases/download/v0.3.2/size.zip) · [Other questions](https://github.com/R1kieL/cycle-current-synthesis)
 
 **Start with the [46-site example, pp. 20-23](../minimum/output/pdf/minimum.pdf).** Imagine a motor moving in both directions around a ring. It can also make excursions into branches and come back. A detector watches just one edge. Given the long-run fluctuations of its signed count, how small can a compatible network be?
 
@@ -31,9 +31,9 @@ Here $C_j$ is the long-time cumulant of order $j$ per unit time. The inputs are 
 | --- | --- | --- |
 | A candidate ring length and drive | [Which cumulants are attainable?](../output/pdf/synthesis.pdf) pp. 2-5 | [Original examples](synthesis.md) |
 | Four cumulants, with the drive free | [Minimum total size](../minimum/output/pdf/minimum.pdf) pp. 20-23, then pp. 1-8 | [Solver guide](../minimum/README.md) |
-| A fixed drive or an upper limit on rates | [Counting states at fixed cycle affinity](../fixed/output/pdf/fixed.pdf) pp. 2 and 32-33 | [Rate construction](../fixed/kinetics.py) · [Refined example](../fixed/data/shorter-return.csv) |
+| A fixed drive or an upper limit on rates | [Counting states at fixed cycle affinity](../fixed/output/pdf/fixed.pdf) pp. 2, 32-33 and 38-39 | [Rate construction](../fixed/kinetics.py) · [Refined example](../fixed/data/shorter-return.csv) |
 
-A separate example holds $(C_1,F,S,K)=(1,3,49/4,100)$ and $Q=\exp(-A)=1/9-10^{-8}$ fixed. The affinity $A$ is the log ratio of forward to reverse rate products. The minimum rises from five states to seven when the **sum** of outgoing rates at each state is capped at 11,000. A hidden return then takes over 210,433 time units on average from at least one state. [Why this matters for observation time](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.1/reading/time.md)
+A separate example holds $(C_1,F,S,K)=(1,3,49/4,100)$ and $Q=\exp(-A)=1/9-10^{-8}$ fixed. The affinity $A$ is the log ratio of forward to reverse rate products. The minimum rises from five states to seven when the **sum** of outgoing rates at each state is capped at 11,000. A hidden return then takes over 210,433 time units on average from at least one state. [Why this matters for observation time](https://github.com/R1kieL/cycle-current-synthesis/blob/v0.3.2/reading/time.md)
 
 ## Reproduce this topic
 

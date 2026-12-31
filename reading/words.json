@@ -1,155 +1,159 @@
 {
   "title": "What Can One Current Reveal?",
   "head": "WINDING CURRENTS",
-  "edition": "READER'S GUIDE     /     v0.3.1",
   "cover": [
     "What can one",
     "current reveal?"
   ],
-  "sub": "Hidden states, physical constraints and the limits of observation",
-  "intro": "Think of a molecular motor. Each dot is a state. It can jump both ways along any line. You see only the time and direction of each crossing of the orange channel. How much of the hidden network can you infer?",
-  "motor": "Hidden network",
-  "detector": "Observed channel",
-  "events": "Five recorded crossings",
-  "choose": "CHOOSE A QUESTION",
-  "choices": [
-    "How many states does the current require?",
-    "Can different networks look identical?",
-    "How long do we have to watch?"
+  "sub": "Hidden states and the limits of observation",
+  "links": [
+    "Network size",
+    "Topology",
+    "Observation time"
   ],
   "nav": "Reading map",
-  "small": "A guide to five working manuscripts",
   "titles": [
     "What can one current reveal?",
-    "Five clicks, a net count of three",
-    "Four more sites, 13 fewer states",
-    "Two networks, identical signals?",
-    "A speed limit changes the count",
-    "A long wait you may never see",
+    "Five clicks, three net crossings",
+    "A longer ring, fewer states",
+    "Can you tell the two apart?",
+    "The cost of a speed limit",
+    "A wait you may never see",
     "What does “six states” mean?",
-    "Choose a paper by question"
+    "A map of the five papers"
   ],
   "sections": [
     "",
-    "MEASUREMENT",
+    "THE DETECTOR",
     "NETWORK SIZE",
     "TOPOLOGY",
-    "PHYSICAL CONSTRAINTS",
-    "RARE EXCURSIONS",
+    "RATE LIMITS",
+    "RARE EVENTS",
     "OBSERVATION TIME",
-    "READING MAP"
+    "FURTHER READING"
   ],
   "sources": [
     "",
     "Observation time, pp. 3-4",
-    "Minimum total, pp. 20-23",
-    "Identical records, pp. 1-4, 12-13",
-    "Fixed affinity, pp. 32-33",
-    "Observation time, pp. 19-20",
-    "Observation time, pp. 2, 12, 20"
+    "Minimum total, p. 22, Fig. 3",
+    "Identical records, pp. 1-3, 12-13",
+    "Fixed affinity, pp. 32-33, 38-39",
+    "Observation time, p. 20",
+    "Observation time, pp. 2, 9, 12, 20"
   ],
-  "leads": [
-    "",
-    "Each forward crossing adds one and each backward crossing subtracts one. Four forward jumps and one backward jump give a net count of three. When can we start a fresh measurement?",
-    "Fix the first four long-run cumulants. A model can choose its driving force and add branches to one ring. The shortest ring that fits has 42 sites. It needs another 29 states off the ring.",
-    "Suppose you knew the probability law of every sequence of crossing times and signs, for any window at stationarity. Could you tell which network produced it?",
-    "Consider a different example. Fix the drive and four cumulants on a ring with branches. Five states suffice at unrestricted rates. Limit the rates at every state, and the minimum rises to seven.",
-    "Look at the red dot at the end of the branch on page 5. From this leaf, the mean time back to the ring is about 210,434 units. Yet a trillion units of observation will almost certainly miss it.",
-    "Keep the ceiling, now with Q exactly 1/9. Can a signed record on a ring with branches distinguish a small network from the alternative K = 100? The answer depends on what we know about the network."
-  ],
-  "yaxis": "Signed count",
-  "xaxis": "Time",
-  "skip": "Omit",
-  "wait": [
-    "First wait = 4",
-    "Next wait = 3"
-  ],
+  "intro2": "Imagine a molecular motor. Each dot is a state. Each line allows jumps in both directions. The detector records the time and direction of every red-channel crossing. Here are the five clicks from the cover.",
+  "channel": "Observed channel",
+  "count": "Net count",
+  "axis": "Time",
+  "illustration": "One possible record",
+  "traceNote": "The five clicks",
+  "first": "Wait of 4",
+  "second": "Wait of 3",
   "old": "Back to 1",
-  "recordTitle": "Why count new highs?",
-  "recordText": "The count first reaches 1 at time 1. It returns to 1 at time 3, then reaches 2 at time 5 and 3 at time 8. Discard the first passage. The two waits between new highs are 4 and 3.",
-  "reset": "Each new high leaves the motor at the same site. With constant transition rates and no memory beyond the current state, the next wait starts afresh. These waits are independent and follow the same law.",
-  "statsTitle": "From a trace to population statistics",
-  "statsText": "Over many repeats, divide each cumulant of the net count by the duration and take its long-time limit. C1 gives the mean current and C2 the variance growth rate. In units with C1 = 1, write F = C2, S = C3 and K = C4 / C2.",
-  "sizePlot": "Minimum total states at each ring length",
-  "sizeAxis": "Sites on the ring",
-  "dataSize": "Free drive     /     F = 1/4      S = 1/100      K = -3/20",
-  "ring": "Ring",
-  "off": "Off ring",
-  "total": "Total",
-  "shortest": "Shortest ring",
-  "smallest": "Smallest network",
-  "sizeHeading": "Where did the 13 states go?",
-  "sizeText": "The extra four ring sites change the fluctuations of the winding count. This lets the network dispense with 17 branch states. The saving is 17 minus 4. Only a 46-site ring reaches 58 in this example.",
-  "sizeNote": "The dots are integer minima for these exact inputs. The paper bounds all competing networks and constructs a fit at the optimum.",
-  "topA": "Two cycles",
-  "topB": "One cycle",
-  "state6": "6 states",
-  "state7": "7 states",
-  "pairCaption": "Every line allows motion both ways. Only the orange edge is observed.",
-  "topHeading": "Why the clicks sound the same",
-  "topText": "The sign of a crossing tells us the new endpoint. There are four combinations of last sign and next sign. For each combination the networks agree on the next sign probability and the waiting time distribution.",
-  "topHeading2": "What the geometry still costs",
-  "topText2": "For this law, the minimum is six states with general topology and seven on a single ring with trees. The paper proves both minima. A family of examples gives 6d and 7d for every positive integer d.",
-  "topNote": "The two networks have the same mean current and a single drive of log 49. Matching the full law is stronger than matching four cumulants.",
-  "capData": "Q = 1/9 - 0.00000001      /      F = 3      S = 49/4      K = 100",
-  "capA": "No rate ceiling",
+  "clickTitle": "Which clicks start a fresh wait?",
+  "clickBody": "A forward click adds one. A backward click subtracts one. The count reaches 1 at time 1, slips to 0, then returns to 1. The next new highs come at times 5 and 8, giving two complete waits of 4 and 3.",
+  "reset": "At each new high the motor reaches the same site. With constant Markov jump rates the waits are independent and identically distributed. We drop the initial wait because the motor could have started anywhere.",
+  "statsTitle": "How to read the numbers ahead",
+  "stats": "Across repeated runs, divide the cumulants of the net count by run time and take the long-time limits C₁ to C₄. C₁ is the mean current and C₂ the variance growth rate. We use time units with C₁ = 1.",
+  "intro3": "On a ring, the motor can take a detour down a branch and back. To fit four cumulants, should we start with the shortest ring? Here, four extra ring sites save 17 states on the branches.",
+  "sizeA": "Shortest feasible ring",
+  "sizeB": "Smallest network",
+  "stateUnit": "STATES",
+  "sizeCounts": [
+    "42 on the ring + 29 leaves",
+    "46 on the ring + 12 leaves"
+  ],
+  "freedom": "Free drive",
+  "composition": "Each outer dot is a leaf. Positions are schematic.",
+  "sizeHeading": "Why 46 wins",
+  "sizeText": "Only a ring of length 46 reaches the minimum of 58. Its 12 leaves must attach to distinct sites. Beyond the range shown, the ring alone exceeds 58 states.",
+  "graphY": "Minimum total",
+  "graphX": "Sites on the ring",
+  "intro4": "Suppose you knew the full distribution of crossing times and directions in every stationary time window. For these jump rates, even that information cannot tell the two networks apart.",
+  "topologyA": "Two independent cycles",
+  "topologyB": "One cycle",
+  "six": "6 states",
+  "seven": "7 states",
+  "common": "Only the red channel is visible. Each network has one driving force, ln 49.",
+  "sameSign": "The same two probabilities in both networks",
+  "again": [
+    "+  →  +     Forward after forward",
+    "−  →  −     Backward after backward"
+  ],
+  "law": "The match goes further. For each of the four possible pairs of signs, the time to the next click has the same distribution in both networks. Together with the sign probabilities this fixes the full stationary law.",
+  "costLaw": "To reproduce this law, six states are necessary and sufficient in general. A single cycle with trees needs seven. For each positive integer d there is also an example with minima of 6d and 7d.",
+  "intro5": "Fix the driving force and the first four cumulants on a single cycle with branches. Five states suffice if rates are unrestricted. A ceiling on the total rate of leaving each state raises the minimum to seven.",
+  "capA": "Unrestricted rates",
   "capB": "Ceiling of 11,000",
   "five": "5 states",
-  "seven": "7 states",
   "slow": "Slow leaf",
-  "capCaption": "The two arcs at left are separate channels. The orange line marks the detector.",
-  "capHeading": "What the ceiling limits",
-  "capText": "Add the rates of all jumps leaving a state. This sum is its escape rate. In every five-state fit, at least one escape rate exceeds 296 million. Even six states cannot meet the ceiling. A seven-state construction can.",
-  "capHeading2": "The price of slowing down",
-  "capText2": "At this ceiling, every fit has some hidden state whose mean time back to the ring exceeds 210,433. On the right, a single slow leaf nearly attains the best possible return time.",
-  "drive": "A is the log ratio of forward and reverse rate products around the ring. Q = exp(-A). Here the two graphs match four cumulants. Their complete record laws need not coincide.",
-  "logAxis": "Time in units of one mean net winding",
-  "logNote": "Each step along this axis multiplies time by 1,000.",
-  "rareLabels": [
-    "Mean time to get back",
+  "ringCaption": "The two arcs on the left are distinct channels. Red marks the one we observe.",
+  "capText": "Add up the jump rates out of a state. In every five-state fit, this sum exceeds 296 million at some state. Even six states cannot meet a ceiling of 11,000. The seven-state network above can.",
+  "capHeading": "Where the motor slows down",
+  "capNext": "Every fit under this ceiling has an off-ring state from which the mean time back to the ring exceeds 210,433 time units. On the right, the slowest return begins at the gold diamond.",
+  "drive": "Multiply the forward rates around the ring, then divide by the product of the reverse rates. The natural logarithm of this ratio is the drive A. We write Q = exp(−A).",
+  "intro6": "From the gold leaf, a return to the ring takes about 210,434 time units on average. Now start the motor in its stationary distribution. In a trillion time units, how likely is even one visit to the leaf?",
+  "logLabel": "TIME SCALE",
+  "logNote": "Each major interval multiplies time by 1,000.",
+  "times": [
+    "Mean time to return",
     "Observation window",
     "Mean gap between entries"
   ],
-  "rareScale": [
-    "~210,434",
+  "magnitudes": [
+    "≈ 210,434",
     "10^12",
     "> 2.03 × 10^20"
   ],
-  "rareHeading": "What are the odds of seeing the leaf?",
-  "rareText": "In a stationary window, the motor can start on the leaf or enter it later. Add the initial probability to the expected number of entries. This gives an upper bound without assuming that entries are independent.",
-  "rareResult": "Less than 1 chance in 200 million",
-  "rareDesc": "of visiting this leaf during a window of length 10^12 in this example.",
-  "rareHeading2": "Why rare waits matter",
-  "rareText2": "A wait ten times as long contributes 10,000 times as much to a fourth moment. A record can contain many windings yet miss most of the signal from an exceptionally slow branch.",
-  "timeData": "F = 3     /     S centered at 49/4     /     Escape rates at most 11,000",
-  "caseTitles": [
+  "odds": [
+    "Less than",
+    "1 in 200 million"
+  ],
+  "oddsTail": "Chance of a visit during the trillion time units, including a start on the leaf.",
+  "entryHead": "How often does the motor get there?",
+  "entryText": "In a stationary window, the motor can start on the leaf or enter it later. Add the chance of starting there to the expected number of entries. The sum gives an upper bound on the chance of any visit.",
+  "weight": "A wait ten times as long contributes 10,000 times as much to a fourth moment. A long record can therefore miss much of the signal that shapes the fourth cumulant.",
+  "intro7": "Take a single cycle with branches. Set Q = 1/9, F = 3, S = 49/4 and a rate ceiling of 11,000. Test a six-state fit (K < 32) against K = 100. Let T bound the mean return time from every off-ring state.",
+  "cases": [
     "At most six actual states",
     "A six-state explanation"
   ],
   "caseText": [
-    "The small candidate really has at most six states.",
-    "Only its first four cumulants must fit a six-state model."
+    "Even the hidden states must fit within the limit of six.",
+    "Six states can explain four cumulants. The true network may be larger."
   ],
-  "timeDef": "T bounds the mean return time from each off-ring state. At exact S and fixed small error, the required observation time grows as T^2 or T^4 for large T. A larger network can hide slow branches even when six states explain the data.",
+  "asym": "Unlike the pair on page 4, these alternatives can be told apart. For a fixed small error rate, the time required grows as T squared or T to the fourth.",
   "window": "Same window, different guarantees",
-  "windowData": "T = 10^17       /       Duration = 10^43",
-  "rowNames": [
-    "Actual six, exact S",
-    "Six suffice, exact S",
-    "Actual six, |S - 49/4| ≤ 29/T"
+  "duration": "Duration",
+  "rowHeads": [
+    "Six-state condition",
+    "Knowledge of S",
+    "Chance of success"
   ],
-  "rowScores": [
-    "At least 96.875%",
-    "Below 50.195%",
-    "Below 50.0000005%"
+  "rows": [
+    [
+      "Actual limit",
+      "Exact",
+      "At least 96.875%"
+    ],
+    [
+      "Cumulant fit",
+      "Exact",
+      "Below 50.195%"
+    ],
+    [
+      "Actual limit",
+      "Within 29/T",
+      "Below 50.0000005%"
+    ]
   ],
-  "timeDesc": "The first row guarantees this success rate for either hypothesis. Each other row bounds the best average success on a specific pair with equal prior odds. Even seeing all jumps and visited states cannot beat the bound without a list of unseen states.",
-  "timeEnd": "With six actual states, an error margin on S near 28.97/T can change the time exponent. The large times above illustrate a worst-case comparison.",
-  "mapIntro": "Select a title to open a working paper. Use the dark bars to find the examples, code and downloads for each question.",
-  "mapTitles": [
+  "risk": "Row one is a uniform guarantee on both hypotheses. Each other row limits the best average success for one specific pair of equally likely networks. In row two both networks have seven states.",
+  "threshold": "For at most six actual states, allow S to vary around 49/4 on both sides of the test. A half-width of 28/T still gives quadratic time. At 29/T it takes quartic time. The threshold is near 28.97/T.",
+  "mapIntro": "Choose the question closest to yours. Select a title to open the paper or follow the code links for worked examples and topic downloads.",
+  "mapLabels": [
     "Size and physical limits",
-    "Identical observations",
-    "Time and statistical precision"
+    "Identical records",
+    "Observation time"
   ],
   "mapLink": "Examples and code",
   "papers": [
@@ -159,27 +163,24 @@
     "How many states does a single cycle cost?",
     "How long must a winding current be observed?"
   ],
-  "mapDescs": [
-    "Start with the feasibility test on pp. 2-5.",
-    "See the 42-site and 46-site comparison on pp. 20-23.",
-    "See the drive staircase on p. 2 and the cap on pp. 32-33.",
-    "Compare the graphs on p. 1 and the exact counts on p. 18.",
+  "desc": [
+    "Which observations are possible? See pp. 2-5.",
+    "Compare the 42-site and 46-site rings in Figure 3 on p. 22.",
+    "See the cap on pp. 32-33 and the slow branch on pp. 38-39.",
+    "Start with the pair on p. 1. The finite-order test is on p. 18.",
     "Read the guarantees on p. 20, then the sampling rule on p. 3."
   ],
-  "filePages": [
+  "pages": [
     "33 pp.",
     "44 pp.",
     "41 pp.",
     "35 pp.",
     "25 pp."
   ],
-  "mapBottom": "Read the review notes",
+  "mapStart": "Back to the cover",
   "mapRepo": "Full repository",
-  "mapStart": "Back to page 1",
-  "ending": "This guide summarizes five unsigned working manuscripts. OpenAI Codex assisted with the work. Independent human review and formal verification remain open. Guide and figures © 2026 R1kieL, CC BY 4.0. Code under MIT.",
-  "trip": [
-    "03",
-    "04",
-    "07"
-  ]
+  "audit": "Observation-time review notes",
+  "ending": "A guide to five unsigned working papers developed with OpenAI Codex. Independent human review and formal verification remain open.",
+  "terms": "Guide and figures © R1kieL, CC BY 4.0. Code under MIT.",
+  "guideKey": "02  Notation"
 }
